@@ -1,0 +1,1392 @@
+{
+  "dataset": "TQH-C2 1.2.5",
+  "comparison": "Frozen V8 episodes immediately before the evidence guard vs V9 after guard",
+  "note": "One-line in-memory suppression bypass. Identical specialists, episodes, input order and thresholds. Model was not refit.",
+  "overall": {
+    "v8_episodes_pre_guard": {
+      "TP": 310,
+      "FN": 27700,
+      "FP": 20,
+      "TN": 124735,
+      "malicious": 28010,
+      "benign": 124755,
+      "recall": 0.011067475901463763,
+      "fpr": 0.00016031421586309167,
+      "balanced_accuracy": 0.5054535808428003
+    },
+    "v9_episodes_post_guard": {
+      "TP": 310,
+      "FN": 27700,
+      "FP": 16,
+      "TN": 124739,
+      "malicious": 28010,
+      "benign": 124755,
+      "recall": 0.011067475901463763,
+      "fpr": 0.00012825137269047333,
+      "balanced_accuracy": 0.5054696122643866
+    },
+    "delta_balanced_accuracy_pp": 0.0016031421586237826,
+    "attack_alerts_removed": 0,
+    "false_alarms_removed": 4
+  },
+  "by_profile": {
+    "A": {
+      "v8_episodes_pre_guard": {
+        "TP": 303,
+        "FN": 11735,
+        "FP": 18,
+        "TN": 84093,
+        "malicious": 12038,
+        "benign": 84111,
+        "recall": 0.02517029406878219,
+        "fpr": 0.00021400292470663765,
+        "balanced_accuracy": 0.5124781455720377
+      },
+      "v9_episodes_post_guard": {
+        "TP": 303,
+        "FN": 11735,
+        "FP": 14,
+        "TN": 84097,
+        "malicious": 12038,
+        "benign": 84111,
+        "recall": 0.02517029406878219,
+        "fpr": 0.00016644671921627372,
+        "balanced_accuracy": 0.512501923674783
+      },
+      "delta_balanced_accuracy_pp": 0.0023778102745231067,
+      "attack_alerts_removed": 0,
+      "false_alarms_removed": 4
+    },
+    "B": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 324,
+        "FP": 1,
+        "TN": 21471,
+        "malicious": 324,
+        "benign": 21472,
+        "recall": 0.0,
+        "fpr": 4.6572280178837556e-05,
+        "balanced_accuracy": 0.4999767138599106
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 324,
+        "FP": 1,
+        "TN": 21471,
+        "malicious": 324,
+        "benign": 21472,
+        "recall": 0.0,
+        "fpr": 4.6572280178837556e-05,
+        "balanced_accuracy": 0.4999767138599106
+      },
+      "delta_balanced_accuracy_pp": 0.0,
+      "attack_alerts_removed": 0,
+      "false_alarms_removed": 0
+    },
+    "C": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 13684,
+        "FP": 0,
+        "TN": 9608,
+        "malicious": 13684,
+        "benign": 9608,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 13684,
+        "FP": 0,
+        "TN": 9608,
+        "malicious": 13684,
+        "benign": 9608,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "delta_balanced_accuracy_pp": 0.0,
+      "attack_alerts_removed": 0,
+      "false_alarms_removed": 0
+    },
+    "D": {
+      "v8_episodes_pre_guard": {
+        "TP": 7,
+        "FN": 1957,
+        "FP": 1,
+        "TN": 9563,
+        "malicious": 1964,
+        "benign": 9564,
+        "recall": 0.003564154786150713,
+        "fpr": 0.00010455876202425763,
+        "balanced_accuracy": 0.5017297980120632
+      },
+      "v9_episodes_post_guard": {
+        "TP": 7,
+        "FN": 1957,
+        "FP": 1,
+        "TN": 9563,
+        "malicious": 1964,
+        "benign": 9564,
+        "recall": 0.003564154786150713,
+        "fpr": 0.00010455876202425763,
+        "balanced_accuracy": 0.5017297980120632
+      },
+      "delta_balanced_accuracy_pp": 0.0,
+      "attack_alerts_removed": 0,
+      "false_alarms_removed": 0
+    }
+  },
+  "by_cell": {
+    "A/A_i1800_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 720,
+        "FP": 0,
+        "TN": 8977,
+        "malicious": 720,
+        "benign": 8977,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 720,
+        "FP": 0,
+        "TN": 8977,
+        "malicious": 720,
+        "benign": 8977,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i1800_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 690,
+        "FP": 0,
+        "TN": 9313,
+        "malicious": 690,
+        "benign": 9313,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 690,
+        "FP": 0,
+        "TN": 9313,
+        "malicious": 690,
+        "benign": 9313,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i1800_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 690,
+        "FP": 0,
+        "TN": 9302,
+        "malicious": 690,
+        "benign": 9302,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 690,
+        "FP": 0,
+        "TN": 9302,
+        "malicious": 690,
+        "benign": 9302,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i300_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 960,
+        "FP": 0,
+        "TN": 4689,
+        "malicious": 960,
+        "benign": 4689,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 960,
+        "FP": 0,
+        "TN": 4689,
+        "malicious": 960,
+        "benign": 4689,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i300_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 907,
+        "FP": 0,
+        "TN": 4659,
+        "malicious": 907,
+        "benign": 4659,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 907,
+        "FP": 0,
+        "TN": 4659,
+        "malicious": 907,
+        "benign": 4659,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i300_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 848,
+        "FP": 1,
+        "TN": 4642,
+        "malicious": 848,
+        "benign": 4643,
+        "recall": 0.0,
+        "fpr": 0.00021537798836958864,
+        "balanced_accuracy": 0.4998923110058152
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 848,
+        "FP": 1,
+        "TN": 4642,
+        "malicious": 848,
+        "benign": 4643,
+        "recall": 0.0,
+        "fpr": 0.00021537798836958864,
+        "balanced_accuracy": 0.4998923110058152
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i30_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 24,
+        "FN": 2380,
+        "FP": 1,
+        "TN": 2977,
+        "malicious": 2404,
+        "benign": 2978,
+        "recall": 0.009983361064891847,
+        "fpr": 0.000335795836131632,
+        "balanced_accuracy": 0.5048237826143801
+      },
+      "v9_episodes_post_guard": {
+        "TP": 24,
+        "FN": 2380,
+        "FP": 1,
+        "TN": 2977,
+        "malicious": 2404,
+        "benign": 2978,
+        "recall": 0.009983361064891847,
+        "fpr": 0.000335795836131632,
+        "balanced_accuracy": 0.5048237826143801
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i30_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 2,
+        "FN": 1599,
+        "FP": 0,
+        "TN": 2904,
+        "malicious": 1601,
+        "benign": 2904,
+        "recall": 0.0012492192379762648,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5006246096189881
+      },
+      "v9_episodes_post_guard": {
+        "TP": 2,
+        "FN": 1599,
+        "FP": 0,
+        "TN": 2904,
+        "malicious": 1601,
+        "benign": 2904,
+        "recall": 0.0012492192379762648,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5006246096189881
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i30_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 5,
+        "FN": 1113,
+        "FP": 0,
+        "TN": 2961,
+        "malicious": 1118,
+        "benign": 2961,
+        "recall": 0.004472271914132379,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5022361359570662
+      },
+      "v9_episodes_post_guard": {
+        "TP": 5,
+        "FN": 1113,
+        "FP": 0,
+        "TN": 2961,
+        "malicious": 1118,
+        "benign": 2961,
+        "recall": 0.004472271914132379,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5022361359570662
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i3600_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 99,
+        "FN": 621,
+        "FP": 4,
+        "TN": 10704,
+        "malicious": 720,
+        "benign": 10708,
+        "recall": 0.1375,
+        "fpr": 0.00037355248412401944,
+        "balanced_accuracy": 0.568563223757938
+      },
+      "v9_episodes_post_guard": {
+        "TP": 99,
+        "FN": 621,
+        "FP": 3,
+        "TN": 10705,
+        "malicious": 720,
+        "benign": 10708,
+        "recall": 0.1375,
+        "fpr": 0.0002801643630930146,
+        "balanced_accuracy": 0.5686099178184535
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 1
+    },
+    "A/A_i3600_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 82,
+        "FN": 608,
+        "FP": 0,
+        "TN": 12020,
+        "malicious": 690,
+        "benign": 12020,
+        "recall": 0.11884057971014493,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5594202898550724
+      },
+      "v9_episodes_post_guard": {
+        "TP": 82,
+        "FN": 608,
+        "FP": 0,
+        "TN": 12020,
+        "malicious": 690,
+        "benign": 12020,
+        "recall": 0.11884057971014493,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5594202898550724
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "A/A_i3600_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 91,
+        "FN": 599,
+        "FP": 12,
+        "TN": 10945,
+        "malicious": 690,
+        "benign": 10957,
+        "recall": 0.1318840579710145,
+        "fpr": 0.0010951902893127682,
+        "balanced_accuracy": 0.5653944338408509
+      },
+      "v9_episodes_post_guard": {
+        "TP": 91,
+        "FN": 599,
+        "FP": 9,
+        "TN": 10948,
+        "malicious": 690,
+        "benign": 10957,
+        "recall": 0.1318840579710145,
+        "fpr": 0.0008213927169845761,
+        "balanced_accuracy": 0.5655313326270149
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 3
+    },
+    "B/B_i1800_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1834,
+        "malicious": 24,
+        "benign": 1834,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1834,
+        "malicious": 24,
+        "benign": 1834,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i1800_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1829,
+        "malicious": 24,
+        "benign": 1829,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1829,
+        "malicious": 24,
+        "benign": 1829,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i1800_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1848,
+        "malicious": 24,
+        "benign": 1848,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1848,
+        "malicious": 24,
+        "benign": 1848,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i300_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1569,
+        "malicious": 30,
+        "benign": 1569,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1569,
+        "malicious": 30,
+        "benign": 1569,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i300_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1542,
+        "malicious": 30,
+        "benign": 1542,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1542,
+        "malicious": 30,
+        "benign": 1542,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i300_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1543,
+        "malicious": 30,
+        "benign": 1543,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1543,
+        "malicious": 30,
+        "benign": 1543,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i30_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1935,
+        "malicious": 30,
+        "benign": 1935,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1935,
+        "malicious": 30,
+        "benign": 1935,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i30_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 1,
+        "TN": 1978,
+        "malicious": 30,
+        "benign": 1979,
+        "recall": 0.0,
+        "fpr": 0.0005053057099545225,
+        "balanced_accuracy": 0.4997473471450227
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 1,
+        "TN": 1978,
+        "malicious": 30,
+        "benign": 1979,
+        "recall": 0.0,
+        "fpr": 0.0005053057099545225,
+        "balanced_accuracy": 0.4997473471450227
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i30_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1934,
+        "malicious": 30,
+        "benign": 1934,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 30,
+        "FP": 0,
+        "TN": 1934,
+        "malicious": 30,
+        "benign": 1934,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i3600_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1805,
+        "malicious": 24,
+        "benign": 1805,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1805,
+        "malicious": 24,
+        "benign": 1805,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i3600_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1839,
+        "malicious": 24,
+        "benign": 1839,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1839,
+        "malicious": 24,
+        "benign": 1839,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "B/B_i3600_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1815,
+        "malicious": 24,
+        "benign": 1815,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1815,
+        "malicious": 24,
+        "benign": 1815,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i1800_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 940,
+        "FP": 0,
+        "TN": 1164,
+        "malicious": 940,
+        "benign": 1164,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 940,
+        "FP": 0,
+        "TN": 1164,
+        "malicious": 940,
+        "benign": 1164,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i1800_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 940,
+        "FP": 0,
+        "TN": 1164,
+        "malicious": 940,
+        "benign": 1164,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 940,
+        "FP": 0,
+        "TN": 1164,
+        "malicious": 940,
+        "benign": 1164,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i1800_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 884,
+        "FP": 0,
+        "TN": 1164,
+        "malicious": 884,
+        "benign": 1164,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 884,
+        "FP": 0,
+        "TN": 1164,
+        "malicious": 884,
+        "benign": 1164,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i300_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 1000,
+        "FP": 0,
+        "TN": 511,
+        "malicious": 1000,
+        "benign": 511,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 1000,
+        "FP": 0,
+        "TN": 511,
+        "malicious": 1000,
+        "benign": 511,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i300_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 939,
+        "FP": 0,
+        "TN": 511,
+        "malicious": 939,
+        "benign": 511,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 939,
+        "FP": 0,
+        "TN": 511,
+        "malicious": 939,
+        "benign": 511,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i300_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 987,
+        "FP": 0,
+        "TN": 511,
+        "malicious": 987,
+        "benign": 511,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 987,
+        "FP": 0,
+        "TN": 511,
+        "malicious": 987,
+        "benign": 511,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i30_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 80,
+        "FP": 0,
+        "TN": 127,
+        "malicious": 80,
+        "benign": 127,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 80,
+        "FP": 0,
+        "TN": 127,
+        "malicious": 80,
+        "benign": 127,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i30_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 2365,
+        "FP": 0,
+        "TN": 380,
+        "malicious": 2365,
+        "benign": 380,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 2365,
+        "FP": 0,
+        "TN": 380,
+        "malicious": 2365,
+        "benign": 380,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i30_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 2379,
+        "FP": 0,
+        "TN": 380,
+        "malicious": 2379,
+        "benign": 380,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 2379,
+        "FP": 0,
+        "TN": 380,
+        "malicious": 2379,
+        "benign": 380,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i3600_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 1060,
+        "FP": 0,
+        "TN": 1232,
+        "malicious": 1060,
+        "benign": 1232,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 1060,
+        "FP": 0,
+        "TN": 1232,
+        "malicious": 1060,
+        "benign": 1232,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i3600_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 1031,
+        "FP": 0,
+        "TN": 1232,
+        "malicious": 1031,
+        "benign": 1232,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 1031,
+        "FP": 0,
+        "TN": 1232,
+        "malicious": 1031,
+        "benign": 1232,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "C/C_i3600_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 1079,
+        "FP": 0,
+        "TN": 1232,
+        "malicious": 1079,
+        "benign": 1232,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 1079,
+        "FP": 0,
+        "TN": 1232,
+        "malicious": 1079,
+        "benign": 1232,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i1800_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 36,
+        "FP": 0,
+        "TN": 811,
+        "malicious": 36,
+        "benign": 811,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 36,
+        "FP": 0,
+        "TN": 811,
+        "malicious": 36,
+        "benign": 811,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i1800_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 35,
+        "FP": 0,
+        "TN": 800,
+        "malicious": 35,
+        "benign": 800,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 35,
+        "FP": 0,
+        "TN": 800,
+        "malicious": 35,
+        "benign": 800,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i1800_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 27,
+        "FP": 0,
+        "TN": 799,
+        "malicious": 27,
+        "benign": 799,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 27,
+        "FP": 0,
+        "TN": 799,
+        "malicious": 27,
+        "benign": 799,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i300_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 134,
+        "FP": 1,
+        "TN": 549,
+        "malicious": 134,
+        "benign": 550,
+        "recall": 0.0,
+        "fpr": 0.0018181818181818182,
+        "balanced_accuracy": 0.4990909090909091
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 134,
+        "FP": 1,
+        "TN": 549,
+        "malicious": 134,
+        "benign": 550,
+        "recall": 0.0,
+        "fpr": 0.0018181818181818182,
+        "balanced_accuracy": 0.4990909090909091
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i300_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 115,
+        "FP": 0,
+        "TN": 547,
+        "malicious": 115,
+        "benign": 547,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 115,
+        "FP": 0,
+        "TN": 547,
+        "malicious": 115,
+        "benign": 547,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i300_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 99,
+        "FP": 0,
+        "TN": 564,
+        "malicious": 99,
+        "benign": 564,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 99,
+        "FP": 0,
+        "TN": 564,
+        "malicious": 99,
+        "benign": 564,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i30_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 1,
+        "FN": 553,
+        "FP": 0,
+        "TN": 676,
+        "malicious": 554,
+        "benign": 676,
+        "recall": 0.0018050541516245488,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5009025270758123
+      },
+      "v9_episodes_post_guard": {
+        "TP": 1,
+        "FN": 553,
+        "FP": 0,
+        "TN": 676,
+        "malicious": 554,
+        "benign": 676,
+        "recall": 0.0018050541516245488,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5009025270758123
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i30_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 4,
+        "FN": 478,
+        "FP": 0,
+        "TN": 687,
+        "malicious": 482,
+        "benign": 687,
+        "recall": 0.008298755186721992,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.504149377593361
+      },
+      "v9_episodes_post_guard": {
+        "TP": 4,
+        "FN": 478,
+        "FP": 0,
+        "TN": 687,
+        "malicious": 482,
+        "benign": 687,
+        "recall": 0.008298755186721992,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.504149377593361
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i30_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 2,
+        "FN": 409,
+        "FP": 0,
+        "TN": 656,
+        "malicious": 411,
+        "benign": 656,
+        "recall": 0.004866180048661801,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5024330900243309
+      },
+      "v9_episodes_post_guard": {
+        "TP": 2,
+        "FN": 409,
+        "FP": 0,
+        "TN": 656,
+        "malicious": 411,
+        "benign": 656,
+        "recall": 0.004866180048661801,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5024330900243309
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i3600_j0": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1151,
+        "malicious": 24,
+        "benign": 1151,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1151,
+        "malicious": 24,
+        "benign": 1151,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i3600_j30": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1152,
+        "malicious": 24,
+        "benign": 1152,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 24,
+        "FP": 0,
+        "TN": 1152,
+        "malicious": 24,
+        "benign": 1152,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    },
+    "D/D_i3600_j70": {
+      "v8_episodes_pre_guard": {
+        "TP": 0,
+        "FN": 23,
+        "FP": 0,
+        "TN": 1171,
+        "malicious": 23,
+        "benign": 1171,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "v9_episodes_post_guard": {
+        "TP": 0,
+        "FN": 23,
+        "FP": 0,
+        "TN": 1171,
+        "malicious": 23,
+        "benign": 1171,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "attacks_suppressed_by_guard": 0,
+      "false_alarms_suppressed_by_guard": 0
+    }
+  }
+}

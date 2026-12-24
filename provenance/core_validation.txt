@@ -1,0 +1,27 @@
+v9_evidence
+Command: python code/V9_ThreePath_Research_Prototype/tests/test_v9_evidence.py
+Exit code: 0
+test_added_ground_truth_label_cannot_affect_gate (__main__.TestThreePath.test_added_ground_truth_label_cannot_affect_gate) ... ok
+test_backward_time_rejected (__main__.TestThreePath.test_backward_time_rejected) ... ok
+test_benign_vertical_like_remains_unapproved (__main__.TestThreePath.test_benign_vertical_like_remains_unapproved) ... ok
+test_chunk_invariance (__main__.TestThreePath.test_chunk_invariance) ... ok
+test_horizontal (__main__.TestThreePath.test_horizontal) ... ok
+test_incremental_backward_rejected (__main__.TestThreePath.test_incremental_backward_rejected) ... ok
+test_no_backfill (__main__.TestThreePath.test_no_backfill) ... ok
+test_non_s0_not_suppressed (__main__.TestThreePath.test_non_s0_not_suppressed) ... ok
+test_rapid_vertical (__main__.TestThreePath.test_rapid_vertical) ... ok
+test_repeated_service (__main__.TestThreePath.test_repeated_service) ... ok
+test_same_port_diff_dest_not_repeat (__main__.TestThreePath.test_same_port_diff_dest_not_repeat) ... ok
+test_separate_sources (__main__.TestThreePath.test_separate_sources) ... ok
+test_window_expiration (__main__.TestThreePath.test_window_expiration) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.016s
+
+OK
+
+v8_representation_episode
+Command: python code/V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/tests/test_v8.py
+Exit code: 0
+PASS: chronological equivalence, label isolation, multi-head inference,
+      no backward episode alerts, feature schema, synthetic end-to-end scoring

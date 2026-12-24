@@ -1,0 +1,108 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "lightgbm": "4.6.0",
+    "joblib": "1.5.3",
+    "thrift": "0.20.0",
+    "matplotlib": "3.10.8"
+  },
+  "checks": [
+    {
+      "name": "v9_evidence",
+      "command": [
+        "python",
+        "code/V9_ThreePath_Research_Prototype/tests/test_v9_evidence.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "v8_representation_episode",
+      "command": [
+        "python",
+        "code/V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/tests/test_v8.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "repository_integrity_and_syntax",
+      "command": [
+        "python",
+        "scripts/verify_repository.py"
+      ],
+      "exit_code": 0,
+      "archived_source_files": 83,
+      "archived_result_files": 22,
+      "python_files_parsed": 61
+    },
+    {
+      "name": "archived_metric_regeneration",
+      "command": [
+        "python",
+        "scripts/reproduce_results.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "aggregate_rows": 28,
+      "protocol_rows": 72,
+      "stage_rows": 16,
+      "comparison_rows": 16
+    },
+    {
+      "name": "repository_utility_tests",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests_passed": 20,
+      "tests_skipped": 0,
+      "includes_synthetic_A_model_prediction": true
+    },
+    {
+      "name": "figure_regeneration",
+      "command": [
+        "python",
+        "scripts/make_figures.py"
+      ],
+      "exit_code": 0,
+      "figures": 3,
+      "formats": [
+        "PNG",
+        "PDF",
+        "SVG"
+      ]
+    }
+  ],
+  "scope": "Archived source/evidence identity, metric and figure regeneration, original synthetic core invariants, and repository utility tests. Full target replay and source refitting were not performed.",
+  "passed_v9_unittest_cases": 13,
+  "passed_v8_aggregate_suites": 1,
+  "v8_named_check_categories": [
+    "chronological equivalence",
+    "label isolation",
+    "multi-head inference",
+    "no backward episode alerts",
+    "feature schema",
+    "synthetic end-to-end scoring"
+  ],
+  "release_date": "2026-12-24",
+  "status": "passed",
+  "full_dataset_replay_performed": false,
+  "source_refitting_performed": false,
+  "original_model_availability": {
+    "A": "included and verified",
+    "B": "not included; exact import required",
+    "C": "not included; exact import required",
+    "D": "included and verified"
+  },
+  "github_actions_executed": false,
+  "synthetic_model_inference_performed": true
+}

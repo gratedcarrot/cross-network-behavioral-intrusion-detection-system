@@ -1,0 +1,133 @@
+{
+  "experiment": "IoT-23-only original Hybrid Detector source ablation",
+  "frozen_dual_source_reference_sha256": "735cf3406bcdff1b74d1d34eb441d4807801ceaf74dc4f8937b07e883bb3a675",
+  "trained_model_sha256": "c0e2276a213a72099b36f8baf682ccb6869758d68a15aa74a61fc87237a3c3a2",
+  "rows_iot23_source": 166506,
+  "training_source_sha256": {
+    "hakai": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a",
+    "muhstik": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0"
+  },
+  "legacy_training_argument_path_swap_reproduced": true,
+  "source_label_counts": {
+    "scan": 145597,
+    "credential": 0,
+    "other": 14192
+  },
+  "models": {
+    "scan": {
+      "status": "trained_iot23_only",
+      "training_rows": 61652,
+      "training_attack_rows": 60000,
+      "training_benign_rows": 1652,
+      "threshold": 0.5,
+      "calibration": {
+        "IoT23": {
+          "n": 742,
+          "q99": 0.001243388670644386
+        }
+      },
+      "source_holdout": {
+        "rows": 29656,
+        "positives": 29457,
+        "recall": 1.0,
+        "fpr": 0.0
+      },
+      "nontrivial_trees": 160
+    },
+    "credential": {
+      "status": "inactive_no_iot_credential_positive_labels",
+      "training_rows": 0,
+      "training_attack_rows": 0,
+      "threshold": 0.5,
+      "reason": "Original IoT-23 taxonomy contains no credential positives; CIC strictly excluded"
+    },
+    "other": {
+      "status": "trained_iot23_only",
+      "training_rows": 12770,
+      "training_attack_rows": 8458,
+      "training_benign_rows": 4312,
+      "threshold": 0.5,
+      "calibration": {
+        "IoT23": {
+          "n": 1376,
+          "q99": 0.006508716286171631
+        }
+      },
+      "source_holdout": {
+        "rows": 3845,
+        "positives": 2816,
+        "recall": 1.0,
+        "fpr": 0.0
+      },
+      "nontrivial_trees": 160
+    }
+  },
+  "features": [
+    "bh_is_tcp",
+    "bh_is_udp",
+    "bh_is_s0",
+    "bh_is_rej",
+    "bh_is_sf",
+    "bh_ln_events_300",
+    "bh_ln_failed_300",
+    "bh_failure_fraction_300",
+    "bh_ln_distinct_dst_300",
+    "bh_ln_distinct_ports_300",
+    "bh_ln_distinct_dest_port_300",
+    "bh_destination_diversity_300",
+    "bh_port_diversity_300",
+    "bh_pair_diversity_300",
+    "bh_current_failed",
+    "em_src_rate_short",
+    "em_src_rate_long",
+    "em_src_burst_ratio",
+    "em_src_fail_short",
+    "em_src_fail_long",
+    "em_src_fail_shift",
+    "em_role_rate_short",
+    "em_role_rate_long",
+    "em_role_burst_ratio",
+    "em_role_auth",
+    "em_role_web",
+    "em_role_dns",
+    "em_role_iot",
+    "em_local_adaptation_protected",
+    "flow_log_duration",
+    "flow_log_orig_pkts",
+    "flow_log_resp_pkts",
+    "flow_log_orig_bytes",
+    "flow_log_resp_bytes",
+    "flow_log_ip_bytes",
+    "flow_response_fraction",
+    "flow_packet_asymmetry"
+  ],
+  "feature_engine": "Unchanged original V8 HostBehavior, includes 1s/300s and flow morphology",
+  "episode_engine": "Unchanged original V8 EpisodeDecisions",
+  "evidence_guard": "Unchanged original V9 CausalS0Verifier",
+  "original_training_logic": {
+    "random_seed": 20261217,
+    "source_splits": "IoT-23 chronological 60/20/20 each capture",
+    "per_class_sample_cap": 60000,
+    "balance": "equal specialist-positive and true-benign total weight",
+    "threshold": "max(.5, source-benign 99th percentile)",
+    "lightgbm": {
+      "n_estimators": 160,
+      "learning_rate": 0.04,
+      "max_depth": 5,
+      "num_leaves": 15,
+      "min_child_samples": 120,
+      "reg_alpha": 1.0,
+      "reg_lambda": 15.0,
+      "colsample_bytree": 0.85
+    }
+  },
+  "no_cic_loaded": true,
+  "target_training": false,
+  "target_calibration": false,
+  "comparability_limitation": "Credential head cannot be retrained without CIC positive labels, so it is explicitly inactive. Other specialist source composition and source-domain calibrations also change when CIC is removed.",
+  "warnings": [
+    "Experimental IoT-only ablation; do not replace the original frozen dual-source Hybrid Detector.",
+    "CTU-SME-11 and IoT-SFC were already inspected during Hybrid Detector development.",
+    "Original IoT source manifest uses reversed argument slots; matched here explicitly."
+  ]
+}

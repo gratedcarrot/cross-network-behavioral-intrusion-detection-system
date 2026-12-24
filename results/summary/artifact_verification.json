@@ -1,0 +1,9 @@
+{
+  "raw_files_verified": 22,
+  "rows_recomputed": 28,
+  "protocol_rows_recomputed": 72,
+  "stage_rows_recomputed": 16,
+  "committed_rows_matched": 28,
+  "model_inference_performed": false,
+  "data_download_performed": false
+}

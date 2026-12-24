@@ -1,0 +1,195 @@
+{
+  "purpose": "final four source-ablation/conventional comparison",
+  "cases": {
+    "ctu-idseval6": {
+      "rows": {
+        "rows": 286702,
+        "malicious": 174797,
+        "benign": 78742,
+        "unknown": 33163
+      },
+      "models": {
+        "iot_only_hybrid": {
+          "TP": 164144,
+          "FN": 10653,
+          "FP": 385,
+          "TN": 78357,
+          "recall": 0.9390550181067181,
+          "fpr": 0.004889385588377232,
+          "balanced_accuracy": 0.9670828162591705,
+          "precision": 0.9976599869931745,
+          "positive_prediction_rate": 0.648929750452593
+        },
+        "original_dual_source_hybrid": {
+          "TP": 164094,
+          "FN": 10703,
+          "FP": 620,
+          "TN": 78122,
+          "recall": 0.9387689720075287,
+          "fpr": 0.007873815752711387,
+          "balanced_accuracy": 0.9654475781274087,
+          "precision": 0.9962358998020812,
+          "positive_prediction_rate": 0.6496594212330253
+        },
+        "combined_source_stateless_lightgbm": {
+          "TP": 14111,
+          "FN": 160686,
+          "FP": 0,
+          "TN": 78742,
+          "recall": 0.08072793011321705,
+          "fpr": 0.0,
+          "balanced_accuracy": 0.5403639650566086,
+          "precision": 1.0,
+          "positive_prediction_rate": 0.05565613179826378
+        }
+      },
+      "delta_iot_minus_dual_recall_pp": 0.02860460991893632,
+      "delta_iot_minus_dual_fpr_pp": -0.29844301643341553,
+      "source_file": "/home/aryanpaode/remaining_four_ablations/REMAINING_CTU_IDSEVAL6.json"
+    },
+    "ton-iot": {
+      "rows": {
+        "rows": 2000000,
+        "malicious": 1761319,
+        "benign": 238681,
+        "unknown": 0
+      },
+      "models": {
+        "iot_only_hybrid": {
+          "TP": 1730446,
+          "FN": 30873,
+          "FP": 26004,
+          "TN": 212677,
+          "recall": 0.9824716590237202,
+          "fpr": 0.10894876425019168,
+          "balanced_accuracy": 0.9367614473867644,
+          "precision": 0.9851951379202368,
+          "positive_prediction_rate": 0.878225
+        },
+        "original_dual_source_hybrid": {
+          "TP": 1730469,
+          "FN": 30850,
+          "FP": 768,
+          "TN": 237913,
+          "recall": 0.9824847174191614,
+          "fpr": 0.0032176838541819416,
+          "balanced_accuracy": 0.9896335167824897,
+          "precision": 0.9995563865605922,
+          "positive_prediction_rate": 0.8656185
+        },
+        "combined_source_stateless_lightgbm": {
+          "TP": 64492,
+          "FN": 1696827,
+          "FP": 632,
+          "TN": 238049,
+          "recall": 0.036615740816967286,
+          "fpr": 0.002647885671670556,
+          "balanced_accuracy": 0.5169839275726484,
+          "precision": 0.9902954363982557,
+          "positive_prediction_rate": 0.032562
+        }
+      },
+      "delta_iot_minus_dual_recall_pp": -0.001305839544119003,
+      "delta_iot_minus_dual_fpr_pp": 10.573108039600973,
+      "source_file": "/home/aryanpaode/remaining_four_ablations/REMAINING_TON_IOT.json"
+    },
+    "mirai34": {
+      "rows": {
+        "rows": 23145,
+        "malicious": 21222,
+        "benign": 1923,
+        "unknown": 0
+      },
+      "models": {
+        "iot_only_hybrid": {
+          "TP": 21190,
+          "FN": 32,
+          "FP": 103,
+          "TN": 1820,
+          "recall": 0.9984921308076524,
+          "fpr": 0.053562142485699425,
+          "balanced_accuracy": 0.9724649941609765,
+          "precision": 0.9951627295355281,
+          "positive_prediction_rate": 0.9199827176496004
+        },
+        "original_dual_source_hybrid": {
+          "TP": 20819,
+          "FN": 403,
+          "FP": 65,
+          "TN": 1858,
+          "recall": 0.9810102723588728,
+          "fpr": 0.03380135205408216,
+          "balanced_accuracy": 0.9736044601523953,
+          "precision": 0.9968875694311434,
+          "positive_prediction_rate": 0.9023115143659538
+        },
+        "combined_source_stateless_lightgbm": {
+          "TP": 121,
+          "FN": 21101,
+          "FP": 2,
+          "TN": 1921,
+          "recall": 0.005701630383564226,
+          "fpr": 0.0010400416016640667,
+          "balanced_accuracy": 0.5023307943909501,
+          "precision": 0.983739837398374,
+          "positive_prediction_rate": 0.005314322747893714
+        }
+      },
+      "delta_iot_minus_dual_recall_pp": 1.7481858448779586,
+      "delta_iot_minus_dual_fpr_pp": 1.9760790431617263,
+      "source_file": "/home/aryanpaode/remaining_four_ablations/REMAINING_MIRAI34.json"
+    },
+    "hideandseek": {
+      "rows": {
+        "rows": 1008748,
+        "malicious": 539473,
+        "benign": 469275,
+        "unknown": 0
+      },
+      "models": {
+        "iot_only_hybrid": {
+          "TP": 539438,
+          "FN": 35,
+          "FP": 43483,
+          "TN": 425792,
+          "recall": 0.9999351218689351,
+          "fpr": 0.09265995418464652,
+          "balanced_accuracy": 0.9536375838421444,
+          "precision": 0.925404986267436,
+          "positive_prediction_rate": 0.5778658297215955
+        },
+        "original_dual_source_hybrid": {
+          "TP": 539438,
+          "FN": 35,
+          "FP": 43645,
+          "TN": 425630,
+          "recall": 0.9999351218689351,
+          "fpr": 0.09300516754568217,
+          "balanced_accuracy": 0.9534649771616265,
+          "precision": 0.9251478777463928,
+          "positive_prediction_rate": 0.5780264248355387
+        },
+        "combined_source_stateless_lightgbm": {
+          "TP": 266813,
+          "FN": 272660,
+          "FP": 47246,
+          "TN": 422029,
+          "recall": 0.49458082239518936,
+          "fpr": 0.10067870651536945,
+          "balanced_accuracy": 0.69695105793991,
+          "precision": 0.8495632986158652,
+          "positive_prediction_rate": 0.31133543759194565
+        }
+      },
+      "delta_iot_minus_dual_recall_pp": 0.0,
+      "delta_iot_minus_dual_fpr_pp": -0.03452133610356428,
+      "source_file": "/home/aryanpaode/remaining_four_ablations/REMAINING_HIDEANDSEEK.json"
+    }
+  },
+  "cautions": [
+    "All four are retrospective evaluations; Mirai and Hide-and-Seek are within IoT23 family.",
+    "FPR alone can hide TCP-specific false positives; inspect detailed per-capture results.",
+    "No single-factor evidence for CIR training benefits: IoT-only credential head inactive; source weighting changes.",
+    "Do not interpret a 0.5 balanced accuracy from predicting every flow benign as successful attack detection."
+  ]
+}

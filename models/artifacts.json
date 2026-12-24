@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-24",
+  "models": {
+    "A": {
+      "description": "Original IoT-23-only stateless LightGBM",
+      "path": "code/iot23_baseline/iot23_only_lightgbm.joblib",
+      "sha256": "4e0d2366688e2c0b24dd7f47351fc062a5adfaacaa0479b33d2f9a457ee38d4b",
+      "included_in_initial_snapshot": true
+    },
+    "B": {
+      "description": "Pooled IoT-23+CIC-IDS2017 stateless LightGBM",
+      "path": "models/external/iot23_cic2017_stateless_lightgbm.joblib",
+      "sha256": "a7711528f1921623f71a7f525b93ac46d204493fb3861ad22980f5542bf43681",
+      "included_in_initial_snapshot": false,
+      "recorded_home_relative_path": "iot_cic_sfc_work/iot23_cic2017_stateless_lightgbm.joblib"
+    },
+    "C": {
+      "description": "IoT-23-only hybrid, credential specialist inactive",
+      "path": "models/external/iot23_only_hybrid.joblib",
+      "sha256": "c0e2276a213a72099b36f8baf682ccb6869758d68a15aa74a61fc87237a3c3a2",
+      "included_in_initial_snapshot": false,
+      "recorded_home_relative_path": "iot_only_hybrid_ablation_work/iot23_only_hybrid.joblib",
+      "pickle_module_directory": "code/iot_only_hybrid"
+    },
+    "D": {
+      "description": "Original dual-source V9 specialist bundle",
+      "path": "code/V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v8_multiscale_specialists.joblib",
+      "sha256": "735cf3406bcdff1b74d1d34eb441d4807801ceaf74dc4f8937b07e883bb3a675",
+      "included_in_initial_snapshot": true
+    }
+  },
+  "feature_modules": {
+    "stateless_A_B": {
+      "path": "code/iot23_baseline/iot23_single_source_baseline.py",
+      "sha256": "e466ea6c7302324102db7e121e45f4b0eebd2256e320156a1c505b7b761f241a"
+    }
+  },
+  "notes": [
+    "A model hash identifies a serialized artifact, not the complete detector or replay policy.",
+    "Original B/C artifacts can be imported after exact identity verification. Refits remain separate.",
+    "Historical V3-V8 support models inside code/ are not additional A/B/C/D configurations."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source_archive_sha256": "1654712980ae8cb27e4417359ffe1483156c582d674d2dcf031112b141652a63",
+  "converted_zip_sha256": "560a7ccb3b10c5a1f25fd4fe7839d9c91d4fe508a9797ddd55b0dc59f8e18399",
+  "conversion": "byte-identical original daily Zeek logs; ZIP instead of tar for original V9 loader",
+  "day_uncompressed_sha256": {
+    "2023-02-20": "07a2d5b87e0ce5de98315893d31849ec4ddff3f8edf229c85e38aa001e4212db",
+    "2023-02-21": "730bd11adaf2bbdd986f80a73a42a74a1b1a1a4c74f3d2bf4b0a9a80a69a32f3",
+    "2023-02-22": "e298d57fd46cf3f0a9b877909c047b54ace571db20689859e80b4aacd2331892",
+    "2023-02-23": "9a8abffeced9dae4159e45fc09d069d76da9d1e493b4335ec295091697b7c69a",
+    "2023-02-24": "8570825f8b9d91dfbcb78418c562ec7c045da84303d754fb7ae61e817c9d56e8",
+    "2023-02-25": "7e2aca80c71e2cc777ca6552b024527cf63bffbc4e18f684fe6e1097c8d933b7",
+    "2023-02-26": "0bd54e92cb6b127c23c3a4a00c3bd0d9ad6c3c098f6051aee6088d7fd390fde2"
+  },
+  "daily_row_counts": {
+    "2023-02-20": 13899,
+    "2023-02-21": 66326,
+    "2023-02-22": 35672,
+    "2023-02-23": 19455,
+    "2023-02-24": 28904,
+    "2023-02-25": 17919,
+    "2023-02-26": 2365
+  }
+}
