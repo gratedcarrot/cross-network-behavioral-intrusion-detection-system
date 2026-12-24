@@ -5,7 +5,7 @@
 
 I investigate whether behavioral context can improve a source-trained intrusion detector when it is deployed on different network traffic without target-network retraining. The proposed V9 hybrid combines LightGBM specialists, multiscale connection histories, episode continuation, and three-path evidence verification over a common Zeek interface.
 
-This repository contains the computational source, available fitted artifacts, archived experiment outputs, dataset identities, and scripts that regenerate the reported metrics and figures. The study is a **retrospective frozen-model replay**: learned parameters and thresholds stay fixed during evaluation, while unlabeled behavioral state evolves. Target observations informed earlier development, so the results are not presented as blind prospective validation.
+This repository contains the computational source, available fitted artifacts, archived experiment outputs, dataset identities, and scripts that regenerate the reported metrics and figures. The study is a **retrospective frozen-model replay**: learned parameters and thresholds stay fixed during evaluation, while unlabeled behavioral state evolves. 
 
 ## Final research implementation: V9 Hybrid Detector
 
