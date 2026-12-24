@@ -1,0 +1,6 @@
+# Preserve byte identity on every platform, including archived source hashes.
+* -text
+*.joblib binary
+*.png binary
+*.pdf binary
+*.docx binary
