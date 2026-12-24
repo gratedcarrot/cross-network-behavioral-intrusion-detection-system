@@ -115,8 +115,4 @@ Raw third-party traffic datasets, virtual environments and generated replay outp
 
 The release checks regenerate the reported arithmetic and figures, verify source/artifact identities, and exercise the software with synthetic inputs. The final V9 three-path evidence suite passes **13 tests**; the underlying V8 behavioral-feature and episode tests also pass. Detailed commands and environment versions are recorded in [provenance/validation.json](provenance/validation.json). Full target-dataset replay and source refitting were **not** performed while assembling this repository.
 
-## Citation, authorship and terms
 
-The manuscript is not redistributed in this repository. [CITATION.cff](CITATION.cff) records its bibliographic identity without claiming an assigned publication DOI. Dataset sources are listed in [DATASETS.md](DATASETS.md), and the numerical prior-work evidence is catalogued in [`results/summary/prior_work_cross_network_results.csv`](results/summary/prior_work_cross_network_results.csv).
-
-I retain responsibility for the research design, verification, interpretation and manuscript. AI assistance in drafting, code generation and figure preparation is disclosed in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md). The repository is a review snapshot; [LICENSE.md](LICENSE.md) records its current licensing status and separates third-party dataset/dependency terms.
