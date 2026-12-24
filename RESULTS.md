@@ -33,7 +33,7 @@ The original A-to-D comparison improves recall and FPR simultaneously on IoT-SFC
 Figure 2 in the manuscript reports the following C-to-D changes, computed from the unrounded counts. A positive specificity gain means fewer false positives at the fixed operating point.
 
 | Case | Specificity gain (pp) | Recall change (pp) | BA change (pp) |
-|---|---:|---:|---:|---:|
+|---|---:|---:|---:|
 | IoT-SFC | +4.282495 | -0.007324 | +2.137585 |
 | CTU-SME-11 | +5.149387 | -8.881256 | -1.865935 |
 | CTU-IDSEVAL-6 | -0.298443 | -0.028605 | -0.163524 |
