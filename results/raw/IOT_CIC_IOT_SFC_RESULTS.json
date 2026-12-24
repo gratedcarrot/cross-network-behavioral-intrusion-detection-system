@@ -1,0 +1,377 @@
+{
+  "dataset": "IoT-SFC V3 audited deduplicated Zeek",
+  "model": "IoT23_Hakai_Muhstik_plus_CIC2017_Tuesday_stateless_LightGBM",
+  "model_sha256": "a7711528f1921623f71a7f525b93ac46d204493fb3861ad22980f5542bf43681",
+  "baseline_feature_code_sha256": "e466ea6c7302324102db7e121e45f4b0eebd2256e320156a1c505b7b761f241a",
+  "training_labels_byte_match_v8": false,
+  "input_manifest_sha256": "6f078575ea5dc474692cb2775ff8494eafde89fe8672cd01087d71bf3991d988",
+  "input_manifest_source_archive_md5": "f4f5d496169670e9774d64127c117a48",
+  "prepared_dir": "/home/aryanpaode/iot_sfc_v3_work_dedup",
+  "partitions": 1406,
+  "counts": {
+    "rows": 11547665,
+    "malicious": 5829876,
+    "benign": 5717789,
+    "unknown": 0
+  },
+  "overall": {
+    "TP": 68893,
+    "FN": 5760983,
+    "FP": 230687,
+    "TN": 5487102,
+    "recall": 0.011817232476299667,
+    "fpr": 0.040345490188602624,
+    "balanced_accuracy": 0.48573587114384853,
+    "precision": 0.22996528473195807,
+    "positive_prediction_rate": 0.025942907072555362
+  },
+  "by_protocol": {
+    "icmp": {
+      "TP": 0,
+      "FN": 255,
+      "FP": 0,
+      "TN": 9602,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "balanced_accuracy": 0.5,
+      "precision": null,
+      "positive_prediction_rate": 0.0
+    },
+    "tcp": {
+      "TP": 68893,
+      "FN": 5648634,
+      "FP": 230634,
+      "TN": 992219,
+      "recall": 0.012049440256250649,
+      "fpr": 0.18860320905292788,
+      "balanced_accuracy": 0.4117231156016613,
+      "precision": 0.23000597608896695,
+      "positive_prediction_rate": 0.04315714701500494
+    },
+    "udp": {
+      "TP": 0,
+      "FN": 112094,
+      "FP": 53,
+      "TN": 4440257,
+      "recall": 0.0,
+      "fpr": 1.1936103560337003e-05,
+      "balanced_accuracy": 0.49999403194821984,
+      "precision": 0.0,
+      "positive_prediction_rate": 1.1642200472541541e-05
+    },
+    "unknown_transport": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 0,
+      "TN": 45024,
+      "recall": null,
+      "fpr": 0.0,
+      "balanced_accuracy": null,
+      "precision": null,
+      "positive_prediction_rate": 0.0
+    }
+  },
+  "by_attack_family": {
+    "HttpFlood": {
+      "TP": 6263,
+      "FN": 120244,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.04950714189728632,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.04950714189728632
+    },
+    "HydraBruteForce": {
+      "TP": 6815,
+      "FN": 87713,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.07209504062288423,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.07209504062288423
+    },
+    "botnetSim": {
+      "TP": 2435,
+      "FN": 317288,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.007615967571929451,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.007615967571929451
+    },
+    "cameraTapoC200Attack": {
+      "TP": 2556,
+      "FN": 385794,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.006581691772885284,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.006581691772885284
+    },
+    "mitmArpSpoof": {
+      "TP": 3458,
+      "FN": 10028,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.2564140590241732,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.2564140590241732
+    },
+    "mqtt_brute_force": {
+      "TP": 50,
+      "FN": 408,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.1091703056768559,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.1091703056768559
+    },
+    "mqtt_dos": {
+      "TP": 4232,
+      "FN": 697453,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.006031196334537577,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.006031196334537577
+    },
+    "mqtt_malformed": {
+      "TP": 2917,
+      "FN": 86291,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.0326988610886916,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.0326988610886916
+    },
+    "mqtt_sniff": {
+      "TP": 2010,
+      "FN": 2958,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.40458937198067635,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.40458937198067635
+    },
+    "mqtt_spoof": {
+      "TP": 1710,
+      "FN": 2261,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.430622009569378,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.430622009569378
+    },
+    "scanning": {
+      "TP": 26369,
+      "FN": 3294138,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.007941257163439198,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.007941257163439198
+    },
+    "slowloris": {
+      "TP": 5362,
+      "FN": 11219,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.32338218442795974,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.32338218442795974
+    },
+    "synFlood": {
+      "TP": 2898,
+      "FN": 724535,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.003983872054196057,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.003983872054196057
+    },
+    "udpFlood": {
+      "TP": 1818,
+      "FN": 20653,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.08090427662320324,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.08090427662320324
+    }
+  },
+  "by_day": {
+    "2025-04-06": {
+      "TP": 4747,
+      "FN": 310897,
+      "FP": 15089,
+      "TN": 528096,
+      "recall": 0.015039094676280873,
+      "fpr": 0.027778749413183354,
+      "balanced_accuracy": 0.49363017263154874,
+      "precision": 0.23931236136317807,
+      "positive_prediction_rate": 0.02309656520681067
+    },
+    "2025-04-07": {
+      "TP": 1010,
+      "FN": 43831,
+      "FP": 32356,
+      "TN": 1994502,
+      "recall": 0.02252402934814121,
+      "fpr": 0.015963624486767202,
+      "balanced_accuracy": 0.503280202430687,
+      "precision": 0.0302703350716298,
+      "positive_prediction_rate": 0.01610562152127312
+    },
+    "2025-04-08": {
+      "TP": 0,
+      "FN": 7485,
+      "FP": 12191,
+      "TN": 1713745,
+      "recall": 0.0,
+      "fpr": 0.007063413707113126,
+      "balanced_accuracy": 0.4964682931464434,
+      "precision": 0.0,
+      "positive_prediction_rate": 0.007032913527642737
+    },
+    "2025-04-09": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 0,
+      "TN": 1,
+      "recall": null,
+      "fpr": 0.0,
+      "balanced_accuracy": null,
+      "precision": null,
+      "positive_prediction_rate": 0.0
+    },
+    "2025-04-10": {
+      "TP": 12359,
+      "FN": 944119,
+      "FP": 23239,
+      "TN": 100761,
+      "recall": 0.012921363585989432,
+      "fpr": 0.18741129032258064,
+      "balanced_accuracy": 0.41275503663170443,
+      "precision": 0.3471824259789876,
+      "positive_prediction_rate": 0.03294652922132612
+    },
+    "2025-04-11": {
+      "TP": 554,
+      "FN": 134363,
+      "FP": 33537,
+      "TN": 189824,
+      "recall": 0.004106228273679373,
+      "fpr": 0.15014707133295427,
+      "balanced_accuracy": 0.4269795784703626,
+      "precision": 0.016250623331671116,
+      "positive_prediction_rate": 0.09515236771445637
+    },
+    "2025-04-12": {
+      "TP": 61,
+      "FN": 29114,
+      "FP": 29243,
+      "TN": 170956,
+      "recall": 0.0020908311910882607,
+      "fpr": 0.14606966068761582,
+      "balanced_accuracy": 0.42801058525173624,
+      "precision": 0.002081627081627082,
+      "positive_prediction_rate": 0.12775641528682413
+    },
+    "2025-04-13": {
+      "TP": 9316,
+      "FN": 479154,
+      "FP": 25483,
+      "TN": 179451,
+      "recall": 0.019071795606690277,
+      "fpr": 0.12434735085442142,
+      "balanced_accuracy": 0.4473622223761345,
+      "precision": 0.2677088422081094,
+      "positive_prediction_rate": 0.05018575029852727
+    },
+    "2025-04-14": {
+      "TP": 40682,
+      "FN": 3785551,
+      "FP": 24270,
+      "TN": 169452,
+      "recall": 0.010632389611401083,
+      "fpr": 0.1252826214885248,
+      "balanced_accuracy": 0.4426748840614382,
+      "precision": 0.626339450671265,
+      "positive_prediction_rate": 0.016157394796707924
+    },
+    "2025-04-15": {
+      "TP": 159,
+      "FN": 10759,
+      "FP": 14866,
+      "TN": 160808,
+      "recall": 0.014563106796116505,
+      "fpr": 0.08462265332377017,
+      "balanced_accuracy": 0.46497022673617316,
+      "precision": 0.010582362728785358,
+      "positive_prediction_rate": 0.08052328074086777
+    },
+    "2025-04-16": {
+      "TP": 0,
+      "FN": 7635,
+      "FP": 14695,
+      "TN": 160553,
+      "recall": 0.0,
+      "fpr": 0.08385259746188259,
+      "balanced_accuracy": 0.4580737012690587,
+      "precision": 0.0,
+      "positive_prediction_rate": 0.08035191898645583
+    },
+    "2025-04-17": {
+      "TP": 5,
+      "FN": 8075,
+      "FP": 5718,
+      "TN": 118953,
+      "recall": 0.0006188118811881188,
+      "fpr": 0.045864715932333905,
+      "balanced_accuracy": 0.4773770479744271,
+      "precision": 0.0008736676568233444,
+      "positive_prediction_rate": 0.04311078635942479
+    }
+  },
+  "unscored_unknown_predicted_positive": 0,
+  "threshold": 0.5,
+  "source_only_training": true,
+  "target_training": false,
+  "target_threshold_calibration": false,
+  "smoke_test": false,
+  "notes": [
+    "Identical audited IoT-SFC deduplicated Zeek population expected as frozen V9.",
+    "IoT-23 and CIC training labels are source-only. Target attack labels used for scoring only.",
+    "Fixed original baseline 0.5 threshold and stateless feature code.",
+    "CIC source label archive may not be byte-identical to original V8.",
+    "IoT-SFC was inspected during Hybrid Detector development; not blind validation."
+  ]
+}

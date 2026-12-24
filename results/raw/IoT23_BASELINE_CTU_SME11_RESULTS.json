@@ -1,0 +1,343 @@
+{
+  "baseline": "IoT-23-only conventional LightGBM; flow-only, no episodes",
+  "dataset": "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1",
+  "model_sha256": "4e0d2366688e2c0b24dd7f47351fc062a5adfaacaa0479b33d2f9a457ee38d4b",
+  "input_sha256": "1e80c271cc4c3db5ce1a47bfed67587af29df1a9cde401a9d3a96f9782e7eb40",
+  "source_training": [
+    "Hakai",
+    "Muhstik"
+  ],
+  "training_provenance": {
+    "baseline": "stateless Zeek-flow LightGBM; IoT-23-only source fit",
+    "source_training_captures": [
+      "Hakai",
+      "Muhstik"
+    ],
+    "source_lineage": {
+      "Hakai": {
+        "path": "2018-07-31-15-15-09-192.168.100.113-zeek-conn-log.labeled",
+        "sha256": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a",
+        "rows": 10403,
+        "train": 6241,
+        "calibration": 2081,
+        "holdout": 2081
+      },
+      "Muhstik": {
+        "path": "2018-05-19-20-57-19-192.168.2.5-zeek-conn-log.labeled",
+        "sha256": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+        "rows": 156103,
+        "train": 93661,
+        "calibration": 31221,
+        "holdout": 31221
+      }
+    },
+    "split": "per capture: earliest 60% fit, next 20% calibration, last 20% diagnostic",
+    "training_method": "class/capture balanced sample weights; all negative rows benign; no IP, UID, absolute timestamp, labels, or target-specific tuning",
+    "source_calibration": {
+      "Hakai": {
+        "source_benign_rows": 399,
+        "q95": 0.0012238860909217343
+      },
+      "Muhstik": {
+        "source_benign_rows": 977,
+        "q95": 0.0012845764886836868
+      }
+    },
+    "threshold": 0.5,
+    "threshold_policy": "max(0.5, per-capture benign 95th percentile score); predict score > threshold",
+    "source_holdouts": {
+      "Hakai": {
+        "TP": 1643,
+        "FN": 0,
+        "FP": 0,
+        "TN": 438,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 1.0
+      },
+      "Muhstik": {
+        "TP": 30630,
+        "FN": 0,
+        "FP": 0,
+        "TN": 591,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 1.0
+      }
+    },
+    "feature_columns": [
+      "log_duration",
+      "log_orig_bytes",
+      "log_resp_bytes",
+      "log_orig_pkts",
+      "log_resp_pkts",
+      "log_orig_ip_bytes",
+      "log_resp_ip_bytes",
+      "log_missed_bytes",
+      "src_port_log",
+      "src_is_well_known",
+      "src_is_dynamic",
+      "src_missing",
+      "dst_port_log",
+      "dst_is_well_known",
+      "dst_is_dynamic",
+      "dst_missing",
+      "proto_tcp",
+      "proto_udp",
+      "proto_icmp",
+      "proto_other",
+      "state_S0",
+      "state_S1",
+      "state_SF",
+      "state_REJ",
+      "state_RSTO",
+      "state_RSTR",
+      "state_RSTOS0",
+      "state_RSTRH",
+      "state_SH",
+      "state_SHR",
+      "state_OTH",
+      "state_-",
+      "service_http",
+      "service_dns",
+      "service_ssl",
+      "service_tls",
+      "service_ssh",
+      "service_ftp",
+      "service_smtp",
+      "service_dhcp",
+      "service_ntp",
+      "service_mqtt",
+      "service_-",
+      "service_other",
+      "history_len",
+      "history_has_S",
+      "history_has_h",
+      "history_has_A",
+      "history_has_a",
+      "history_has_D",
+      "history_has_d",
+      "history_has_F",
+      "history_has_f",
+      "history_has_R",
+      "history_has_r",
+      "history_has_T",
+      "history_has_t",
+      "history_has_C",
+      "history_has_c",
+      "history_has_I",
+      "history_has_i"
+    ],
+    "limitations": [
+      "Source data are controlled IoT-23 captures, not office traffic",
+      "IoT-23 holdouts share capture lineage and are not external validation",
+      "Target labels may not be used for calibration or selection"
+    ]
+  },
+  "identical_population_checks": {
+    "expected_v9": {
+      "rows": 184540,
+      "malicious": 2038,
+      "benign": 173108,
+      "unknown": 9394
+    },
+    "actual": {
+      "rows": 184540,
+      "malicious": 2038,
+      "benign": 173108,
+      "unknown": 9394
+    },
+    "same_seven_day_file_names": true,
+    "no_duplicate_uids": true
+  },
+  "no_target_training_or_calibration": true,
+  "overall": {
+    "TP": 146,
+    "FN": 1892,
+    "FP": 8178,
+    "TN": 164930,
+    "recall": 0.07163886162904809,
+    "fpr": 0.04724218407006031,
+    "precision": 0.017539644401729938,
+    "f1": 0.028179888052499522
+  },
+  "by_protocol": {
+    "icmp": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 0,
+      "TN": 4698,
+      "recall": null,
+      "fpr": 0.0,
+      "precision": null,
+      "f1": null
+    },
+    "tcp": {
+      "TP": 146,
+      "FN": 1892,
+      "FP": 8178,
+      "TN": 2143,
+      "recall": 0.07163886162904809,
+      "fpr": 0.7923650809030133,
+      "precision": 0.017539644401729938,
+      "f1": 0.028179888052499522
+    },
+    "udp": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 0,
+      "TN": 158089,
+      "recall": null,
+      "fpr": 0.0,
+      "precision": null,
+      "f1": null
+    }
+  },
+  "by_attack_family": {
+    "From_malicious-To_benign-Human_attacks": {
+      "TP": 118,
+      "FN": 1697,
+      "recall": 0.06501377410468319,
+      "fpr": null,
+      "precision": 1.0,
+      "f1": 0.12209001551991722
+    },
+    "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+      "TP": 1,
+      "FN": 1,
+      "recall": 0.5,
+      "fpr": null,
+      "precision": 1.0,
+      "f1": 0.6666666666666666
+    },
+    "From_malicious-To_malicious-Malware_C2-Trickbot": {
+      "TP": 27,
+      "FN": 194,
+      "recall": 0.12217194570135746,
+      "fpr": null,
+      "precision": 1.0,
+      "f1": 0.21774193548387097
+    }
+  },
+  "captures": {
+    "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-20/zeek/conn.log.labeled": {
+      "rows": 13899,
+      "malicious": 0,
+      "benign": 13899,
+      "unknown": 0,
+      "metrics": {
+        "TP": 0,
+        "FN": 0,
+        "FP": 1086,
+        "TN": 12813,
+        "recall": null,
+        "fpr": 0.07813511763436218,
+        "precision": 0.0,
+        "f1": null
+      }
+    },
+    "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-21/zeek/conn.log.labeled": {
+      "rows": 66326,
+      "malicious": 1815,
+      "benign": 62947,
+      "unknown": 1564,
+      "metrics": {
+        "TP": 118,
+        "FN": 1697,
+        "FP": 4324,
+        "TN": 58623,
+        "recall": 0.06501377410468319,
+        "fpr": 0.06869270973993995,
+        "precision": 0.02656461053579469,
+        "f1": 0.03771775611315327
+      }
+    },
+    "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-22/zeek/conn.log.labeled": {
+      "rows": 35672,
+      "malicious": 221,
+      "benign": 34598,
+      "unknown": 853,
+      "metrics": {
+        "TP": 27,
+        "FN": 194,
+        "FP": 1635,
+        "TN": 32963,
+        "recall": 0.12217194570135746,
+        "fpr": 0.04725706688247876,
+        "precision": 0.016245487364620937,
+        "f1": 0.028677642060541686
+      }
+    },
+    "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-23/zeek/conn.log.labeled": {
+      "rows": 19455,
+      "malicious": 0,
+      "benign": 19440,
+      "unknown": 15,
+      "metrics": {
+        "TP": 0,
+        "FN": 0,
+        "FP": 0,
+        "TN": 19440,
+        "recall": null,
+        "fpr": 0.0,
+        "precision": null,
+        "f1": null
+      }
+    },
+    "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-24/zeek/conn.log.labeled": {
+      "rows": 28904,
+      "malicious": 2,
+      "benign": 22537,
+      "unknown": 6365,
+      "metrics": {
+        "TP": 1,
+        "FN": 1,
+        "FP": 396,
+        "TN": 22141,
+        "recall": 0.5,
+        "fpr": 0.01757110529351733,
+        "precision": 0.0025188916876574307,
+        "f1": 0.005012531328320803
+      }
+    },
+    "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-25/zeek/conn.log.labeled": {
+      "rows": 17919,
+      "malicious": 0,
+      "benign": 17352,
+      "unknown": 567,
+      "metrics": {
+        "TP": 0,
+        "FN": 0,
+        "FP": 737,
+        "TN": 16615,
+        "recall": null,
+        "fpr": 0.04247349008759797,
+        "precision": 0.0,
+        "f1": null
+      }
+    },
+    "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-26/zeek/conn.log.labeled": {
+      "rows": 2365,
+      "malicious": 0,
+      "benign": 2335,
+      "unknown": 30,
+      "metrics": {
+        "TP": 0,
+        "FN": 0,
+        "FP": 0,
+        "TN": 2335,
+        "recall": null,
+        "fpr": 0.0,
+        "precision": null,
+        "f1": null
+      }
+    }
+  },
+  "caveats": [
+    "Matches V9 capture names and label totals, but the V9 JSON does not record a comparable input archive SHA256.",
+    "Model trained only on Hakai/Muhstik, V9 trained on IoT-23 and CIC Tuesday.",
+    "All metrics are flow-weighted, not attack-session measurements."
+  ]
+}

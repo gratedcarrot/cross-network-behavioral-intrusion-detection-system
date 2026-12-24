@@ -1,0 +1,733 @@
+{
+  "schema_version": 1,
+  "author": "Aryan Paode",
+  "catalog_date": "2026-12-24",
+  "link_verification_scope": "Official landing pages and distribution metadata checked; full datasets not downloaded or byte-compared during repository assembly.",
+  "hash_semantics": "Recorded study SHA-256 identities and publisher MD5 checksums have distinct provenance; a checksum listed here is not a claim that current remote bytes were verified.",
+  "datasets": [
+    {
+      "id": "iot23_hakai",
+      "name": "IoT-23 Hakai",
+      "role": "source_training",
+      "source_urls": [
+        {
+          "kind": "original_publisher",
+          "url": "https://www.stratosphereips.org/datasets-iot23"
+        },
+        {
+          "kind": "dataset_doi",
+          "url": "https://doi.org/10.5281/zenodo.4743746"
+        },
+        {
+          "kind": "individual_capture",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-8-1/bro/"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "2018-07-31-15-15-09-192.168.100.113-zeek-conn-log.labeled",
+          "kind": "recorded_training_input",
+          "publisher_member": "conn.log.labeled",
+          "capture": "CTU-IoT-Malware-Capture-8-1"
+        }
+      ],
+      "evaluated_population": {
+        "total": 10403,
+        "malicious": 8222,
+        "benign": 2181,
+        "unknown": 0
+      },
+      "replay_policy": "Stable chronological order per capture, then 60% fitting / 20% calibration / 20% source diagnostics. Source partitioning precedes any target evaluation.",
+      "label_policy": "Benign is 0; labeled malicious activity is 1 for binary comparisons. Hybrid taxonomy separates scan and other; neither capture supplies credential positives.",
+      "provenance_notes": [
+        "The public directory uses a generic conn.log.labeled filename; the study used the descriptive filename recorded here. Filename equivalence does not establish byte identity.",
+        "The original hybrid training manifest swapped the Hakai/Muhstik argument slots. The source-ablation trainer deliberately preserves the original actual input ordering."
+      ],
+      "evidence_records": [
+        "IOT_CIC_TRAINING_AUDIT.json",
+        "IOT_ONLY_HYBRID_TRAINING_AUDIT.json"
+      ],
+      "license_note": "CC BY 4.0, as stated by the IoT-23 Zenodo record. Attribution and original dataset terms remain applicable.",
+      "recorded_file_identities": [
+        {
+          "file": "2018-07-31-15-15-09-192.168.100.113-zeek-conn-log.labeled",
+          "algorithm": "sha256",
+          "value": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a",
+          "scope": "recorded training bytes",
+          "evidence": "IOT_CIC_TRAINING_AUDIT.json"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "iot23_muhstik",
+      "name": "IoT-23 Muhstik",
+      "role": "source_training",
+      "source_urls": [
+        {
+          "kind": "original_publisher",
+          "url": "https://www.stratosphereips.org/datasets-iot23"
+        },
+        {
+          "kind": "dataset_doi",
+          "url": "https://doi.org/10.5281/zenodo.4743746"
+        },
+        {
+          "kind": "individual_capture",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-3-1/bro/"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "2018-05-19-20-57-19-192.168.2.5-zeek-conn-log.labeled",
+          "kind": "recorded_training_input",
+          "publisher_member": "conn.log.labeled",
+          "capture": "CTU-IoT-Malware-Capture-3-1"
+        }
+      ],
+      "evaluated_population": {
+        "total": 156103,
+        "malicious": 151567,
+        "benign": 4536,
+        "unknown": 0
+      },
+      "replay_policy": "Stable chronological order per capture, then 60% fitting / 20% calibration / 20% source diagnostics. Source partitioning precedes any target evaluation.",
+      "label_policy": "Benign is 0; labeled malicious activity is 1 for binary comparisons. Hybrid taxonomy separates scan and other; neither capture supplies credential positives.",
+      "provenance_notes": [
+        "The public directory uses a generic conn.log.labeled filename; the study used the descriptive filename recorded here. Filename equivalence does not establish byte identity.",
+        "The original hybrid training manifest swapped the Hakai/Muhstik argument slots. The source-ablation trainer deliberately preserves the original actual input ordering."
+      ],
+      "evidence_records": [
+        "IOT_CIC_TRAINING_AUDIT.json",
+        "IOT_ONLY_HYBRID_TRAINING_AUDIT.json"
+      ],
+      "license_note": "CC BY 4.0, as stated by the IoT-23 Zenodo record. Attribution and original dataset terms remain applicable.",
+      "recorded_file_identities": [
+        {
+          "file": "2018-05-19-20-57-19-192.168.2.5-zeek-conn-log.labeled",
+          "algorithm": "sha256",
+          "value": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+          "scope": "recorded training bytes",
+          "evidence": "IOT_CIC_TRAINING_AUDIT.json"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "cic2017_tuesday",
+      "name": "CIC-IDS2017 Tuesday",
+      "role": "source_training",
+      "source_urls": [
+        {
+          "kind": "original_publisher",
+          "url": "https://www.unb.ca/cic/datasets/ids-2017.html"
+        },
+        {
+          "kind": "dataset_paper",
+          "url": "https://doi.org/10.5220/0006639801080116"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "Tuesday-WorkingHours_SENSOR_LOGS.zip",
+          "kind": "local_zeek_sensor_archive"
+        },
+        {
+          "file": "GeneratedLabelledFlows.zip",
+          "kind": "label_archive"
+        }
+      ],
+      "evaluated_population": {
+        "total": 323348,
+        "malicious": 5594,
+        "benign": 306685,
+        "unknown": 11069
+      },
+      "replay_policy": "Pre-14:00 UTC records split chronologically 65% fitting / 35% calibration; post-14:00 UTC records are source diagnostics. Unknown supervised labels are removed after partitioning.",
+      "label_policy": "Original adapter joins homogeneous symmetric endpoint/protocol/minute groups with its recorded +3 h and afternoon +12 h corrections. This is a retrospective group join, not guaranteed one-to-one matching.",
+      "provenance_notes": [
+        "The sensor ZIP is a locally prepared input; its exact public distribution URL has not been established. The official PCAP and labels are the acquisition starting point.",
+        "Pooled stateless B records a different label ZIP hash from original hybrid D. Matched IoT files, sensor archive and adapter do not establish identical individual CIC labels. The mismatch may reflect archive packaging; label reconciliation remains unresolved."
+      ],
+      "evidence_records": [
+        "IOT_CIC_TRAINING_AUDIT.json",
+        "source_training_manifest.json",
+        "v8_multiscale_specialists.training.json"
+      ],
+      "license_note": "UNB makes the dataset available to researchers and requests citation of its dataset paper; no broader license is inferred here.",
+      "recorded_file_identities": [
+        {
+          "file": "Tuesday-WorkingHours_SENSOR_LOGS.zip",
+          "algorithm": "sha256",
+          "value": "cf41f21d4cc8ef599c29e42a8319be935dadbba1205b761dc00335424166ec44",
+          "scope": "recorded B and D sensor archive",
+          "evidence": "IOT_CIC_TRAINING_AUDIT.json"
+        },
+        {
+          "file": "GeneratedLabelledFlows.zip",
+          "algorithm": "sha256",
+          "value": "7bdbef286f8893f31c6db12105fa097fa5c2dcc6733179037a08129d150ea27a",
+          "scope": "recorded pooled B label archive",
+          "evidence": "IOT_CIC_TRAINING_AUDIT.json"
+        },
+        {
+          "file": "GeneratedLabelledFlows.zip",
+          "algorithm": "sha256",
+          "value": "414f59848ae08b635caae8d57547c46c91c4941d83c882ce468fe3f398d7af1c",
+          "scope": "recorded original D label archive",
+          "evidence": "v8_multiscale_specialists.training.json"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "iot_sfc",
+      "name": "IoT-SFC, local prepared V3 population",
+      "role": "main_target",
+      "source_urls": [
+        {
+          "kind": "dataset_release",
+          "url": "https://zenodo.org/records/22055639"
+        },
+        {
+          "kind": "dataset_doi",
+          "url": "https://doi.org/10.5281/zenodo.22055639"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "iot_dataset_complete.zip",
+          "kind": "public_source_archive"
+        },
+        {
+          "file": "iot_sfc_v3_work_dedup/preparation_manifest.json and prepared partitions",
+          "kind": "local_prepared_population"
+        }
+      ],
+      "evaluated_population": {
+        "total": 11547665,
+        "malicious": 5829876,
+        "benign": 5717789,
+        "unknown": 0
+      },
+      "replay_policy": "Audited deduplicated connection population in chronological 600 s partitions; temporal histories continue across partitions.",
+      "label_policy": "Existing prepared binary labels are held separately from sensor fields. UID deduplication and label consistency are checked during preparation.",
+      "provenance_notes": [
+        "V3 refers to this study's local preparation pipeline. The archive MD5 matches the public v2 release, so V3 must not be described as a public dataset version.",
+        "The scored 11,547,665-row connection population is not the full merged 49.9-million-record release. A raw archive download is not a substitute for reproducing the pinned prepared manifest.",
+        "Recovered IoT_SFC_preparation_manifest.json is a precursor audit with status audit_review_required, not the score-ready manifest whose hash is recorded by B. The UID integrity audit confirms exact repeated-content extras before the deduplication script creates the final preparation_manifest.json."
+      ],
+      "evidence_records": [
+        "IOT_CIC_IOT_SFC_RESULTS.json",
+        "IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json",
+        "V9_IOT_SFC_RESULTS.json",
+        "IoT_SFC_preparation_manifest.json",
+        "IoT_SFC_UID_AUDIT.json"
+      ],
+      "license_note": "Consult the license displayed on the pinned publisher record. This catalog does not assign a license to the third-party data.",
+      "recorded_file_identities": [
+        {
+          "file": "iot_dataset_complete.zip",
+          "algorithm": "md5",
+          "value": "f4f5d496169670e9774d64127c117a48",
+          "scope": "publisher archive checksum and recorded study source",
+          "evidence": "IoT-SFC release; IOT_CIC_IOT_SFC_RESULTS.json"
+        },
+        {
+          "file": "final preparation_manifest.json",
+          "algorithm": "sha256",
+          "value": "6f078575ea5dc474692cb2775ff8494eafde89fe8672cd01087d71bf3991d988",
+          "scope": "recorded local preparation manifest",
+          "evidence": "IOT_CIC_IOT_SFC_RESULTS.json"
+        },
+        {
+          "file": "IoT_SFC_preparation_manifest.json",
+          "algorithm": "sha256",
+          "value": "ca4ba680290d3223b7ac36d6d700914b975d75edfd5dd125d9bd6c3a1835b1b7",
+          "scope": "recovered pre-deduplication audit; not the final scoring manifest",
+          "evidence": "IoT_SFC_preparation_manifest.json"
+        }
+      ],
+      "raw_data_in_repository": false,
+      "preparation_counts": {
+        "mixed_log_rows": 49902287,
+        "valid_connection_rows_before_deduplication": 14742168,
+        "exact_repeated_content_extras": 3194503,
+        "unique_connection_uids_after_deduplication": 11547665,
+        "partitions": 1406,
+        "partition_seconds": 600
+      }
+    },
+    {
+      "id": "ctu_sme11",
+      "name": "CTU-SME-11 Windows7AD-1",
+      "role": "main_target",
+      "source_urls": [
+        {
+          "kind": "dataset_release",
+          "url": "https://zenodo.org/records/7958259"
+        },
+        {
+          "kind": "dataset_doi",
+          "url": "https://doi.org/10.5281/zenodo.7958259"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "CTU-SME-11_Experiment-VM-Microsoft-Windows7AD-1_v1.0.0.tar.bz2",
+          "kind": "public_source_archive"
+        },
+        {
+          "file": "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-{20..26}/zeek/conn.log.labeled",
+          "kind": "seven_daily_members"
+        }
+      ],
+      "evaluated_population": {
+        "total": 184540,
+        "malicious": 2038,
+        "benign": 173108,
+        "unknown": 9394
+      },
+      "replay_policy": "Combine seven daily Zeek connection logs, reject duplicate UIDs, globally stable-sort, and maintain one continuous history across days.",
+      "label_policy": "Benign/malicious enter metrics; Background is unknown and contributes history only.",
+      "provenance_notes": [
+        "Only Windows7AD-1 is evaluated, not all eleven CTU-SME devices.",
+        "A converted ZIP is an input container for the same daily Zeek logs, not a new dataset or new exporter."
+      ],
+      "evidence_records": [
+        "IOT_ONLY_HYBRID_CTU_SME11_RESULTS.json",
+        "V9_CTU_SME11_RESULTS.json"
+      ],
+      "license_note": "CC BY 4.0 as stated on the publisher record.",
+      "recorded_file_identities": [
+        {
+          "file": "CTU-SME-11_Experiment-VM-Microsoft-Windows7AD-1_v1.0.0.tar.bz2",
+          "algorithm": "md5",
+          "value": "c97f72da16c46c5176bac52ad2101f0f",
+          "scope": "publisher archive checksum",
+          "evidence": "CTU-SME-11 Zenodo record"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "ctu_idseval6",
+      "name": "CTU-IDSEVAL-6",
+      "role": "main_target",
+      "source_urls": [
+        {
+          "kind": "dataset_release",
+          "url": "https://zenodo.org/records/21027042"
+        },
+        {
+          "kind": "dataset_doi",
+          "url": "https://doi.org/10.5281/zenodo.21027042"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "zeek.zip",
+          "kind": "public_source_archive",
+          "members": [
+            "zeek/ctu-idseval-6-benign-user-traffic-1.conn-labeled.log",
+            "zeek/ctu-idseval-6-malicious-malware-1.conn-labeled.log",
+            "zeek/ctu-idseval-6-malicious-malware-2.conn-labeled.log",
+            "zeek/ctu-idseval-6-malicious-portscan-1.conn-labeled.log",
+            "zeek/ctu-idseval-6-malicious-portscan-2.conn-labeled.log",
+            "zeek/ctu-idseval-6-malicious-portscan-3.conn-labeled.log"
+          ]
+        }
+      ],
+      "evaluated_population": {
+        "total": 286702,
+        "malicious": 174797,
+        "benign": 78742,
+        "unknown": 33163
+      },
+      "replay_policy": "Each of six captures is stably sorted separately. Reset detector, feature and episode histories between captures; preserve histories within 600 s partitions.",
+      "label_policy": "Benign/malicious enter metrics; Background contributes history only.",
+      "provenance_notes": [
+        "The publisher landing page states 286,704 flows; the pinned replay and saved class totals contain 286,702. The two-row discrepancy is not silently reconciled. Exact reproduction is keyed to the recorded archive hash and replay counts.",
+        "An original A baseline result is not present for this case. Reported comparisons are B/C/D."
+      ],
+      "evidence_records": [
+        "REMAINING_CTU_IDSEVAL6.json"
+      ],
+      "license_note": "CC BY 4.0 as stated on the publisher record.",
+      "recorded_file_identities": [
+        {
+          "file": "zeek.zip",
+          "algorithm": "sha256",
+          "value": "7350b5acfffbfd259266bf2f6ca1c3c7c721d80e59bc58502a8c82334a6f8065",
+          "scope": "recorded evaluation archive",
+          "evidence": "REMAINING_CTU_IDSEVAL6.json"
+        },
+        {
+          "file": "zeek.zip",
+          "algorithm": "md5",
+          "value": "33b57c813053eed12ec3738b65f27ef0",
+          "scope": "publisher archive checksum",
+          "evidence": "CTU-IDSEVAL-6 Zenodo record"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "ton_iot",
+      "name": "ToN-IoT selected processed network files 1 and 10",
+      "role": "main_target",
+      "source_urls": [
+        {
+          "kind": "original_publisher",
+          "url": "https://research.unsw.edu.au/projects/toniot-datasets"
+        },
+        {
+          "kind": "dataset_paper",
+          "url": "https://doi.org/10.1016/j.scs.2021.102994"
+        },
+        {
+          "kind": "candidate_repack_distribution",
+          "url": "https://zenodo.org/records/19367312"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "Ton_Iot.zip",
+          "kind": "recorded_repacked_archive",
+          "members": [
+            "Ton_Iot/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv",
+            "Ton_Iot/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv"
+          ]
+        }
+      ],
+      "evaluated_population": {
+        "total": 2000000,
+        "malicious": 1761319,
+        "benign": 238681,
+        "unknown": 0
+      },
+      "replay_policy": "Read file 1 then file 10, one million rows each. Check numeric monotonic timestamps and preserve a continuous evaluator state across the two files.",
+      "label_policy": "Use supplied binary label and type; labels never enter learned features.",
+      "provenance_notes": [
+        "This subset covers scanning and DoS, not the complete ToN attack taxonomy.",
+        "The adapter maps source/destination counters to Zeek names and supplies missing UID/history as \"-\". It does not recreate the missing history flags.",
+        "The original dataset is from UNSW. The matching-name Zenodo distribution is a third-party repack; exact equivalence to the evaluated copy must be established by the recorded SHA-256. No archive was downloaded during repository assembly.",
+        "An original A baseline result is not present for this case. Reported comparisons are B/C/D."
+      ],
+      "evidence_records": [
+        "REMAINING_TON_IOT.json"
+      ],
+      "license_note": "UNSW grants academic research use and requires citations; commercial use is subject to author permission. A repack's metadata does not override original dataset terms.",
+      "recorded_file_identities": [
+        {
+          "file": "Ton_Iot.zip",
+          "algorithm": "sha256",
+          "value": "f4b2f0e8668527509e01965c3f2ad2947c773d8bbd703f6cf6799593d170763f",
+          "scope": "recorded evaluation archive",
+          "evidence": "REMAINING_TON_IOT.json"
+        },
+        {
+          "file": "Ton_Iot.zip",
+          "algorithm": "md5",
+          "value": "fd9607905ec11c4a4ff6c57c43f83ffa",
+          "scope": "candidate Zenodo repack publisher checksum; not compared against local bytes here",
+          "evidence": "Zenodo record 19367312"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "mirai34",
+      "name": "IoT-23 Mirai 34-1",
+      "role": "held_out_same_dataset_family",
+      "source_urls": [
+        {
+          "kind": "original_publisher",
+          "url": "https://www.stratosphereips.org/datasets-iot23"
+        },
+        {
+          "kind": "dataset_doi",
+          "url": "https://doi.org/10.5281/zenodo.4743746"
+        },
+        {
+          "kind": "individual_capture",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-34-1/bro/"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "2018-12-21-15-50-14-192.168.1.195-zeek-conn-log.labeled",
+          "kind": "recorded_evaluation_input",
+          "publisher_member": "conn.log.labeled"
+        }
+      ],
+      "evaluated_population": {
+        "total": 23145,
+        "malicious": 21222,
+        "benign": 1923,
+        "unknown": 0
+      },
+      "replay_policy": "Stable external sort by numeric timestamp and original row index before replay; labels follow the same permutation. Start with fresh state per capture and retain state across 600 s bins.",
+      "label_policy": "IoT binary benign/malicious labels are scored separately from the sensor-field whitelist.",
+      "provenance_notes": [
+        "This capture is excluded from model fitting but belongs to the IoT-23 source dataset family; it is not an independent external dataset.",
+        "Select the full conn.log.labeled member rather than a similarly named alternative. Descriptive local filenames are historical aliases; the recorded hash identifies the evaluated bytes."
+      ],
+      "evidence_records": [
+        "V9_MIRAI34_RESULTS.json",
+        "REMAINING_FOUR_SUMMARY.json"
+      ],
+      "license_note": "CC BY 4.0, as stated by the IoT-23 Zenodo record. Attribution and original dataset terms remain applicable.",
+      "recorded_file_identities": [
+        {
+          "file": "2018-12-21-15-50-14-192.168.1.195-zeek-conn-log.labeled",
+          "algorithm": "sha256",
+          "value": "7d1d052835439d77dae246b588d7628813bbdef21fdf3b323f4b3eb2c61ef146",
+          "scope": "recorded evaluation file",
+          "evidence": "V9_MIRAI34_RESULTS.json"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "hideandseek",
+      "name": "IoT-23 Hide-and-Seek",
+      "role": "held_out_same_dataset_family",
+      "source_urls": [
+        {
+          "kind": "original_publisher",
+          "url": "https://www.stratosphereips.org/datasets-iot23"
+        },
+        {
+          "kind": "dataset_doi",
+          "url": "https://doi.org/10.5281/zenodo.4743746"
+        },
+        {
+          "kind": "individual_capture",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-1-1/bro/"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "2018-05-09-17-30-31-192.168.100.103-zeek-conn-log.labeled",
+          "kind": "recorded_evaluation_input",
+          "publisher_member": "conn.log.labeled"
+        }
+      ],
+      "evaluated_population": {
+        "total": 1008748,
+        "malicious": 539473,
+        "benign": 469275,
+        "unknown": 0
+      },
+      "replay_policy": "Stable external sort by numeric timestamp and original row index before replay; labels follow the same permutation. Start with fresh state per capture and retain state across 600 s bins.",
+      "label_policy": "IoT binary benign/malicious labels are scored separately from the sensor-field whitelist.",
+      "provenance_notes": [
+        "This capture is excluded from model fitting but belongs to the IoT-23 source dataset family; it is not an independent external dataset.",
+        "Select the full conn.log.labeled member rather than a similarly named alternative. Descriptive local filenames are historical aliases; the recorded hash identifies the evaluated bytes."
+      ],
+      "evidence_records": [
+        "REMAINING_HIDEANDSEEK.json",
+        "REMAINING_FOUR_SUMMARY.json"
+      ],
+      "license_note": "CC BY 4.0, as stated by the IoT-23 Zenodo record. Attribution and original dataset terms remain applicable.",
+      "recorded_file_identities": [
+        {
+          "file": "2018-05-09-17-30-31-192.168.100.103-zeek-conn-log.labeled",
+          "algorithm": "sha256",
+          "value": "803577ecc31cd67293feffa04cd0f4e26866f5fd1ed4b79eba48229b22ed9546",
+          "scope": "recorded evaluation file",
+          "evidence": "REMAINING_HIDEANDSEEK.json"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "tqhc2",
+      "name": "TQH-C2 v1.2.5, 48 cells",
+      "role": "coverage_stress_test",
+      "source_urls": [
+        {
+          "kind": "dataset_release",
+          "url": "https://zenodo.org/records/23905375"
+        },
+        {
+          "kind": "dataset_doi",
+          "url": "https://doi.org/10.5281/zenodo.23905375"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "TQH-C2_labels_v110.zip",
+          "kind": "public_labels_and_zeek_logs_A_B_C"
+        },
+        {
+          "file": "TQH-C2_labels_D.zip",
+          "kind": "public_labels_and_zeek_logs_D"
+        },
+        {
+          "file": "SHA256SUMS_v125.txt",
+          "kind": "publisher_integrity_manifest"
+        },
+        {
+          "file": "prepared 48-cell Zeek/label population",
+          "kind": "local_prepared_input"
+        }
+      ],
+      "evaluated_population": {
+        "scored_total": 152765,
+        "malicious": 28010,
+        "benign": 124755,
+        "unknown_in_scored_population": 0,
+        "unmatched_or_unscored_total": null
+      },
+      "replay_policy": "Match labels to conn.log by UID within each cell, use stable chronological order, and reset all detector state for every one of 48 cells.",
+      "label_policy": "malicious_c2 + malicious_recon are positive; benign + benign_external are negative. Unknown rows must not become benign.",
+      "provenance_notes": [
+        "The published label bundles already include Zeek logs; raw PCAP downloads are not needed for the archived flow-level comparison.",
+        "The 28,010 positives combine C&C and reconnaissance; the aggregate recall is not a C&C-only metric.",
+        "Dataset README v1.2.5 states that data records are unchanged from v1.2.0\u2013v1.2.4. Archive names retain the older _v110 suffix.",
+        "Poor performance is a coverage observation; this experiment does not isolate encryption as the cause."
+      ],
+      "evidence_records": [
+        "TQHC2_V9_VS_BASELINE.json",
+        "README_v125.md"
+      ],
+      "license_note": "CC BY 4.0, explicitly stated in the dataset README v1.2.5.",
+      "recorded_file_identities": [
+        {
+          "file": "TQH-C2_labels_v110.zip",
+          "algorithm": "md5",
+          "value": "91e2dd22d97b83ee48b18380f7c843c6",
+          "scope": "publisher archive checksum",
+          "evidence": "TQH-C2 v1.2.5 Zenodo record"
+        },
+        {
+          "file": "TQH-C2_labels_D.zip",
+          "algorithm": "md5",
+          "value": "de944c5ac9bde10e93719c505eadb59f",
+          "scope": "publisher archive checksum",
+          "evidence": "TQH-C2 v1.2.5 Zenodo record"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "insdn",
+      "name": "InSDN 2020 CICFlowMeter CSVs",
+      "role": "telemetry_compatibility_stress_test",
+      "source_urls": [
+        {
+          "kind": "original_publisher",
+          "url": "https://aseados.ucd-cs.ie/insdn-datasets-published/"
+        },
+        {
+          "kind": "publisher_download_location",
+          "url": "https://aseados.ucd.ie/datasets/SDN/"
+        },
+        {
+          "kind": "dataset_paper",
+          "url": "https://doi.org/10.1109/ACCESS.2020.3022633"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "InSDN CSV ZIP (historical local alias: archive (5).zip)",
+          "kind": "recorded_csv_archive",
+          "member_suffixes": [
+            "Normal_data.csv",
+            "OVS.csv",
+            "metasploitable-2.csv"
+          ]
+        }
+      ],
+      "evaluated_population": {
+        "total": 343889,
+        "malicious": 275465,
+        "benign": 68424,
+        "unknown": 0
+      },
+      "replay_policy": "Stable chronological replay separately for each input CSV; independent state per file. Run and report both fixed connection-state proxies.",
+      "label_policy": "Normal is benign; other supplied attack classes are malicious. Labels are held outside the conversion/features.",
+      "provenance_notes": [
+        "CICFlowMeter counters and aggregate TCP flags are mapped approximately to a Zeek-like interface. Neither reverse-packet nor SYN/no-ACK state mapping is asserted to be native Zeek.",
+        "75.05% of recorded timestamps have minute precision. Benign labels occur in the normal-traffic file; exporter and traffic-mixture effects are confounded.",
+        "This is an exploratory compatibility test, not a native-Zeek transfer result. The official lab page is available; its download directory could not be fetched by the repository link-check tool.",
+        "The recovered scorer used the local alias archive (5).zip and finds member paths by suffix /Normal_data.csv, /OVS.csv and /metasploitable-2.csv. The archive basename or packaging is not asserted to match the original publisher ZIP."
+      ],
+      "evidence_records": [
+        "INSDN_FROZEN_V9_PROXY_RESULTS.json"
+      ],
+      "license_note": "The author lab describes public research availability. Consult its distribution terms; no blanket redistribution license is inferred.",
+      "recorded_file_identities": [
+        {
+          "file": "InSDN CSV archive",
+          "algorithm": "sha256",
+          "value": "e11eff5c2b06f6ff456ebe76c684515c466e5018c90ba9537993c55b4813549c",
+          "scope": "recorded evaluation archive",
+          "evidence": "INSDN_FROZEN_V9_PROXY_RESULTS.json"
+        }
+      ],
+      "raw_data_in_repository": false
+    },
+    {
+      "id": "ctu13_s5",
+      "name": "CTU-13 scenario 5 / CTU-Malware-Capture-Botnet-46",
+      "role": "ancillary_negative_diagnostic",
+      "source_urls": [
+        {
+          "kind": "original_publisher",
+          "url": "https://www.stratosphereips.org/datasets-ctu13"
+        },
+        {
+          "kind": "capture_directory",
+          "url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-46/"
+        },
+        {
+          "kind": "dataset_paper",
+          "url": "https://doi.org/10.1016/j.cose.2014.05.011"
+        }
+      ],
+      "required_inputs": [
+        {
+          "file": "CTU13_S5_conn.log",
+          "kind": "local_input_alias"
+        },
+        {
+          "file": "CTU13_S5_binetflow",
+          "kind": "local_label_input_alias"
+        },
+        {
+          "file": "prepared aligned Zeek target file",
+          "kind": "recorded_evaluation_input"
+        }
+      ],
+      "evaluated_population": {
+        "total": 148385,
+        "malicious": 882,
+        "benign": 4667,
+        "unknown": 142836
+      },
+      "replay_policy": "Use the prepared aligned Zeek population in stable chronological order with one reset at capture start.",
+      "label_policy": "Only confirmed benign/malicious matches enter denominators; background/unknown rows contribute history.",
+      "provenance_notes": [
+        "The checksum identifies the local prepared replay input; it is not asserted to equal the public raw conn.log or binetflow.",
+        "An older reused scorer string says CTU-GPC; the verified comparison identifies this input as CTU-13 scenario 5. The prepared input hash and timestamps, not that stale string, determine provenance."
+      ],
+      "evidence_records": [
+        "CTU13_S5_VERIFIED_COMPARISON.json"
+      ],
+      "license_note": "Consult the original CTU publisher terms. No new license for the third-party dataset is assigned here.",
+      "recorded_file_identities": [
+        {
+          "file": "prepared aligned Zeek target file",
+          "algorithm": "sha256",
+          "value": "fdd6f91d5b9837dc935f60f4a0d605b2a778acb06f4dc82a9a1181fc277ff298",
+          "scope": "recorded locally prepared input",
+          "evidence": "CTU13_S5_VERIFIED_COMPARISON.json"
+        }
+      ],
+      "raw_data_in_repository": false
+    }
+  ]
+}

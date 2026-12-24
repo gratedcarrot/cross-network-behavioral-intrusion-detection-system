@@ -1,0 +1,248 @@
+{
+  "dataset": "CTU-SME-11 / Experiment-VM-Microsoft-Windows7AD-1",
+  "model": "IoT23_Hakai_Muhstik_plus_CIC2017_Tuesday_stateless_LightGBM",
+  "model_sha256": "a7711528f1921623f71a7f525b93ac46d204493fb3861ad22980f5542bf43681",
+  "feature_code_sha256": "e466ea6c7302324102db7e121e45f4b0eebd2256e320156a1c505b7b761f241a",
+  "threshold": 0.5,
+  "training_source_only": true,
+  "target_training": false,
+  "target_calibration": false,
+  "input": {
+    "path": "/mnt/c/Users/Pratap/Downloads/CTU-SME-11_Experiment-VM-Microsoft-Windows7AD-1_v1.0.0.tar.bz2",
+    "type": "tar",
+    "archive_sha256": "1654712980ae8cb27e4417359ffe1483156c582d674d2dcf031112b141652a63",
+    "daily_file_names": {
+      "2023-02-22": "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-22/zeek/conn.log.labeled",
+      "2023-02-20": "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-20/zeek/conn.log.labeled",
+      "2023-02-23": "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-23/zeek/conn.log.labeled",
+      "2023-02-21": "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-21/zeek/conn.log.labeled",
+      "2023-02-24": "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-24/zeek/conn.log.labeled",
+      "2023-02-25": "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-25/zeek/conn.log.labeled",
+      "2023-02-26": "CTU-SME-11/Experiment-VM-Microsoft-Windows7AD-1/2023-02-26/zeek/conn.log.labeled"
+    },
+    "daily_connection_counts": {
+      "2023-02-20": 13899,
+      "2023-02-21": 66326,
+      "2023-02-22": 35672,
+      "2023-02-23": 19455,
+      "2023-02-24": 28904,
+      "2023-02-25": 17919,
+      "2023-02-26": 2365
+    },
+    "utc_day_mismatch_counts": {
+      "2023-02-20": 0,
+      "2023-02-21": 0,
+      "2023-02-22": 0,
+      "2023-02-23": 0,
+      "2023-02-24": 14,
+      "2023-02-25": 7,
+      "2023-02-26": 7
+    },
+    "zeek_timestamp_range_by_member": {
+      "2023-02-20": [
+        1676851393.395678,
+        1676937582.384061
+      ],
+      "2023-02-21": [
+        1676937602.308127,
+        1677023999.396339
+      ],
+      "2023-02-22": [
+        1677024002.710768,
+        1677110392.329698
+      ],
+      "2023-02-23": [
+        1677110441.516937,
+        1677196779.72866
+      ],
+      "2023-02-24": [
+        1677196888.64607,
+        1677283284.475393
+      ],
+      "2023-02-25": [
+        1677283289.166398,
+        1677369641.610301
+      ],
+      "2023-02-26": [
+        1677369708.122474,
+        1677456096.230421
+      ]
+    }
+  },
+  "counts": {
+    "rows": 184540,
+    "malicious": 2038,
+    "benign": 173108,
+    "unknown": 9394
+  },
+  "overall": {
+    "TP": 11,
+    "FN": 2027,
+    "FP": 7372,
+    "TN": 165736,
+    "recall": 0.005397448478900883,
+    "fpr": 0.04258613120133096,
+    "balanced_accuracy": 0.48140565863878493,
+    "precision": 0.0014899092509819856,
+    "positive_prediction_rate": 0.04215340344626769
+  },
+  "by_protocol": {
+    "icmp": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 0,
+      "TN": 4698,
+      "recall": null,
+      "fpr": 0.0,
+      "balanced_accuracy": null,
+      "precision": null,
+      "positive_prediction_rate": 0.0
+    },
+    "tcp": {
+      "TP": 11,
+      "FN": 2027,
+      "FP": 5,
+      "TN": 10316,
+      "recall": 0.005397448478900883,
+      "fpr": 0.0004844491812808836,
+      "balanced_accuracy": 0.5024564996488099,
+      "precision": 0.6875,
+      "positive_prediction_rate": 0.0012946031232300348
+    },
+    "udp": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 7367,
+      "TN": 150722,
+      "recall": null,
+      "fpr": 0.04660033272397194,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "positive_prediction_rate": 0.04660033272397194
+    }
+  },
+  "by_attack_family": {
+    "From_malicious-To_benign-Human_attacks": {
+      "TP": 11,
+      "FN": 1804,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.006060606060606061,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "positive_prediction_rate": 0.006060606060606061
+    },
+    "From_malicious-To_benign-Malware_Encryption-Lockbit_2.0-SMB2": {
+      "TP": 0,
+      "FN": 2,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.0,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": null,
+      "positive_prediction_rate": 0.0
+    },
+    "From_malicious-To_malicious-Malware_C2-Trickbot": {
+      "TP": 0,
+      "FN": 221,
+      "FP": 0,
+      "TN": 0,
+      "recall": 0.0,
+      "fpr": null,
+      "balanced_accuracy": null,
+      "precision": null,
+      "positive_prediction_rate": 0.0
+    }
+  },
+  "by_day": {
+    "2023-02-20": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 659,
+      "TN": 13240,
+      "recall": null,
+      "fpr": 0.04741348298438736,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "positive_prediction_rate": 0.04741348298438736
+    },
+    "2023-02-21": {
+      "TP": 11,
+      "FN": 1804,
+      "FP": 1385,
+      "TN": 61562,
+      "recall": 0.006060606060606061,
+      "fpr": 0.02200263713918058,
+      "balanced_accuracy": 0.49202898446071275,
+      "precision": 0.007879656160458453,
+      "positive_prediction_rate": 0.021555850653160805
+    },
+    "2023-02-22": {
+      "TP": 0,
+      "FN": 221,
+      "FP": 963,
+      "TN": 33635,
+      "recall": 0.0,
+      "fpr": 0.02783397884270767,
+      "balanced_accuracy": 0.48608301057864617,
+      "precision": 0.0,
+      "positive_prediction_rate": 0.02765731353571326
+    },
+    "2023-02-23": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 0,
+      "TN": 19440,
+      "recall": null,
+      "fpr": 0.0,
+      "balanced_accuracy": null,
+      "precision": null,
+      "positive_prediction_rate": 0.0
+    },
+    "2023-02-24": {
+      "TP": 0,
+      "FN": 2,
+      "FP": 2144,
+      "TN": 20393,
+      "recall": 0.0,
+      "fpr": 0.09513244886187158,
+      "balanced_accuracy": 0.4524337755690642,
+      "precision": 0.0,
+      "positive_prediction_rate": 0.09512400727627668
+    },
+    "2023-02-25": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 2214,
+      "TN": 15138,
+      "recall": null,
+      "fpr": 0.1275933609958506,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "positive_prediction_rate": 0.1275933609958506
+    },
+    "2023-02-26": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 7,
+      "TN": 2328,
+      "recall": null,
+      "fpr": 0.0029978586723768737,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "positive_prediction_rate": 0.0029978586723768737
+    }
+  },
+  "unknown_background_predicted_positive": 4,
+  "training_labels_byte_identical_to_frozen_v9": false,
+  "smoke_test": false,
+  "notes": [
+    "The model is reused byte-identically from IoT-SFC testing; no retraining.",
+    "Native Zeek target label and detailedlabel are removed before feature computation.",
+    "Unknown/background rows are scored but excluded from TP/FP/FN/TN.",
+    "This is a previously inspected, retrospective Zeek benchmark.",
+    "Original V8 source-label archive provenance discrepancy remains unresolved."
+  ]
+}

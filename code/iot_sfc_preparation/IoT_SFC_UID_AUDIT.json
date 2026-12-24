@@ -1,0 +1,47 @@
+{
+  "source": "IoT-SFC v2 / prepared native Zeek conn partitions",
+  "method": "128-bit BLAKE2b UID + native flow-feature hashes; compact external 64-bucket audit",
+  "model_or_threshold_changed": false,
+  "records_scanned": 14742168,
+  "reported_repeated_64bit_fingerprints": 3194503,
+  "audit": {
+    "unique_uid_groups": 11547665,
+    "duplicate_uid_groups": 1089374,
+    "rows_in_duplicate_uid_groups": 4283877,
+    "extra_uid_occurrences": 3194503,
+    "exact_repeated_content_extras": 3194503
+  },
+  "cross_check_duplicate_count_matches_manifest": true,
+  "label_values": {
+    "0": "benign",
+    "1": "attack",
+    "2": "other"
+  },
+  "attack_categories_by_code": [
+    "normal",
+    "scanning",
+    "HydraBruteForce",
+    "HttpFlood",
+    "udpFlood",
+    "slowloris",
+    "synFlood",
+    "botnetSim",
+    "mitmArpSpoof",
+    "mqtt_dos",
+    "mqtt_spoof",
+    "mqtt_sniff",
+    "mqtt_malformed",
+    "mqtt_brute_force",
+    "cameraTapoC200Attack"
+  ],
+  "examples_of_uid_disagreements": [],
+  "elapsed_seconds": 91.56,
+  "notes": [
+    "Report only: not an inference or performance test.",
+    "Identical content means identical 17 native Zeek feature columns, binary label and attack category, for a repeated UID; it does not establish sensor independence.",
+    "A repeated UID with nonidentical flow features is not automatically a removable duplicate.",
+    "Flow signature excludes the UID and label fields, and includes timestamp and all model-input fields.",
+    "The prepared format does not retain the original source_ip column; resolving sensor overlap might require source-side metadata.",
+    "No use of attack labels, host addresses, or event windows to optimize the detector."
+  ]
+}

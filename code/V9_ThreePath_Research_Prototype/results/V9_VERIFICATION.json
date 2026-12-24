@@ -1,0 +1,34 @@
+{
+  "frozen_v8_model_sha256_verified": true,
+  "frozen_v8_original_results_reconciled": true,
+  "v9_evidence_derived_from_unlabeled_causal_s0_traffic": true,
+  "v9_portable_toniot_full_2m_replay_matches_diagnostic": true,
+  "v9_portable_ctu_six_capture_replay_matches_regression": true,
+  "no_v9_positive_alerts_not_already_present_in_v8": true,
+  "v8_original_test_suite_passed": true,
+  "v9_synthetic_tests_passed": true,
+  "v9_synthetic_tests_count": 13,
+  "training_source_model_changed": false,
+  "new_external_blind_validation": false,
+  "v9_toniot": {
+    "TP": 1730469,
+    "FN": 30850,
+    "FP": 768,
+    "TN": 237913,
+    "recall": 0.9824847174191614,
+    "fpr": 0.0032176838541819416,
+    "precision": 0.9995563865605922,
+    "f1": 0.9909470313432339
+  },
+  "v9_ctu": {
+    "TP": 164094,
+    "FN": 10703,
+    "FP": 620,
+    "TN": 78122,
+    "recall": 0.9387689720075287,
+    "fpr": 0.007873815752711387,
+    "precision": 0.9962358998020812,
+    "f1": 0.9666490923710865
+  },
+  "relative_toniot_fpr_reduction_percent": 96.63276043493511
+}

@@ -1,0 +1,157 @@
+{
+  "dataset": "IoT-23v2/CTU-IoT-Malware-Capture-1-1 (Hide and Seek)",
+  "evaluation_role": "Held-out IoT-23 family capture; NOT an independent outside-family network",
+  "baseline": "Frozen stateless single-source (IoT-23 Hakai + Muhstik) LightGBM",
+  "baseline_model_sha256": "4e0d2366688e2c0b24dd7f47351fc062a5adfaacaa0479b33d2f9a457ee38d4b",
+  "original_zeek_sha256": "803577ecc31cd67293feffa04cd0f4e26866f5fd1ed4b79eba48229b22ed9546",
+  "same_input_as_frozen_v9": true,
+  "calibration": "Source-only fixed threshold (0.5); no test-specific training, fitting, or threshold choice",
+  "counts": {
+    "rows": 1008748,
+    "malicious": 539473,
+    "benign": 469275
+  },
+  "baseline_metrics": {
+    "TP": 534281,
+    "FN": 5192,
+    "FP": 43040,
+    "TN": 426235,
+    "recall": 0.990375792671737,
+    "fpr": 0.09171594480848116,
+    "precision": 0.9254487538128702,
+    "f1": 0.9568120888901624
+  },
+  "v9_metrics": {
+    "TP": 539438,
+    "FN": 35,
+    "FP": 43645,
+    "TN": 425630,
+    "recall": 0.9999351218689351,
+    "fpr": 0.09300516754568217,
+    "precision": 0.9251478777463928,
+    "f1": 0.9610888009150544
+  },
+  "comparison": {
+    "baseline_balanced_accuracy": 0.9493299239316279,
+    "v9_balanced_accuracy": 0.9534649771616265,
+    "delta_balanced_accuracy_pp": 0.4135053229998631,
+    "delta_recall_pp": 0.9559329197198041,
+    "delta_fpr_pp": 0.12892227372010012,
+    "additional_true_positives_v9": 5157,
+    "additional_false_positives_v9": 605,
+    "improves_both_recall_and_fpr": false
+  },
+  "baseline_by_protocol": {
+    "icmp": {
+      "TP": 0,
+      "FN": 0,
+      "FP": 0,
+      "TN": 17421,
+      "recall": null,
+      "fpr": 0.0,
+      "precision": null,
+      "f1": null
+    },
+    "tcp": {
+      "TP": 534281,
+      "FN": 5158,
+      "FP": 43040,
+      "TN": 655,
+      "recall": 0.9904382145154503,
+      "fpr": 0.9850097265133311,
+      "precision": 0.9254487538128702,
+      "f1": 0.9568412192413768
+    },
+    "udp": {
+      "TP": 0,
+      "FN": 34,
+      "FP": 0,
+      "TN": 408159,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": null,
+      "f1": null
+    }
+  },
+  "baseline_by_attack_family": {
+    "C&C": {
+      "TP": 0,
+      "FN": 8,
+      "recall": 0.0
+    },
+    "PartOfAHorizontalPortScan": {
+      "TP": 534281,
+      "FN": 5184,
+      "recall": 0.9903904794564986
+    }
+  },
+  "baseline_by_day": {
+    "2018-05-09": {
+      "TP": 44655,
+      "FN": 634,
+      "FP": 3587,
+      "TN": 33247,
+      "recall": 0.9860010156991764,
+      "fpr": 0.09738285279904436,
+      "precision": 0.9256457029144729,
+      "f1": 0.954870577669436
+    },
+    "2018-05-10": {
+      "TP": 120928,
+      "FN": 1839,
+      "FP": 9799,
+      "TN": 94315,
+      "recall": 0.985020404506097,
+      "fpr": 0.09411798605374877,
+      "precision": 0.9250422636486724,
+      "f1": 0.9540896431473723
+    },
+    "2018-05-11": {
+      "TP": 121641,
+      "FN": 1732,
+      "FP": 9641,
+      "TN": 93870,
+      "recall": 0.9859612719152488,
+      "fpr": 0.09313985953183719,
+      "precision": 0.9265626666260417,
+      "f1": 0.9553395770748659
+    },
+    "2018-05-12": {
+      "TP": 109719,
+      "FN": 980,
+      "FP": 8712,
+      "TN": 91010,
+      "recall": 0.9911471648343707,
+      "fpr": 0.08736286877519504,
+      "precision": 0.9264381791929478,
+      "f1": 0.9577008685025967
+    },
+    "2018-05-13": {
+      "TP": 104892,
+      "FN": 7,
+      "FP": 8676,
+      "TN": 86947,
+      "recall": 0.9999332691446058,
+      "fpr": 0.09073130941300733,
+      "precision": 0.9236052409129332,
+      "f1": 0.9602548668677648
+    },
+    "2018-05-14": {
+      "TP": 32446,
+      "FN": 0,
+      "FP": 2625,
+      "TN": 26846,
+      "recall": 1.0,
+      "fpr": 0.08907061178785926,
+      "precision": 0.9251518348493057,
+      "f1": 0.9611209028837182
+    }
+  },
+  "limitations": [
+    "IoT-23 is the same dataset family used for fitting the baseline and as one of the V9 source families.",
+    "V9 uses two training-source networks; the baseline uses one. Gains cannot be attributed to the V9 architectural mechanisms alone.",
+    "Capture was selected as the strongest of three prior V9 aggregate failures; comparative sampling is explicitly post hoc.",
+    "V9 has high benign TCP false-positive rate on this capture; report protocol-conditioned specificity.",
+    "Labels were not used to select features, threshold, or any predictions; used only for evaluation."
+  ]
+}

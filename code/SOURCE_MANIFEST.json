@@ -1,0 +1,1004 @@
+{
+  "schema_version": 1,
+  "description": "Byte-identical computational source and supporting artifacts from the research archives. Paths are relative to code/.",
+  "assembly_date": "2026-12-24",
+  "exclusions": [
+    "Raw network datasets",
+    "Python bytecode and caches",
+    "Nested source ZIP archives",
+    "Personal WSL launch scripts",
+    "Historical conversational documentation"
+  ],
+  "notes": [
+    "The portable TQH 48-cell shell runner is retained; it contains no personal paths.",
+    "V3 preparation tooling includes its earlier fitted artifacts for source completeness. V3 is not configuration A, B, C or D in the manuscript.",
+    "Original source-checksum text files refer to their original archives; this manifest additionally records the later GPC runner and current assembled paths.",
+    "The CTU-13 stage-audit script retains its original absolute paths and is identified as an archival diagnostic."
+  ],
+  "files": [
+    {
+      "path": "V9_ThreePath_Research_Prototype/SHA256SUMS.txt",
+      "bytes": 4758,
+      "sha256": "8576a5b6e7e8f3a2f737b22c9a26c0f59a16a9c676c8e2491000f60011244c1d",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/SHA256SUMS.txt"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/V8_SHA256SUMS.txt",
+      "bytes": 2930,
+      "sha256": "1385703ae4ed22c7657e6fcf6ad696f1b38efd1700b2cd33d66495579b1d6311",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/V8_SHA256SUMS.txt"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/adaptive_guard_v6.py",
+      "bytes": 10773,
+      "sha256": "73b4ca4a45cced85d95b7573b857a6576b51fd5caec8680089d8a42c58d3f738",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/adaptive_guard_v6.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/adaptive_repr.py",
+      "bytes": 8904,
+      "sha256": "847e1739b9b21142cc786713db746840fc43e3355c3e2702b3554710f8abcbc3",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/adaptive_repr.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/evaluate_v5.py",
+      "bytes": 9577,
+      "sha256": "31f946d405c7fc4adbd5e77460e7f4342d7def4b7b13d73c69f83732eb68f4e1",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/evaluate_v5.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/evaluate_v7.py",
+      "bytes": 10697,
+      "sha256": "70c77e642fd2ad57cf12972732c984415bf29b932c9b4907b416a88cfd073d79",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/evaluate_v7.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/evaluate_v8.py",
+      "bytes": 10084,
+      "sha256": "90d194e4af8e666fbf80d75f0733bcb10c0bf8079ff03f5198083fba5a635eaf",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/evaluate_v8.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/legacy_cic_adapter.py",
+      "bytes": 14800,
+      "sha256": "d3d6f97688033064e3a73a759a095669d47d4925f91841ac4ce1e637dbc24fbd",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/legacy_cic_adapter.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/online_features.py",
+      "bytes": 3922,
+      "sha256": "ad010a810a14cbe314661d9646b1c15982b8da61043dd074954d1be2ca173fd8",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/online_features.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/train_sources_v4.py",
+      "bytes": 9762,
+      "sha256": "6f2614c920d56fde93a93496b2ec725318596530e30e2e5aac0c390e43cfa94c",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/train_sources_v4.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/train_v5.py",
+      "bytes": 5424,
+      "sha256": "fcfe7cbf49598af1478fd14a15a1241c6147f3dc97414abbd809985fd6520242",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/train_v5.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/train_v7_source.py",
+      "bytes": 7518,
+      "sha256": "e902d3390609aa229fc2253d182f2716d4c072c2f1db888888782da0ae0097f8",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/train_v7_source.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/train_v8_sources.py",
+      "bytes": 8318,
+      "sha256": "37a947b80c314ad47a1fcd1b79ef385f46acb5d085d4325ec946a0b5dc429c41",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/train_v8_sources.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/uwf_parquet_reader.py",
+      "bytes": 6144,
+      "sha256": "a7e31adab162a59d9990ef7f7cffa5761150a0430a6cd0c2e7a5bc5c6e833d7a",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/uwf_parquet_reader.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v3_core.py",
+      "bytes": 9035,
+      "sha256": "338bc1582af2cbe8d7411c14a10928217d48a992a87e4f14d3f0393197950144",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v3_core.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v4_adaptive.py",
+      "bytes": 7127,
+      "sha256": "63b6684b4eef02ebeb0a4ffef4e7cc6dbeaa2bb9dd1ef2c48d4dfe6ea2c1cda2",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v4_adaptive.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v6_compare.py",
+      "bytes": 2728,
+      "sha256": "228bce2ebd8a97016a95e26044c015338db2fa8701356cc6d1eba03fd53d3003",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v6_compare.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v7_behavior.py",
+      "bytes": 5094,
+      "sha256": "99e8e725c866820cdb12ada7be711e2dd2d3b92bd6e877c480343a6b11c79fc0",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v7_behavior.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v8_representation.py",
+      "bytes": 9876,
+      "sha256": "cb454e62fd4c2e9b0cab98d23c439a65d32084a257e027e585cab8cff47c2f0b",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/core/v8_representation.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/source_training_manifest.json",
+      "bytes": 2134,
+      "sha256": "36100c4350b810352cf325ab30f3a8a82d4ba0245f662be5b75b539c6a6c3565",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/source_training_manifest.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v4_source_trained.joblib",
+      "bytes": 49675,
+      "sha256": "37dfc6dedeb60ef7ef95ee2c07067970872937d11c95ec981882b743920a6551",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v4_source_trained.joblib"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v5_source_encoder.joblib",
+      "bytes": 86566,
+      "sha256": "6cc39a6488473a804bcd51a4bc46401e95b29e18cccdc5a22ee5d6cfc77f022c",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v5_source_encoder.joblib"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v7_scan_behavior.joblib",
+      "bytes": 29143,
+      "sha256": "3c97ab6c156dfebc70ddc819194bd8ba1cc2b53dc292349b00a393884d07f97a",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v7_scan_behavior.joblib"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v7_scan_behavior.training.json",
+      "bytes": 1373,
+      "sha256": "77a17956e7fb8ab7eb766b0af7e88c6e96aad9eb6ceffc91654da464de961025",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v7_scan_behavior.training.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v8_multiscale_specialists.joblib",
+      "bytes": 99655,
+      "sha256": "735cf3406bcdff1b74d1d34eb441d4807801ceaf74dc4f8937b07e883bb3a675",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v8_multiscale_specialists.joblib"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v8_multiscale_specialists.training.json",
+      "bytes": 3349,
+      "sha256": "a224eff4b4f7eb790c77e195f62e4f658078ab22a013b45431848419cf717837",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v8_multiscale_specialists.training.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/requirements.txt",
+      "bytes": 102,
+      "sha256": "f6096f1674060792dc2a2fe6f58713caace7b6c16299740f6f89b14f30ef2fcb",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/requirements.txt"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/tests/test_v8.py",
+      "bytes": 3724,
+      "sha256": "3367e0b51186c29ec3543d777c0493e434bb47867ca314b8a6a89cbe20d6f6fe",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/tests/test_v8.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/results/V9_CTU_FULL_REPRODUCED.json",
+      "bytes": 38471,
+      "sha256": "d8d5da0c115d5b1bfde7f974c56624eccb9ede1ee386185720dcb8ec9c9970d8",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/results/V9_CTU_FULL_REPRODUCED.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/results/V9_CTU_IDSEVAL6_TRANSFER_CHECK.json",
+      "bytes": 13100,
+      "sha256": "1c33f457c5c36170bb10990dfc48901a22e17d942a0c097c1ac6db8de5062662",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/results/V9_CTU_IDSEVAL6_TRANSFER_CHECK.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/results/V9_DEST_ONLY_CTU_ABLATION.json",
+      "bytes": 13102,
+      "sha256": "316f36aa1a95c8dde9823a95eaafc5cb5d8e632ccac937986ba667d330f48c72",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/results/V9_DEST_ONLY_CTU_ABLATION.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/results/V9_DUAL_CTU_ABLATION.json",
+      "bytes": 13093,
+      "sha256": "e00d9fd3ff2f88bc8500ab2f3f7a5e9a8a2b169f3b6fa43543a11bc7b9e37411",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/results/V9_DUAL_CTU_ABLATION.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/results/V9_TONIOT_DEVELOPMENT_RESULTS.json",
+      "bytes": 13018,
+      "sha256": "a3e4138b48a5ae2a4b99544da7330717c6270eb68fb0c43ce4868566cdced944",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/results/V9_TONIOT_DEVELOPMENT_RESULTS.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/results/V9_TONIOT_FULL_REPRODUCED.json",
+      "bytes": 16073,
+      "sha256": "a21377882fa3b089c3bebd8ffaab190d14e5fe4a95f710ef9ecce135aabbf7fa",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/results/V9_TONIOT_FULL_REPRODUCED.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/results/V9_VERIFICATION.json",
+      "bytes": 1048,
+      "sha256": "c0d3f9edd9eeccad3210d99424018a8401fbf87dedcedacbce14c686fd88ddc5",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/results/V9_VERIFICATION.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/scripts/run_ctu_gpc_v9.py",
+      "bytes": 14612,
+      "sha256": "1b5135835d0d12d5174d0c468d41cda37e13e7817ff31dbeab2a101111ed5f96",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_CTU_GPC_Evaluation_Addon.zip",
+        "archive_sha256": "5ab4c7fbf174e164cdda878aa6b31eb66c531a065f5e6390d0bd34202e109331",
+        "member": "frozen_v9/V9_ThreePath_Research_Prototype/scripts/run_ctu_gpc_v9.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/scripts/run_ctu_idseval6_v9.py",
+      "bytes": 2557,
+      "sha256": "2c55b52c8443c8fc552f6b0778530767ea3c21332962f55b917521d82ee7c406",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/scripts/run_ctu_idseval6_v9.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/scripts/run_v9_original_benchmarks.py",
+      "bytes": 1694,
+      "sha256": "acc54f08a10118ec382dd35af6656dc27090787acbc529aa8c9558b7a5e27f38",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/scripts/run_v9_original_benchmarks.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/scripts/run_zenodo_v9.py",
+      "bytes": 4505,
+      "sha256": "806ebc78b598b7d6f401c2fd19db2db6e4f399c7a9990ee7844cf184f7934a74",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/scripts/run_zenodo_v9.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/tests/test_v9_evidence.py",
+      "bytes": 3420,
+      "sha256": "1e971b6d960cb04e7f731e8645efb3b7afef32aecc21a255b184f0b206c9aecd",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/tests/test_v9_evidence.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/v9/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/v9/__init__.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "V9_ThreePath_Research_Prototype/v9/evidence_guard.py",
+      "bytes": 6172,
+      "sha256": "a22332182c705bd558707063db9f73f6a2dce2f08f77fa4b085a81e286056f1f",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "V9_ThreePath_Behavioral_IDS_Prototype(1).zip",
+        "archive_sha256": "8ca84a4cb974c8f06b19b183934c8dae211e0b5cf076d7c5d2bafcd816ba70b6",
+        "member": "V9_ThreePath_Research_Prototype/v9/evidence_guard.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu13_s5/CTU13_S5_MATCH_AUDIT.json",
+      "bytes": 2035,
+      "sha256": "f437c6ac93a34238ba9be22eb68f038847a7be4b05af49534c5b5215bb14b3b5",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "CTU13_S5_Test_Kit.zip",
+        "archive_sha256": "49f6840d9fc10066e80b5039676447c23790e0391e3d3279e11c64534da5fc86",
+        "member": "ctu13_s5_kit/CTU13_S5_MATCH_AUDIT.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu13_s5/compare_ctu13.py",
+      "bytes": 4722,
+      "sha256": "29cb20fbd0f5377d36ee2ac665dfba3ce38909723620f8ca92f2c9f988b38816",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "CTU13_S5_Test_Kit.zip",
+        "archive_sha256": "49f6840d9fc10066e80b5039676447c23790e0391e3d3279e11c64534da5fc86",
+        "member": "ctu13_s5_kit/compare_ctu13.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu13_s5/prepare_ctu13_s5.py",
+      "bytes": 7383,
+      "sha256": "4cfdf72c44d30d27ebd885319c0ec4dc4ee6f8f893ba4f5c3bb5c90d26e3fa7c",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "CTU13_S5_Test_Kit.zip",
+        "archive_sha256": "49f6840d9fc10066e80b5039676447c23790e0391e3d3279e11c64534da5fc86",
+        "member": "ctu13_s5_kit/prepare_ctu13_s5.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu13_s5/score_baseline.py",
+      "bytes": 6113,
+      "sha256": "e81429659aafb90d3d6c5e608d8cc427310c45db2eb46308c91f0cf5932f95b5",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "CTU13_S5_Test_Kit.zip",
+        "archive_sha256": "49f6840d9fc10066e80b5039676447c23790e0391e3d3279e11c64534da5fc86",
+        "member": "ctu13_s5_kit/score_baseline.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu13_s5/v9_audit_ctu13_scores.py",
+      "bytes": 7050,
+      "sha256": "0c66395fb9a74b525614d3c05e6d7c5a31ff91312ef2316f10b9d458b11fef5f",
+      "role": "archival_diagnostic_with_absolute_paths",
+      "source": {
+        "original_relative_path": "github_release/recovered/v9_audit_ctu13_scores.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu_sme11_baseline/iot23_only_lightgbm.joblib",
+      "bytes": 28951,
+      "sha256": "4e0d2366688e2c0b24dd7f47351fc062a5adfaacaa0479b33d2f9a457ee38d4b",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT23_Conventional_AI_CTU_SME11_Ready.zip",
+        "archive_sha256": "72a0c51632a20cadad6f952ed4433e2cc954e7413eebcb6538db3783501d5d33",
+        "member": "iot23_only_lightgbm.joblib"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu_sme11_baseline/iot23_only_lightgbm.joblib.training.json",
+      "bytes": 3125,
+      "sha256": "cf65d6c8f6004bf489b0211e9da9e1a78944a2ca83369083efb0913b1ad3840f",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT23_Conventional_AI_CTU_SME11_Ready.zip",
+        "archive_sha256": "72a0c51632a20cadad6f952ed4433e2cc954e7413eebcb6538db3783501d5d33",
+        "member": "iot23_only_lightgbm.joblib.training.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu_sme11_baseline/iot23_single_source_baseline.py",
+      "bytes": 13280,
+      "sha256": "e466ea6c7302324102db7e121e45f4b0eebd2256e320156a1c505b7b761f241a",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT23_Conventional_AI_CTU_SME11_Ready.zip",
+        "archive_sha256": "72a0c51632a20cadad6f952ed4433e2cc954e7413eebcb6538db3783501d5d33",
+        "member": "iot23_single_source_baseline.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu_sme11_baseline/run_ctu_sme11_baseline.py",
+      "bytes": 4482,
+      "sha256": "14b9da13e86998c21ac51e90caaf0b105d35fe579750b1f5f5f20354cfba3f59",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT23_Conventional_AI_CTU_SME11_Ready.zip",
+        "archive_sha256": "72a0c51632a20cadad6f952ed4433e2cc954e7413eebcb6538db3783501d5d33",
+        "member": "run_ctu_sme11_baseline.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "ctu_sme11_pooled/score_ctu_sme11.py",
+      "bytes": 14891,
+      "sha256": "13786196eaddc2cb9fa6be3667d54f63bf88c1d7ff09f8a8ba32e67fe5cef377",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT_CIC_CTU_SME11_Test_Kit.zip",
+        "archive_sha256": "94c49a5e97062460b7fd87f78a678a2ff9143f03501b543bc294fc22a77be9e8",
+        "member": "iot_cic_ctu_sme11/score_ctu_sme11.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "evaluate_insdn_frozen_v9_proxy.py",
+      "bytes": 9443,
+      "sha256": "5d8af2ad78f3e2a2a2ea5c52792d2d855c4319230b51c125c368b189cce53b9a",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "INSDN_Frozen_V9_Compatibility_Audit.zip",
+        "archive_sha256": "1671d52b19e8ff4645c4c9fc57b085bf9329c0ebfae67166be5fce2292385da9",
+        "member": "evaluate_insdn_frozen_v9_proxy.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "final_four/batch_summary.py",
+      "bytes": 2138,
+      "sha256": "e44a571f22cf814d7e3864c12baf13c30ea883c4b82da7ccbe28a74b827e3b98",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "Final_Four_Hybrid_Comparison_Kit_CHRONO_FIXED.zip",
+        "archive_sha256": "f361e544e91fdc83468bce0b290c1f7fc752da02209f28d3911399114b10c348",
+        "member": "final_four_batch/batch_summary.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "final_four/eval_remaining.py",
+      "bytes": 25785,
+      "sha256": "af5b5bcfe6237a10558136279539c0be5d9f79a778ce9fa7d3e217170cd59f2d",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "Final_Four_Hybrid_Comparison_Kit_CHRONO_FIXED.zip",
+        "archive_sha256": "f361e544e91fdc83468bce0b290c1f7fc752da02209f28d3911399114b10c348",
+        "member": "final_four_batch/eval_remaining.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot23_baseline/V9_IOT_SFC_RESULTS.json",
+      "bytes": 38542,
+      "sha256": "b7a2fe6277483f5967793dddd908d419980fa22d91118246b11ed5165c08f204",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT23_vs_V9_IOT_SFC_Comparison_Kit.zip",
+        "archive_sha256": "32fb92002e1264f55de4853776f5d2f93a77f4325c24ec6da0accbd481afe6f5",
+        "member": "V9_IOT_SFC_RESULTS.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot23_baseline/iot23_only_lightgbm.joblib",
+      "bytes": 28951,
+      "sha256": "4e0d2366688e2c0b24dd7f47351fc062a5adfaacaa0479b33d2f9a457ee38d4b",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT23_vs_V9_IOT_SFC_Comparison_Kit.zip",
+        "archive_sha256": "32fb92002e1264f55de4853776f5d2f93a77f4325c24ec6da0accbd481afe6f5",
+        "member": "iot23_only_lightgbm.joblib"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot23_baseline/iot23_only_lightgbm.joblib.training.json",
+      "bytes": 3125,
+      "sha256": "cf65d6c8f6004bf489b0211e9da9e1a78944a2ca83369083efb0913b1ad3840f",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT23_Conventional_AI_CTU_SME11_Ready.zip",
+        "archive_sha256": "72a0c51632a20cadad6f952ed4433e2cc954e7413eebcb6538db3783501d5d33",
+        "member": "iot23_only_lightgbm.joblib.training.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot23_baseline/iot23_single_source_baseline.py",
+      "bytes": 13280,
+      "sha256": "e466ea6c7302324102db7e121e45f4b0eebd2256e320156a1c505b7b761f241a",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT23_vs_V9_IOT_SFC_Comparison_Kit.zip",
+        "archive_sha256": "32fb92002e1264f55de4853776f5d2f93a77f4325c24ec6da0accbd481afe6f5",
+        "member": "iot23_single_source_baseline.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot23_baseline/run_iot_sfc_baseline.py",
+      "bytes": 10080,
+      "sha256": "e9af455591d77f7ba1939abeb425c795eff5cf924f9ef342d17aec18ddeeb096",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT23_vs_V9_IOT_SFC_Comparison_Kit.zip",
+        "archive_sha256": "32fb92002e1264f55de4853776f5d2f93a77f4325c24ec6da0accbd481afe6f5",
+        "member": "run_iot_sfc_baseline.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_only_hybrid/iot_only_heads.py",
+      "bytes": 540,
+      "sha256": "498139d5add5e91d8a96b4d47c0f1c99b44b0a3dccd57169f2a70d630b4f0790",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT_Only_Hybrid_Ablation_Test_Kit_Hash_Fixed.zip",
+        "archive_sha256": "27d8fa2952e1b3de0040540297af1dbe24833126e364e2db21a1e5c3dda7efa1",
+        "member": "iot_only_hybrid_ablation/iot_only_heads.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_only_hybrid/prepare_ctu_sme11_zip.py",
+      "bytes": 3115,
+      "sha256": "3796d79b7db3a0445f6fc70e4a476a8bd8b74e1036881f10b5de551bcbc5bf08",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT_Only_Hybrid_Ablation_Test_Kit_Hash_Fixed.zip",
+        "archive_sha256": "27d8fa2952e1b3de0040540297af1dbe24833126e364e2db21a1e5c3dda7efa1",
+        "member": "iot_only_hybrid_ablation/prepare_ctu_sme11_zip.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_only_hybrid/score_iot_only_hybrid.py",
+      "bytes": 5288,
+      "sha256": "30810f18ab6064b7ef6ae8bdd2ee1fdc53fafd2e0e51ac906ff4a52d4afb557a",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT_Only_Hybrid_Ablation_Test_Kit_Hash_Fixed.zip",
+        "archive_sha256": "27d8fa2952e1b3de0040540297af1dbe24833126e364e2db21a1e5c3dda7efa1",
+        "member": "iot_only_hybrid_ablation/score_iot_only_hybrid.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_only_hybrid/train_iot_only_hybrid.py",
+      "bytes": 11784,
+      "sha256": "9cc27a40216ffaef5638cea6b14adf8d5767e1c908f828fd63b9a5229a1c0dd3",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT_Only_Hybrid_Ablation_Test_Kit_Hash_Fixed.zip",
+        "archive_sha256": "27d8fa2952e1b3de0040540297af1dbe24833126e364e2db21a1e5c3dda7efa1",
+        "member": "iot_only_hybrid_ablation/train_iot_only_hybrid.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/IoT_SFC_UID_AUDIT.json",
+      "bytes": 1703,
+      "sha256": "0e3063d1becbef02d1e837dea7997e25785b23b702f0116182b9065a3d88c59f",
+      "role": "archived_data_preparation",
+      "source": {
+        "original_relative_path": "github_release/recovered_search/cybersecurity paper/IoT_SFC_UID_AUDIT.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/IoT_SFC_UID_Integrity_Audit.py",
+      "bytes": 11099,
+      "sha256": "ca29b737c9f88d68f0a043ecd29d1971dc8eb49242e70f0614bc9608e1bcd1fd",
+      "role": "archived_data_preparation",
+      "source": {
+        "original_relative_path": "github_release/recovered_search/cybersecurity paper/IoT_SFC_UID_Integrity_Audit.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/IoT_SFC_V3_Deduplicate_Prepared.py",
+      "bytes": 11909,
+      "sha256": "f1c296f34b333bae8d90bc008502fc0f0fba21029a0f742a3c7f5785f07bb666",
+      "role": "archived_data_preparation",
+      "source": {
+        "original_relative_path": "github_release/recovered_search/cybersecurity paper/IoT_SFC_V3_Deduplicate_Prepared.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/IoT_SFC_preparation_manifest.json",
+      "bytes": 44146,
+      "sha256": "ca4ba680290d3223b7ac36d6d700914b975d75edfd5dd125d9bd6c3a1835b1b7",
+      "role": "archived_data_preparation",
+      "source": {
+        "original_relative_path": "github_release/recovered_search/cybersecurity paper/IoT_SFC_preparation_manifest.json"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/SHA256SUMS.txt",
+      "bytes": 519,
+      "sha256": "d4eebab8327fc048d567f7cee3a726a2ad6714581c81366c72df841ad55b7db9",
+      "role": "historical_preparation_tooling",
+      "source": {
+        "archive": "IoT_SFC_V3_Streaming_Validation.zip",
+        "archive_sha256": "398ece7d1478847b6cac0769c624c5a58702838143f587faf9a10894d7dead14",
+        "member": "IoT_SFC_V3_Streaming_Validation/SHA256SUMS.txt"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/iot_sfc_v3_stream.py",
+      "bytes": 19882,
+      "sha256": "43e8cc873dc30e88e6c82d521e317d8753758c68a9d1be5c0e0517ce8de08fd9",
+      "role": "historical_preparation_tooling",
+      "source": {
+        "archive": "IoT_SFC_V3_Streaming_Validation.zip",
+        "archive_sha256": "398ece7d1478847b6cac0769c624c5a58702838143f587faf9a10894d7dead14",
+        "member": "IoT_SFC_V3_Streaming_Validation/iot_sfc_v3_stream.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/models/iot23_temporal_frozen.pkl",
+      "bytes": 135333,
+      "sha256": "ddfc4911782852a64a9ba0d80ae7572485b0440dee235a5e78ecf7bd9d4c050b",
+      "role": "historical_preparation_tooling",
+      "source": {
+        "archive": "IoT_SFC_V3_Streaming_Validation.zip",
+        "archive_sha256": "398ece7d1478847b6cac0769c624c5a58702838143f587faf9a10894d7dead14",
+        "member": "IoT_SFC_V3_Streaming_Validation/models/iot23_temporal_frozen.pkl"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/models/v3_fusion_frozen.joblib",
+      "bytes": 77444,
+      "sha256": "cb4f1064283c41478269c3ef70e4af73ea52e25aa3b35b5d465e5e69dca23157",
+      "role": "historical_preparation_tooling",
+      "source": {
+        "archive": "IoT_SFC_V3_Streaming_Validation.zip",
+        "archive_sha256": "398ece7d1478847b6cac0769c624c5a58702838143f587faf9a10894d7dead14",
+        "member": "IoT_SFC_V3_Streaming_Validation/models/v3_fusion_frozen.joblib"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/requirements.txt",
+      "bytes": 83,
+      "sha256": "9ac1ae857f653380f50e85d8622f5ee0907548f08e1ad81987597ac72f7c96d4",
+      "role": "historical_preparation_tooling",
+      "source": {
+        "archive": "IoT_SFC_V3_Streaming_Validation.zip",
+        "archive_sha256": "398ece7d1478847b6cac0769c624c5a58702838143f587faf9a10894d7dead14",
+        "member": "IoT_SFC_V3_Streaming_Validation/requirements.txt"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "iot_sfc_preparation/v3_core.py",
+      "bytes": 9035,
+      "sha256": "338bc1582af2cbe8d7411c14a10928217d48a992a87e4f14d3f0393197950144",
+      "role": "historical_preparation_tooling",
+      "source": {
+        "archive": "IoT_SFC_V3_Streaming_Validation.zip",
+        "archive_sha256": "398ece7d1478847b6cac0769c624c5a58702838143f587faf9a10894d7dead14",
+        "member": "IoT_SFC_V3_Streaming_Validation/v3_core.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "pooled_stateless/iot23_loader.py",
+      "bytes": 5457,
+      "sha256": "7681c7f49656156a2b4b9b2c86a8ae416c1988c75b8864f589b75991b30d3166",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT_CIC_IoT_SFC_Test_Kit.zip",
+        "archive_sha256": "36266a75e5a34afd2ee3f64ea31bd243a90e4c1c1e38d19907f8cc39903ee51d",
+        "member": "iot_cic_iot_sfc/iot23_loader.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "pooled_stateless/legacy_cic_adapter.py",
+      "bytes": 14800,
+      "sha256": "d3d6f97688033064e3a73a759a095669d47d4925f91841ac4ce1e637dbc24fbd",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT_CIC_IoT_SFC_Test_Kit.zip",
+        "archive_sha256": "36266a75e5a34afd2ee3f64ea31bd243a90e4c1c1e38d19907f8cc39903ee51d",
+        "member": "iot_cic_iot_sfc/legacy_cic_adapter.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "pooled_stateless/score_iot_sfc.py",
+      "bytes": 8983,
+      "sha256": "5da882855d93852c6c99fbbed6a4acbfb250f292dd0d5edc6d4c4749c7715fcd",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT_CIC_IoT_SFC_Test_Kit.zip",
+        "archive_sha256": "36266a75e5a34afd2ee3f64ea31bd243a90e4c1c1e38d19907f8cc39903ee51d",
+        "member": "iot_cic_iot_sfc/score_iot_sfc.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "pooled_stateless/train_iot_cic.py",
+      "bytes": 13824,
+      "sha256": "e82c075f7fa1db75bd5151965dc502dc36b9f587c500ac5a883d17a2f0099f5f",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "IoT_CIC_IoT_SFC_Test_Kit.zip",
+        "archive_sha256": "36266a75e5a34afd2ee3f64ea31bd243a90e4c1c1e38d19907f8cc39903ee51d",
+        "member": "iot_cic_iot_sfc/train_iot_cic.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "tqh_c2/compare_tqh_c2.py",
+      "bytes": 5519,
+      "sha256": "048dd4bd8b2f0d00638a9aca5ae217e58ebf024718a7810609e8f024635975f9",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "TQH_C2_Evaluation_Kit.zip",
+        "archive_sha256": "98769fc0b2d9ed750f4c7956b87515fb61afdf8130d9e758f79882890d5a84d1",
+        "member": "tqh_c2_eval_kit/compare_tqh_c2.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "tqh_c2/prepare_tqh_c2.py",
+      "bytes": 7620,
+      "sha256": "bc9956904535aa5755f975c44877953392c9d6585c24f308e3aaccf170083afd",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "TQH_C2_Evaluation_Kit.zip",
+        "archive_sha256": "98769fc0b2d9ed750f4c7956b87515fb61afdf8130d9e758f79882890d5a84d1",
+        "member": "tqh_c2_eval_kit/prepare_tqh_c2.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "tqh_c2/run_tqh_v9_48.sh",
+      "bytes": 1150,
+      "sha256": "5067869afca07e2c8c65329a785d269f829fbadfd2a1bcd79c5b4efd1b633a78",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "TQH_C2_Evaluation_Kit.zip",
+        "archive_sha256": "98769fc0b2d9ed750f4c7956b87515fb61afdf8130d9e758f79882890d5a84d1",
+        "member": "tqh_c2_eval_kit/run_tqh_v9_48.sh"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "tqh_c2/score_tqh_baseline.py",
+      "bytes": 5824,
+      "sha256": "464433ada77928b322653137798554451ea2a60456e92fb2e60a541d5cd0eca3",
+      "role": "archived_research_source",
+      "source": {
+        "archive": "TQH_C2_Evaluation_Kit.zip",
+        "archive_sha256": "98769fc0b2d9ed750f4c7956b87515fb61afdf8130d9e758f79882890d5a84d1",
+        "member": "tqh_c2_eval_kit/score_tqh_baseline.py"
+      },
+      "byte_identical": true
+    },
+    {
+      "path": "tqh_c2/tqh_c2_guard_only_ablation.py",
+      "bytes": 12842,
+      "sha256": "50712575e7c8e17cf97d012980bc021f2759c187e5f4839d5afcad386c5020ab",
+      "role": "archived_stage_ablation",
+      "source": {
+        "original_relative_path": "github_release/recovered/tqh_c2_guard_only_ablation.py"
+      },
+      "byte_identical": true
+    }
+  ]
+}

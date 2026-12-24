@@ -1,0 +1,220 @@
+{
+  "experiment": "IoT-23 Hakai/Muhstik + CIC-IDS2017 Tuesday -> source-only stateless LightGBM",
+  "model_name": "IoT23_Hakai_Muhstik_plus_CIC2017_Tuesday_stateless_LightGBM",
+  "training_source_hashes": {
+    "hakai": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a",
+    "muhstik": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+    "cic_sensors": "cf41f21d4cc8ef599c29e42a8319be935dadbba1205b761dc00335424166ec44",
+    "cic_labels": "7bdbef286f8893f31c6db12105fa097fa5c2dcc6733179037a08129d150ea27a",
+    "baseline_model": "4e0d2366688e2c0b24dd7f47351fc062a5adfaacaa0479b33d2f9a457ee38d4b",
+    "baseline_code": "e466ea6c7302324102db7e121e45f4b0eebd2256e320156a1c505b7b761f241a"
+  },
+  "recorded_v8_cic_labels_hash": "414f59848ae08b635caae8d57547c46c91c4941d83c882ce468fe3f398d7af1c",
+  "cic_labels_byte_identical_to_v8": false,
+  "cic_source_label_alignment": "original V8 legacy_cic_adapter: symmetric five-tuple + minute; +3h and documented afternoon +12h correction; homogeneous labels only",
+  "cic_source_label_counts": {
+    "total": 323348,
+    "valid": 312279,
+    "unknown": 11069,
+    "positive": 5594,
+    "negative": 306685
+  },
+  "cic_label_adapter_sha256": "d3d6f97688033064e3a73a759a095669d47d4925f91841ac4ce1e637dbc24fbd",
+  "iot23_parser_sha256": "7681c7f49656156a2b4b9b2c86a8ae416c1988c75b8864f589b75991b30d3166",
+  "source_split_policy": "IoT23 each capture chronological 60% fit, 20% calibration, 20% holdout; CIC Tuesday pre-14:00 UTC chronological 65% fit / 35% calibration; after 14:00 source holdout. Unknown CIC rows removed AFTER splitting.",
+  "training_rows": 168408,
+  "source_fit_counts": {
+    "IoT23_Hakai": {
+      "fit_rows": 6241,
+      "fit_positive": 4897,
+      "fit_negative": 1344,
+      "source_weight_fraction": 0.25,
+      "per_class_weight_fraction": 0.125
+    },
+    "IoT23_Muhstik": {
+      "fit_rows": 93661,
+      "fit_positive": 90693,
+      "fit_negative": 2968,
+      "source_weight_fraction": 0.25,
+      "per_class_weight_fraction": 0.125
+    },
+    "CIC_Tuesday": {
+      "fit_rows": 68506,
+      "fit_positive": 1880,
+      "fit_negative": 66626,
+      "source_weight_fraction": 0.5,
+      "per_class_weight_fraction": 0.25
+    }
+  },
+  "weighting_rule": "IoT-23 domain weight 50% (Hakai 25%, Muhstik 25%), CIC Tuesday weight 50%; within each capture each binary class 50%; final sample weights mean=1.0",
+  "weight_mean": 1.0,
+  "original_a_lightgbm_params": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.04,
+    "max_depth": 5,
+    "min_child_samples": 100,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 160,
+    "n_jobs": 1,
+    "num_leaves": 15,
+    "objective": null,
+    "random_state": 20261219,
+    "reg_alpha": 1.0,
+    "reg_lambda": 15.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbosity": -1
+  },
+  "original_a_feature_columns": [
+    "log_duration",
+    "log_orig_bytes",
+    "log_resp_bytes",
+    "log_orig_pkts",
+    "log_resp_pkts",
+    "log_orig_ip_bytes",
+    "log_resp_ip_bytes",
+    "log_missed_bytes",
+    "src_port_log",
+    "src_is_well_known",
+    "src_is_dynamic",
+    "src_missing",
+    "dst_port_log",
+    "dst_is_well_known",
+    "dst_is_dynamic",
+    "dst_missing",
+    "proto_tcp",
+    "proto_udp",
+    "proto_icmp",
+    "proto_other",
+    "state_S0",
+    "state_S1",
+    "state_SF",
+    "state_REJ",
+    "state_RSTO",
+    "state_RSTR",
+    "state_RSTOS0",
+    "state_RSTRH",
+    "state_SH",
+    "state_SHR",
+    "state_OTH",
+    "state_-",
+    "service_http",
+    "service_dns",
+    "service_ssl",
+    "service_tls",
+    "service_ssh",
+    "service_ftp",
+    "service_smtp",
+    "service_dhcp",
+    "service_ntp",
+    "service_mqtt",
+    "service_-",
+    "service_other",
+    "history_len",
+    "history_has_S",
+    "history_has_h",
+    "history_has_A",
+    "history_has_a",
+    "history_has_D",
+    "history_has_d",
+    "history_has_F",
+    "history_has_f",
+    "history_has_R",
+    "history_has_r",
+    "history_has_T",
+    "history_has_t",
+    "history_has_C",
+    "history_has_c",
+    "history_has_I",
+    "history_has_i"
+  ],
+  "threshold": 0.5,
+  "target_dataset_training": false,
+  "target_dataset_threshold_calibration": false,
+  "fit_sanity": {
+    "metrics": {
+      "TP": 97461,
+      "FN": 9,
+      "FP": 13,
+      "TN": 70925,
+      "recall": 0.9999076638965836,
+      "fpr": 0.00018325862020355802,
+      "balanced_accuracy": 0.99986220263819
+    },
+    "nontrivial_trees": 160
+  },
+  "source_diagnostics": {
+    "IoT23_Hakai": {
+      "calibration": {
+        "TP": 1682,
+        "FN": 0,
+        "FP": 0,
+        "TN": 399,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 1.0
+      },
+      "holdout": {
+        "TP": 1643,
+        "FN": 0,
+        "FP": 0,
+        "TN": 438,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 1.0
+      }
+    },
+    "IoT23_Muhstik": {
+      "calibration": {
+        "TP": 30244,
+        "FN": 0,
+        "FP": 1,
+        "TN": 976,
+        "recall": 1.0,
+        "fpr": 0.0010235414534288639,
+        "balanced_accuracy": 0.9994882292732856
+      },
+      "holdout": {
+        "TP": 30630,
+        "FN": 0,
+        "FP": 2,
+        "TN": 589,
+        "recall": 1.0,
+        "fpr": 0.00338409475465313,
+        "balanced_accuracy": 0.9983079526226735
+      }
+    },
+    "CIC_Tuesday": {
+      "calibration": {
+        "TP": 788,
+        "FN": 0,
+        "FP": 1,
+        "TN": 37289,
+        "recall": 1.0,
+        "fpr": 2.6816840976133013e-05,
+        "balanced_accuracy": 0.999986591579512
+      },
+      "holdout": {
+        "TP": 10,
+        "FN": 2916,
+        "FP": 65,
+        "TN": 202704,
+        "recall": 0.003417634996582365,
+        "fpr": 0.00032056182158022185,
+        "balanced_accuracy": 0.5015485365875011
+      }
+    }
+  },
+  "limitations": [
+    "CIC source labels ZIP checksum differs from recorded V8 archive when cic_labels_byte_identical_to_v8 is false.",
+    "Matching source families and time boundaries does not make stateless versus specialists a single-factor experiment: representation, specialist objectives, thresholds and sample weighting differ.",
+    "Original IoT-only A was trained with a different sampling/weighting design; compare A versus combined model descriptively, not as a clean causal source-only ablation.",
+    "CIC retrospective minute-level label matching is imperfect.",
+    "The IoT-SFC target was inspected during prior Hybrid Detector development: this is a retrospective controlled benchmark, not blind prospective validation."
+  ]
+}

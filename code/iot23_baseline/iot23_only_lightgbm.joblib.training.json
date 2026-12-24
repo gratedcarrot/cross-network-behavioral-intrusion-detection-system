@@ -1,0 +1,129 @@
+{
+  "baseline": "stateless Zeek-flow LightGBM; IoT-23-only source fit",
+  "source_training_captures": [
+    "Hakai",
+    "Muhstik"
+  ],
+  "source_lineage": {
+    "Hakai": {
+      "path": "2018-07-31-15-15-09-192.168.100.113-zeek-conn-log.labeled",
+      "sha256": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a",
+      "rows": 10403,
+      "train": 6241,
+      "calibration": 2081,
+      "holdout": 2081
+    },
+    "Muhstik": {
+      "path": "2018-05-19-20-57-19-192.168.2.5-zeek-conn-log.labeled",
+      "sha256": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+      "rows": 156103,
+      "train": 93661,
+      "calibration": 31221,
+      "holdout": 31221
+    }
+  },
+  "split": "per capture: earliest 60% fit, next 20% calibration, last 20% diagnostic",
+  "training_method": "class/capture balanced sample weights; all negative rows benign; no IP, UID, absolute timestamp, labels, or target-specific tuning",
+  "source_calibration": {
+    "Hakai": {
+      "source_benign_rows": 399,
+      "q95": 0.0012238860909217343
+    },
+    "Muhstik": {
+      "source_benign_rows": 977,
+      "q95": 0.0012845764886836868
+    }
+  },
+  "threshold": 0.5,
+  "threshold_policy": "max(0.5, per-capture benign 95th percentile score); predict score > threshold",
+  "source_holdouts": {
+    "Hakai": {
+      "TP": 1643,
+      "FN": 0,
+      "FP": 0,
+      "TN": 438,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "Muhstik": {
+      "TP": 30630,
+      "FN": 0,
+      "FP": 0,
+      "TN": 591,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 1.0
+    }
+  },
+  "feature_columns": [
+    "log_duration",
+    "log_orig_bytes",
+    "log_resp_bytes",
+    "log_orig_pkts",
+    "log_resp_pkts",
+    "log_orig_ip_bytes",
+    "log_resp_ip_bytes",
+    "log_missed_bytes",
+    "src_port_log",
+    "src_is_well_known",
+    "src_is_dynamic",
+    "src_missing",
+    "dst_port_log",
+    "dst_is_well_known",
+    "dst_is_dynamic",
+    "dst_missing",
+    "proto_tcp",
+    "proto_udp",
+    "proto_icmp",
+    "proto_other",
+    "state_S0",
+    "state_S1",
+    "state_SF",
+    "state_REJ",
+    "state_RSTO",
+    "state_RSTR",
+    "state_RSTOS0",
+    "state_RSTRH",
+    "state_SH",
+    "state_SHR",
+    "state_OTH",
+    "state_-",
+    "service_http",
+    "service_dns",
+    "service_ssl",
+    "service_tls",
+    "service_ssh",
+    "service_ftp",
+    "service_smtp",
+    "service_dhcp",
+    "service_ntp",
+    "service_mqtt",
+    "service_-",
+    "service_other",
+    "history_len",
+    "history_has_S",
+    "history_has_h",
+    "history_has_A",
+    "history_has_a",
+    "history_has_D",
+    "history_has_d",
+    "history_has_F",
+    "history_has_f",
+    "history_has_R",
+    "history_has_r",
+    "history_has_T",
+    "history_has_t",
+    "history_has_C",
+    "history_has_c",
+    "history_has_I",
+    "history_has_i"
+  ],
+  "limitations": [
+    "Source data are controlled IoT-23 captures, not office traffic",
+    "IoT-23 holdouts share capture lineage and are not external validation",
+    "Target labels may not be used for calibration or selection"
+  ]
+}

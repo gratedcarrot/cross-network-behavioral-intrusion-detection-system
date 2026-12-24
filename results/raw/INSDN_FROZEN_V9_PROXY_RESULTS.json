@@ -1,0 +1,5225 @@
+{
+  "dataset": "InSDN 2020, CICFlowMeter CSVs: exploratory compatibility proxy",
+  "archive_sha256": "e11eff5c2b06f6ff456ebe76c684515c466e5018c90ba9537993c55b4813549c",
+  "frozen_v8_model_sha256": "735cf3406bcdff1b74d1d34eb441d4807801ceaf74dc4f8937b07e883bb3a675",
+  "source_only_model": true,
+  "no_retraining_or_threshold_update": true,
+  "labels_not_used_to_choose_or_build_state_proxy": true,
+  "cannot_reconstruct_native_zeek_conn_state": true,
+  "must_not_count_as_verified_external_success": true,
+  "proxy_definitions": {
+    "reverse_packets": "TCP with FIN->SF; no backward packets->S0; RST->REJ; otherwise S1. RST and FIN are only approximate state clues. Every observed TCP flow has >=1 reverse packet.",
+    "syn_no_ack": "Same except SYN present and no ACK/FIN->S0; mixes possible half-open and other traffic. Not equivalent to Zeek S0."
+  },
+  "other_limitations": [
+    "CICFlowMeter duration was converted from microseconds to seconds. Negative durations clipped to zero.",
+    "Untrusted timestamps parsed with explicit mixed formats and day-first. Minute-only timestamps artificially collapse 1-second burst windows.",
+    "Zeek orig_ip_bytes / resp_ip_bytes reconstructed approximately using CIC payload and header counters plus 20 bytes per packet.",
+    "CIC protocol 0 is retained as unknown, never silently relabeled as TCP or ICMP.",
+    "Normal_data.csv contains all normal-labelled flows; attack labels are in other two files (file/campaign confounding).",
+    "No raw PCAP or true Zeek connection state here. This is a sensitivity stress test not valid native Zeek V9 external validation.",
+    "All V8 weights and three-path V9 thresholds frozen; mappings pre-specified and both reported."
+  ],
+  "input_audit": {
+    "Normal_data.csv": {
+      "rows": 68424,
+      "class_counts": {
+        "Normal": 68424
+      },
+      "protocol_counts": {
+        "6": 34115,
+        "17": 33920,
+        "0": 389
+      },
+      "minute_only_timestamps": 67716,
+      "negative_durations": 8,
+      "tcp_zero_reverse_packets": 0
+    },
+    "OVS.csv": {
+      "rows": 138722,
+      "class_counts": {
+        "DoS": 52471,
+        "DDoS": 48413,
+        "Probe": 36372,
+        "BFA": 1110,
+        "Web-Attack": 192,
+        "BOTNET": 164
+      },
+      "protocol_counts": {
+        "6": 90197,
+        "0": 48441,
+        "17": 84
+      },
+      "minute_only_timestamps": 53619,
+      "negative_durations": 0,
+      "tcp_zero_reverse_packets": 0
+    },
+    "metasploitable-2.csv": {
+      "rows": 136743,
+      "class_counts": {
+        "DDoS": 73529,
+        "Probe": 61757,
+        "DoS": 1145,
+        "BFA": 295,
+        "U2R": 17
+      },
+      "protocol_counts": {
+        "0": 73026,
+        "6": 63712,
+        "17": 5
+      },
+      "minute_only_timestamps": 136743,
+      "negative_durations": 0,
+      "tcp_zero_reverse_packets": 0
+    }
+  },
+  "results": {
+    "reverse_packets": {
+      "mode": "reverse_packets",
+      "methods": {
+        "v8_scan": {
+          "TP": 0,
+          "FN": 275465,
+          "FP": 0,
+          "TN": 68424,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "precision": null,
+          "f1": null
+        },
+        "v8_credential": {
+          "TP": 670,
+          "FN": 274795,
+          "FP": 0,
+          "TN": 68424,
+          "recall": 0.0024322509211696587,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "f1": 0.004852698861064335
+        },
+        "v8_other": {
+          "TP": 0,
+          "FN": 275465,
+          "FP": 0,
+          "TN": 68424,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "precision": null,
+          "f1": null
+        },
+        "v8_direct": {
+          "TP": 670,
+          "FN": 274795,
+          "FP": 0,
+          "TN": 68424,
+          "recall": 0.0024322509211696587,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "f1": 0.004852698861064335
+        },
+        "v9_three_path_episodes": {
+          "TP": 777,
+          "FN": 274688,
+          "FP": 0,
+          "TN": 68424,
+          "recall": 0.0028206850235057085,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "f1": 0.005625502276989017
+        }
+      },
+      "by_family": {
+        "BFA": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 1405,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 1405,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 1405,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 1405,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 1405,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "BOTNET": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 164,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 164,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 164,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 164,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 164,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "DDoS": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 121942,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 121942,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 121942,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 121942,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 121942,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "DoS": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 53616,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 670,
+            "FN": 52946,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.012496269770217845,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.024684080610102053
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 53616,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 670,
+            "FN": 52946,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.012496269770217845,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.024684080610102053
+          },
+          "v9_three_path_episodes": {
+            "TP": 777,
+            "FN": 52839,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.014491942703670546,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.02856985273840384
+          }
+        },
+        "Probe": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 98129,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 98129,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 98129,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 98129,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 98129,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "Web-Attack": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 192,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 192,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 192,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 192,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 192,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "U2R": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          }
+        }
+      },
+      "by_protocol": {
+        "tcp": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 153909,
+            "FP": 0,
+            "TN": 34115,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 670,
+            "FN": 153239,
+            "FP": 0,
+            "TN": 34115,
+            "recall": 0.004353221708931901,
+            "fpr": 0.0,
+            "precision": 1.0,
+            "f1": 0.008668706616034519
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 153909,
+            "FP": 0,
+            "TN": 34115,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 670,
+            "FN": 153239,
+            "FP": 0,
+            "TN": 34115,
+            "recall": 0.004353221708931901,
+            "fpr": 0.0,
+            "precision": 1.0,
+            "f1": 0.008668706616034519
+          },
+          "v9_three_path_episodes": {
+            "TP": 777,
+            "FN": 153132,
+            "FP": 0,
+            "TN": 34115,
+            "recall": 0.00504843771319416,
+            "fpr": 0.0,
+            "precision": 1.0,
+            "f1": 0.010046158023350531
+          }
+        },
+        "udp": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "unknown": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          }
+        }
+      },
+      "counts": {
+        "rows": 343889,
+        "malicious": 275465,
+        "benign": 68424,
+        "unknown": 0
+      },
+      "files": {
+        "Normal_data.csv": {
+          "counts": {
+            "rows": 68424,
+            "malicious": 0,
+            "benign": 68424,
+            "unknown": 0
+          },
+          "methods": {
+            "v8_scan": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 0,
+              "TN": 68424,
+              "recall": null,
+              "fpr": 0.0,
+              "precision": null,
+              "f1": null
+            },
+            "v8_credential": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 0,
+              "TN": 68424,
+              "recall": null,
+              "fpr": 0.0,
+              "precision": null,
+              "f1": null
+            },
+            "v8_other": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 0,
+              "TN": 68424,
+              "recall": null,
+              "fpr": 0.0,
+              "precision": null,
+              "f1": null
+            },
+            "v8_direct": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 0,
+              "TN": 68424,
+              "recall": null,
+              "fpr": 0.0,
+              "precision": null,
+              "f1": null
+            },
+            "v9_three_path_episodes": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 0,
+              "TN": 68424,
+              "recall": null,
+              "fpr": 0.0,
+              "precision": null,
+              "f1": null
+            }
+          },
+          "by_protocol": {
+            "tcp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 34115,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 34115,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 34115,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 34115,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 34115,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "udp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "unknown": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "by_attack_family": {},
+          "by_day": {
+            "2019-12-31": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2020-02-04": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 8249,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 8249,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 8249,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 8249,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 8249,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2020-02-05": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 45133,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 45133,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 45133,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 45133,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 45133,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2020-02-07": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 14334,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 14334,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 14334,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 14334,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 14334,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "audit": {
+            "chronological_bins": 67,
+            "input_events": 68424,
+            "guarded_long_memory_events": 0,
+            "v7_exact_peer_history_peak": 3220,
+            "v9_alerts_suppressed_post_episode": 0,
+            "v8_episodes_extra_alerts_before_guard": 0
+          },
+          "v9_guard_three_paths": {
+            "tcp_S0_destination_diversity_300s": 2,
+            "tcp_S0_events_per_source_1s": 8,
+            "tcp_S0_repeats_to_same_destination_port_300s": 5,
+            "non_S0_traffic": "no suppression",
+            "position": "after original V8 direct+episode inference, not before",
+            "target_labels_used_by_inference": false
+          },
+          "qualification": "Retrospective ToN-IoT/CTU development; not blind final validation.",
+          "counts_by_converted_state": {
+            "-": 34309,
+            "S1": 31646,
+            "SF": 2425,
+            "REJ": 44
+          },
+          "conversion_mode": "reverse_packets"
+        },
+        "OVS.csv": {
+          "counts": {
+            "rows": 138722,
+            "malicious": 138722,
+            "benign": 0,
+            "unknown": 0
+          },
+          "methods": {
+            "v8_scan": {
+              "TP": 0,
+              "FN": 138722,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.0,
+              "fpr": null,
+              "precision": null,
+              "f1": null
+            },
+            "v8_credential": {
+              "TP": 0,
+              "FN": 138722,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.0,
+              "fpr": null,
+              "precision": null,
+              "f1": null
+            },
+            "v8_other": {
+              "TP": 0,
+              "FN": 138722,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.0,
+              "fpr": null,
+              "precision": null,
+              "f1": null
+            },
+            "v8_direct": {
+              "TP": 0,
+              "FN": 138722,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.0,
+              "fpr": null,
+              "precision": null,
+              "f1": null
+            },
+            "v9_three_path_episodes": {
+              "TP": 0,
+              "FN": 138722,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.0,
+              "fpr": null,
+              "precision": null,
+              "f1": null
+            }
+          },
+          "by_protocol": {
+            "tcp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 90197,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 90197,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 90197,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 90197,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 90197,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "udp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "unknown": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "by_attack_family": {
+            "BFA": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "BOTNET": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 164,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 164,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 164,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 164,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 164,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "DDoS": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "DoS": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 52471,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 52471,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 52471,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 52471,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 52471,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "Probe": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "Web-Attack": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "by_day": {
+            "2019-12-25": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2019-12-26": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2019-12-27": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 48373,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 48373,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 48373,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 48373,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 48373,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2019-12-31": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 166,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 166,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 166,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 166,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 166,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2020-01-01": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 4098,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 4098,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 4098,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 4098,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 4098,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2020-01-12": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2020-02-04": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "audit": {
+            "chronological_bins": 23,
+            "input_events": 138722,
+            "guarded_long_memory_events": 69,
+            "v7_exact_peer_history_peak": 48411,
+            "v9_alerts_suppressed_post_episode": 0,
+            "v8_episodes_extra_alerts_before_guard": 0
+          },
+          "v9_guard_three_paths": {
+            "tcp_S0_destination_diversity_300s": 2,
+            "tcp_S0_events_per_source_1s": 8,
+            "tcp_S0_repeats_to_same_destination_port_300s": 5,
+            "non_S0_traffic": "no suppression",
+            "position": "after original V8 direct+episode inference, not before",
+            "target_labels_used_by_inference": false
+          },
+          "qualification": "Retrospective ToN-IoT/CTU development; not blind final validation.",
+          "counts_by_converted_state": {
+            "S1": 81925,
+            "-": 48525,
+            "SF": 8158,
+            "REJ": 114
+          },
+          "conversion_mode": "reverse_packets"
+        },
+        "metasploitable-2.csv": {
+          "counts": {
+            "rows": 136743,
+            "malicious": 136743,
+            "benign": 0,
+            "unknown": 0
+          },
+          "methods": {
+            "v8_scan": {
+              "TP": 0,
+              "FN": 136743,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.0,
+              "fpr": null,
+              "precision": null,
+              "f1": null
+            },
+            "v8_credential": {
+              "TP": 670,
+              "FN": 136073,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.004899702361364018,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.009751624664333068
+            },
+            "v8_other": {
+              "TP": 0,
+              "FN": 136743,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.0,
+              "fpr": null,
+              "precision": null,
+              "f1": null
+            },
+            "v8_direct": {
+              "TP": 670,
+              "FN": 136073,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.004899702361364018,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.009751624664333068
+            },
+            "v9_three_path_episodes": {
+              "TP": 777,
+              "FN": 135966,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.005682192141462451,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.011300174520069806
+            }
+          },
+          "by_protocol": {
+            "tcp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 63712,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 670,
+                "FN": 63042,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.01051607232546459,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.02081327078997235
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 63712,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 670,
+                "FN": 63042,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.01051607232546459,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.02081327078997235
+              },
+              "v9_three_path_episodes": {
+                "TP": 777,
+                "FN": 62935,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.012195504771471622,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.02409713284436105
+              }
+            },
+            "udp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "unknown": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "by_attack_family": {
+            "BFA": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 295,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 295,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 295,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 295,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 295,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "DDoS": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 73529,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 73529,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 73529,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 73529,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 73529,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "DoS": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 1145,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 670,
+                "FN": 475,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.5851528384279476,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.7382920110192838
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 1145,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 670,
+                "FN": 475,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.5851528384279476,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.7382920110192838
+              },
+              "v9_three_path_episodes": {
+                "TP": 777,
+                "FN": 368,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.6786026200873363,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.8085327783558793
+              }
+            },
+            "Probe": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 61757,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 61757,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 61757,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 61757,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 61757,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "U2R": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 17,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 17,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 17,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 17,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 17,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "by_day": {
+            "2020-01-09": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 62903,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 670,
+                "FN": 62233,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.010651320286790772,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.02107813065295015
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 62903,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 670,
+                "FN": 62233,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.010651320286790772,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.02107813065295015
+              },
+              "v9_three_path_episodes": {
+                "TP": 777,
+                "FN": 62126,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.012352352034084225,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.02440326633165829
+              }
+            },
+            "2020-01-10": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 73840,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 73840,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 73840,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 73840,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 73840,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "audit": {
+            "chronological_bins": 23,
+            "input_events": 136743,
+            "guarded_long_memory_events": 276,
+            "v7_exact_peer_history_peak": 73026,
+            "v9_alerts_suppressed_post_episode": 0,
+            "v8_episodes_extra_alerts_before_guard": 107
+          },
+          "v9_guard_three_paths": {
+            "tcp_S0_destination_diversity_300s": 2,
+            "tcp_S0_events_per_source_1s": 8,
+            "tcp_S0_repeats_to_same_destination_port_300s": 5,
+            "non_S0_traffic": "no suppression",
+            "position": "after original V8 direct+episode inference, not before",
+            "target_labels_used_by_inference": false
+          },
+          "qualification": "Retrospective ToN-IoT/CTU development; not blind final validation.",
+          "counts_by_converted_state": {
+            "-": 73031,
+            "SF": 36772,
+            "S1": 26733,
+            "REJ": 207
+          },
+          "conversion_mode": "reverse_packets"
+        }
+      }
+    },
+    "syn_no_ack": {
+      "mode": "syn_no_ack",
+      "methods": {
+        "v8_scan": {
+          "TP": 25263,
+          "FN": 250202,
+          "FP": 3762,
+          "TN": 64662,
+          "recall": 0.09171038062911804,
+          "fpr": 0.05498070852332515,
+          "precision": 0.8703875968992248,
+          "f1": 0.16593648395678018
+        },
+        "v8_credential": {
+          "TP": 61128,
+          "FN": 214337,
+          "FP": 1,
+          "TN": 68423,
+          "recall": 0.22190840941680431,
+          "fpr": 1.4614755056705249e-05,
+          "precision": 0.9999836411523172,
+          "f1": 0.3632150305709549
+        },
+        "v8_other": {
+          "TP": 40674,
+          "FN": 234791,
+          "FP": 1912,
+          "TN": 66512,
+          "recall": 0.14765578204127566,
+          "fpr": 0.02794341166842044,
+          "precision": 0.955102615883154,
+          "f1": 0.25577030098946396
+        },
+        "v8_direct": {
+          "TP": 89445,
+          "FN": 186020,
+          "FP": 4527,
+          "TN": 63897,
+          "recall": 0.3247054979761494,
+          "fpr": 0.06616099614170466,
+          "precision": 0.9518260758523815,
+          "f1": 0.48422329111594126
+        },
+        "v9_three_path_episodes": {
+          "TP": 98325,
+          "FN": 177140,
+          "FP": 7399,
+          "TN": 61025,
+          "recall": 0.3569418982447861,
+          "fpr": 0.10813457266456214,
+          "precision": 0.9300158904316901,
+          "f1": 0.5158858204197918
+        }
+      },
+      "by_family": {
+        "BFA": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 1405,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 1227,
+            "FN": 178,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.8733096085409253,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.932370820668693
+          },
+          "v8_other": {
+            "TP": 148,
+            "FN": 1257,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.10533807829181495,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.1905988409529942
+          },
+          "v8_direct": {
+            "TP": 1237,
+            "FN": 168,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.8804270462633452,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9364118092354278
+          },
+          "v9_three_path_episodes": {
+            "TP": 1231,
+            "FN": 174,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.8761565836298932,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9339908952959028
+          }
+        },
+        "BOTNET": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 164,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 66,
+            "FN": 98,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.4024390243902439,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.5739130434782609
+          },
+          "v8_other": {
+            "TP": 82,
+            "FN": 82,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.5,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "v8_direct": {
+            "TP": 82,
+            "FN": 82,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.5,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "v9_three_path_episodes": {
+            "TP": 74,
+            "FN": 90,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.45121951219512196,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.6218487394957983
+          }
+        },
+        "DDoS": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 121942,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 121942,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 500,
+            "FN": 121442,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.004100309983434748,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.00816713219320168
+          },
+          "v8_direct": {
+            "TP": 500,
+            "FN": 121442,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.004100309983434748,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.00816713219320168
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 121942,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "DoS": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 53616,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 48120,
+            "FN": 5496,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.8974932855863921,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9459778249587166
+          },
+          "v8_other": {
+            "TP": 4672,
+            "FN": 48944,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.087138167711131,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.16030743892396376
+          },
+          "v8_direct": {
+            "TP": 48154,
+            "FN": 5462,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.8981274246493584,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9463299597130784
+          },
+          "v9_three_path_episodes": {
+            "TP": 48126,
+            "FN": 5490,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.8976051924798567,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9460399834876452
+          }
+        },
+        "Probe": {
+          "v8_scan": {
+            "TP": 25250,
+            "FN": 72879,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.25731435151688087,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.40930790491088437
+          },
+          "v8_credential": {
+            "TP": 11565,
+            "FN": 86564,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.11785506832842482,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.21085929950589824
+          },
+          "v8_other": {
+            "TP": 35250,
+            "FN": 62879,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.3592210253849525,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.5285689651294432
+          },
+          "v8_direct": {
+            "TP": 39287,
+            "FN": 58842,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.40036074962549295,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.5717965884613145
+          },
+          "v9_three_path_episodes": {
+            "TP": 48724,
+            "FN": 49405,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.4965300777547922,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.6635751397656159
+          }
+        },
+        "Web-Attack": {
+          "v8_scan": {
+            "TP": 13,
+            "FN": 179,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.06770833333333333,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.12682926829268293
+          },
+          "v8_credential": {
+            "TP": 150,
+            "FN": 42,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.78125,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.8771929824561403
+          },
+          "v8_other": {
+            "TP": 6,
+            "FN": 186,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.03125,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.06060606060606061
+          },
+          "v8_direct": {
+            "TP": 169,
+            "FN": 23,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.8802083333333334,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9362880886426592
+          },
+          "v9_three_path_episodes": {
+            "TP": 170,
+            "FN": 22,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.8854166666666666,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9392265193370166
+          }
+        },
+        "U2R": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 16,
+            "FN": 1,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9411764705882353,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9696969696969697
+          },
+          "v8_direct": {
+            "TP": 16,
+            "FN": 1,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9411764705882353,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9696969696969697
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          }
+        }
+      },
+      "by_protocol": {
+        "tcp": {
+          "v8_scan": {
+            "TP": 25263,
+            "FN": 128646,
+            "FP": 3762,
+            "TN": 30353,
+            "recall": 0.1641424478100696,
+            "fpr": 0.11027407298842151,
+            "precision": 0.8703875968992248,
+            "f1": 0.27619797303945687
+          },
+          "v8_credential": {
+            "TP": 61128,
+            "FN": 92781,
+            "FP": 1,
+            "TN": 34114,
+            "recall": 0.39716975615461086,
+            "fpr": 2.9312619082515022e-05,
+            "precision": 0.9999836411523172,
+            "f1": 0.5685320734009803
+          },
+          "v8_other": {
+            "TP": 40674,
+            "FN": 113235,
+            "FP": 1912,
+            "TN": 32203,
+            "recall": 0.26427304446133754,
+            "fpr": 0.05604572768576872,
+            "precision": 0.955102615883154,
+            "f1": 0.4139952670551413
+          },
+          "v8_direct": {
+            "TP": 89445,
+            "FN": 64464,
+            "FP": 4527,
+            "TN": 29588,
+            "recall": 0.5811550981424088,
+            "fpr": 0.1326982265865455,
+            "precision": 0.9518260758523815,
+            "f1": 0.721676933689956
+          },
+          "v9_three_path_episodes": {
+            "TP": 98325,
+            "FN": 55584,
+            "FP": 7399,
+            "TN": 26716,
+            "recall": 0.638851529150342,
+            "fpr": 0.21688406859152864,
+            "precision": 0.9300158904316901,
+            "f1": 0.7574152746376616
+          }
+        },
+        "udp": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 89,
+            "FP": 0,
+            "TN": 33920,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "unknown": {
+          "v8_scan": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v8_direct": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "v9_three_path_episodes": {
+            "TP": 0,
+            "FN": 121467,
+            "FP": 0,
+            "TN": 389,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": null,
+            "f1": null
+          }
+        }
+      },
+      "counts": {
+        "rows": 343889,
+        "malicious": 275465,
+        "benign": 68424,
+        "unknown": 0
+      },
+      "files": {
+        "Normal_data.csv": {
+          "counts": {
+            "rows": 68424,
+            "malicious": 0,
+            "benign": 68424,
+            "unknown": 0
+          },
+          "methods": {
+            "v8_scan": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 3762,
+              "TN": 64662,
+              "recall": null,
+              "fpr": 0.05498070852332515,
+              "precision": 0.0,
+              "f1": null
+            },
+            "v8_credential": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 1,
+              "TN": 68423,
+              "recall": null,
+              "fpr": 1.4614755056705249e-05,
+              "precision": 0.0,
+              "f1": null
+            },
+            "v8_other": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 1912,
+              "TN": 66512,
+              "recall": null,
+              "fpr": 0.02794341166842044,
+              "precision": 0.0,
+              "f1": null
+            },
+            "v8_direct": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 4527,
+              "TN": 63897,
+              "recall": null,
+              "fpr": 0.06616099614170466,
+              "precision": 0.0,
+              "f1": null
+            },
+            "v9_three_path_episodes": {
+              "TP": 0,
+              "FN": 0,
+              "FP": 7399,
+              "TN": 61025,
+              "recall": null,
+              "fpr": 0.10813457266456214,
+              "precision": 0.0,
+              "f1": null
+            }
+          },
+          "by_protocol": {
+            "tcp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 3762,
+                "TN": 30353,
+                "recall": null,
+                "fpr": 0.11027407298842151,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 1,
+                "TN": 34114,
+                "recall": null,
+                "fpr": 2.9312619082515022e-05,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 1912,
+                "TN": 32203,
+                "recall": null,
+                "fpr": 0.05604572768576872,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 4527,
+                "TN": 29588,
+                "recall": null,
+                "fpr": 0.1326982265865455,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 7399,
+                "TN": 26716,
+                "recall": null,
+                "fpr": 0.21688406859152864,
+                "precision": 0.0,
+                "f1": null
+              }
+            },
+            "udp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 33920,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "unknown": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 389,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "by_attack_family": {},
+          "by_day": {
+            "2019-12-31": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 708,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "2020-02-04": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 294,
+                "TN": 7955,
+                "recall": null,
+                "fpr": 0.035640683719238696,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 1,
+                "TN": 8248,
+                "recall": null,
+                "fpr": 0.0001212268153715602,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 178,
+                "TN": 8071,
+                "recall": null,
+                "fpr": 0.021578373136137714,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 346,
+                "TN": 7903,
+                "recall": null,
+                "fpr": 0.04194447811855982,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 585,
+                "TN": 7664,
+                "recall": null,
+                "fpr": 0.07091768699236271,
+                "precision": 0.0,
+                "f1": null
+              }
+            },
+            "2020-02-05": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 3261,
+                "TN": 41872,
+                "recall": null,
+                "fpr": 0.07225311856069838,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 45133,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 1590,
+                "TN": 43543,
+                "recall": null,
+                "fpr": 0.035229211441738864,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 3941,
+                "TN": 41192,
+                "recall": null,
+                "fpr": 0.08731969955464959,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 6486,
+                "TN": 38647,
+                "recall": null,
+                "fpr": 0.14370859459818758,
+                "precision": 0.0,
+                "f1": null
+              }
+            },
+            "2020-02-07": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 207,
+                "TN": 14127,
+                "recall": null,
+                "fpr": 0.01444118878191712,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 0,
+                "TN": 14334,
+                "recall": null,
+                "fpr": 0.0,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 144,
+                "TN": 14190,
+                "recall": null,
+                "fpr": 0.010046044370029301,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 240,
+                "TN": 14094,
+                "recall": null,
+                "fpr": 0.016743407283382167,
+                "precision": 0.0,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 0,
+                "FP": 328,
+                "TN": 14006,
+                "recall": null,
+                "fpr": 0.022882656620622298,
+                "precision": 0.0,
+                "f1": null
+              }
+            }
+          },
+          "audit": {
+            "chronological_bins": 67,
+            "input_events": 68424,
+            "guarded_long_memory_events": 18402,
+            "v7_exact_peer_history_peak": 3220,
+            "v9_alerts_suppressed_post_episode": 7,
+            "v8_episodes_extra_alerts_before_guard": 2879
+          },
+          "v9_guard_three_paths": {
+            "tcp_S0_destination_diversity_300s": 2,
+            "tcp_S0_events_per_source_1s": 8,
+            "tcp_S0_repeats_to_same_destination_port_300s": 5,
+            "non_S0_traffic": "no suppression",
+            "position": "after original V8 direct+episode inference, not before",
+            "target_labels_used_by_inference": false
+          },
+          "qualification": "Retrospective ToN-IoT/CTU development; not blind final validation.",
+          "counts_by_converted_state": {
+            "-": 34309,
+            "S1": 18167,
+            "S0": 13479,
+            "SF": 2425,
+            "REJ": 44
+          },
+          "conversion_mode": "syn_no_ack"
+        },
+        "OVS.csv": {
+          "counts": {
+            "rows": 138722,
+            "malicious": 138722,
+            "benign": 0,
+            "unknown": 0
+          },
+          "methods": {
+            "v8_scan": {
+              "TP": 12044,
+              "FN": 126678,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.08682112426291431,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.15977077059814548
+            },
+            "v8_credential": {
+              "TP": 48577,
+              "FN": 90145,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.3501751704848546,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.5187107245633986
+            },
+            "v8_other": {
+              "TP": 15074,
+              "FN": 123648,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.10866336990527818,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.19602590444484902
+            },
+            "v8_direct": {
+              "TP": 63137,
+              "FN": 75585,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.4551332881590519,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.6255554619808876
+            },
+            "v9_three_path_episodes": {
+              "TP": 72743,
+              "FN": 65979,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.5243796946410807,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.687990920483295
+            }
+          },
+          "by_protocol": {
+            "tcp": {
+              "v8_scan": {
+                "TP": 12044,
+                "FN": 78153,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.13352994002017807,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.23560019952856487
+              },
+              "v8_credential": {
+                "TP": 48577,
+                "FN": 41620,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.5385655842212047,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.7000879127214031
+              },
+              "v8_other": {
+                "TP": 15074,
+                "FN": 75123,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.1671230750468419,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.2863846643425064
+              },
+              "v8_direct": {
+                "TP": 63137,
+                "FN": 27060,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.6999900218410812,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.8235225064238851
+              },
+              "v9_three_path_episodes": {
+                "TP": 72743,
+                "FN": 17454,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.8064902380345245,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.8928808150239352
+              }
+            },
+            "udp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "unknown": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 48441,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "by_attack_family": {
+            "BFA": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 1089,
+                "FN": 21,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.981081081081081,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.990450204638472
+              },
+              "v8_other": {
+                "TP": 1,
+                "FN": 1109,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0009009009009009009,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.0018001800180018003
+              },
+              "v8_direct": {
+                "TP": 1090,
+                "FN": 20,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9819819819819819,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9909090909090909
+              },
+              "v9_three_path_episodes": {
+                "TP": 1089,
+                "FN": 21,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.981081081081081,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.990450204638472
+              }
+            },
+            "BOTNET": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 164,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 66,
+                "FN": 98,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.4024390243902439,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5739130434782609
+              },
+              "v8_other": {
+                "TP": 82,
+                "FN": 82,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.5,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6666666666666666
+              },
+              "v8_direct": {
+                "TP": 82,
+                "FN": 82,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.5,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6666666666666666
+              },
+              "v9_three_path_episodes": {
+                "TP": 74,
+                "FN": 90,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.45121951219512196,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6218487394957983
+              }
+            },
+            "DDoS": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 48413,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "DoS": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 52471,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 47272,
+                "FN": 5199,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9009166968420651,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9478760414264661
+              },
+              "v8_other": {
+                "TP": 4522,
+                "FN": 47949,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.08618093804196604,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.15868615444001896
+              },
+              "v8_direct": {
+                "TP": 47305,
+                "FN": 5166,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9015456156734196,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9482240218088518
+              },
+              "v9_three_path_episodes": {
+                "TP": 47285,
+                "FN": 5186,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.901164452745326,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9480131520911023
+              }
+            },
+            "Probe": {
+              "v8_scan": {
+                "TP": 12031,
+                "FN": 24341,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.3307764214230727,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.49711794723467556
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 10463,
+                "FN": 25909,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.2876663367425492,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.44680260488950574
+              },
+              "v8_direct": {
+                "TP": 14491,
+                "FN": 21881,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.3984108655009348,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5698051628885438
+              },
+              "v9_three_path_episodes": {
+                "TP": 24125,
+                "FN": 12247,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.6632849444627735,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.7975602095971701
+              }
+            },
+            "Web-Attack": {
+              "v8_scan": {
+                "TP": 13,
+                "FN": 179,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.06770833333333333,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.12682926829268293
+              },
+              "v8_credential": {
+                "TP": 150,
+                "FN": 42,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.78125,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.8771929824561403
+              },
+              "v8_other": {
+                "TP": 6,
+                "FN": 186,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.03125,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.06060606060606061
+              },
+              "v8_direct": {
+                "TP": 169,
+                "FN": 23,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.8802083333333334,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9362880886426592
+              },
+              "v9_three_path_episodes": {
+                "TP": 170,
+                "FN": 22,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.8854166666666666,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9392265193370166
+              }
+            }
+          },
+          "by_day": {
+            "2019-12-25": {
+              "v8_scan": {
+                "TP": 13,
+                "FN": 179,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.06770833333333333,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.12682926829268293
+              },
+              "v8_credential": {
+                "TP": 150,
+                "FN": 42,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.78125,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.8771929824561403
+              },
+              "v8_other": {
+                "TP": 6,
+                "FN": 186,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.03125,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.06060606060606061
+              },
+              "v8_direct": {
+                "TP": 169,
+                "FN": 23,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.8802083333333334,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9362880886426592
+              },
+              "v9_three_path_episodes": {
+                "TP": 170,
+                "FN": 22,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.8854166666666666,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9392265193370166
+              }
+            },
+            "2019-12-26": {
+              "v8_scan": {
+                "TP": 12031,
+                "FN": 24341,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.3307764214230727,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.49711794723467556
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 36372,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 10463,
+                "FN": 25909,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.2876663367425492,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.44680260488950574
+              },
+              "v8_direct": {
+                "TP": 14491,
+                "FN": 21881,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.3984108655009348,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5698051628885438
+              },
+              "v9_three_path_episodes": {
+                "TP": 24125,
+                "FN": 12247,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.6632849444627735,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.7975602095971701
+              }
+            },
+            "2019-12-27": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 48373,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 43247,
+                "FN": 5126,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.894031794596159,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9440515171359964
+              },
+              "v8_other": {
+                "TP": 610,
+                "FN": 47763,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.012610340479192938,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.024906600249066005
+              },
+              "v8_direct": {
+                "TP": 43268,
+                "FN": 5105,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.8944659210716722,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9442934930871554
+              },
+              "v9_three_path_episodes": {
+                "TP": 43256,
+                "FN": 5117,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.8942178487999504,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9441552346964389
+              }
+            },
+            "2019-12-31": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 166,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 66,
+                "FN": 100,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.39759036144578314,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5689655172413793
+              },
+              "v8_other": {
+                "TP": 82,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.4939759036144578,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6612903225806451
+              },
+              "v8_direct": {
+                "TP": 82,
+                "FN": 84,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.4939759036144578,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6612903225806451
+              },
+              "v9_three_path_episodes": {
+                "TP": 74,
+                "FN": 92,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.4457831325301205,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6166666666666667
+              }
+            },
+            "2020-01-01": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 4098,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 4025,
+                "FN": 73,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9821864324060517,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9910131724732242
+              },
+              "v8_other": {
+                "TP": 3912,
+                "FN": 186,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9546120058565154,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9767790262172286
+              },
+              "v8_direct": {
+                "TP": 4037,
+                "FN": 61,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9851146900927281,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9925015365703749
+              },
+              "v9_three_path_episodes": {
+                "TP": 4029,
+                "FN": 69,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9831625183016105,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9915097822074566
+              }
+            },
+            "2020-01-12": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 1110,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 1089,
+                "FN": 21,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.981081081081081,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.990450204638472
+              },
+              "v8_other": {
+                "TP": 1,
+                "FN": 1109,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0009009009009009009,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.0018001800180018003
+              },
+              "v8_direct": {
+                "TP": 1090,
+                "FN": 20,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9819819819819819,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9909090909090909
+              },
+              "v9_three_path_episodes": {
+                "TP": 1089,
+                "FN": 21,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.981081081081081,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.990450204638472
+              }
+            },
+            "2020-02-04": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 48411,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "audit": {
+            "chronological_bins": 23,
+            "input_events": 138722,
+            "guarded_long_memory_events": 73307,
+            "v7_exact_peer_history_peak": 48411,
+            "v9_alerts_suppressed_post_episode": 38,
+            "v8_episodes_extra_alerts_before_guard": 9644
+          },
+          "v9_guard_three_paths": {
+            "tcp_S0_destination_diversity_300s": 2,
+            "tcp_S0_events_per_source_1s": 8,
+            "tcp_S0_repeats_to_same_destination_port_300s": 5,
+            "non_S0_traffic": "no suppression",
+            "position": "after original V8 direct+episode inference, not before",
+            "target_labels_used_by_inference": false
+          },
+          "qualification": "Retrospective ToN-IoT/CTU development; not blind final validation.",
+          "counts_by_converted_state": {
+            "-": 48525,
+            "S0": 41740,
+            "S1": 40185,
+            "SF": 8158,
+            "REJ": 114
+          },
+          "conversion_mode": "syn_no_ack"
+        },
+        "metasploitable-2.csv": {
+          "counts": {
+            "rows": 136743,
+            "malicious": 136743,
+            "benign": 0,
+            "unknown": 0
+          },
+          "methods": {
+            "v8_scan": {
+              "TP": 13219,
+              "FN": 123524,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.09667039629085218,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.17629799549219136
+            },
+            "v8_credential": {
+              "TP": 12551,
+              "FN": 124192,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.09178531990668627,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.16813803635779068
+            },
+            "v8_other": {
+              "TP": 25600,
+              "FN": 111143,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.1872125081356998,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.3153816302519973
+            },
+            "v8_direct": {
+              "TP": 26308,
+              "FN": 110435,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.19239010406382775,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.3226965795977945
+            },
+            "v9_three_path_episodes": {
+              "TP": 25582,
+              "FN": 111161,
+              "FP": 0,
+              "TN": 0,
+              "recall": 0.18708087434091691,
+              "fpr": null,
+              "precision": 1.0,
+              "f1": 0.3151948251963653
+            }
+          },
+          "by_protocol": {
+            "tcp": {
+              "v8_scan": {
+                "TP": 13219,
+                "FN": 50493,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.2074805374183827,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.3436586031638741
+              },
+              "v8_credential": {
+                "TP": 12551,
+                "FN": 51161,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.19699585635359115,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.3291504399249964
+              },
+              "v8_other": {
+                "TP": 25600,
+                "FN": 38112,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.40180813661476644,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.573271228950197
+              },
+              "v8_direct": {
+                "TP": 26308,
+                "FN": 37404,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.4129206428930186,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5844923350366585
+              },
+              "v9_three_path_episodes": {
+                "TP": 25582,
+                "FN": 38130,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.40152561526870917,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5729836271194033
+              }
+            },
+            "udp": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 5,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "unknown": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_direct": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 73026,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "by_attack_family": {
+            "BFA": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 295,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 138,
+                "FN": 157,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.46779661016949153,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6374133949191686
+              },
+              "v8_other": {
+                "TP": 147,
+                "FN": 148,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.49830508474576274,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6651583710407241
+              },
+              "v8_direct": {
+                "TP": 147,
+                "FN": 148,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.49830508474576274,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6651583710407241
+              },
+              "v9_three_path_episodes": {
+                "TP": 142,
+                "FN": 153,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.48135593220338985,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.6498855835240275
+              }
+            },
+            "DDoS": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 73529,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 73529,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 500,
+                "FN": 73029,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.006800038080213249,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.013508219751718918
+              },
+              "v8_direct": {
+                "TP": 500,
+                "FN": 73029,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.006800038080213249,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.013508219751718918
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 73529,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            },
+            "DoS": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 1145,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 848,
+                "FN": 297,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.7406113537117904,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.8509784244856999
+              },
+              "v8_other": {
+                "TP": 150,
+                "FN": 995,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.13100436681222707,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.23166023166023164
+              },
+              "v8_direct": {
+                "TP": 849,
+                "FN": 296,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.7414847161572052,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.8515546639919759
+              },
+              "v9_three_path_episodes": {
+                "TP": 841,
+                "FN": 304,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.7344978165938865,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.8469284994964753
+              }
+            },
+            "Probe": {
+              "v8_scan": {
+                "TP": 13219,
+                "FN": 48538,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.2140486098741843,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.3526195049082373
+              },
+              "v8_credential": {
+                "TP": 11565,
+                "FN": 50192,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.18726622083326586,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.3154578434849022
+              },
+              "v8_other": {
+                "TP": 24787,
+                "FN": 36970,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.4013634081966417,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5728184507302644
+              },
+              "v8_direct": {
+                "TP": 24796,
+                "FN": 36961,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.4015091406642162,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5729668526798609
+              },
+              "v9_three_path_episodes": {
+                "TP": 24599,
+                "FN": 37158,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.3983192188739738,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5697114271156607
+              }
+            },
+            "U2R": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 17,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 0,
+                "FN": 17,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_other": {
+                "TP": 16,
+                "FN": 1,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9411764705882353,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9696969696969697
+              },
+              "v8_direct": {
+                "TP": 16,
+                "FN": 1,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.9411764705882353,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.9696969696969697
+              },
+              "v9_three_path_episodes": {
+                "TP": 0,
+                "FN": 17,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              }
+            }
+          },
+          "by_day": {
+            "2020-01-09": {
+              "v8_scan": {
+                "TP": 13219,
+                "FN": 49684,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.2101489595090854,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.3473108956674812
+              },
+              "v8_credential": {
+                "TP": 12413,
+                "FN": 50490,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.19733558017900577,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.3296245153752191
+              },
+              "v8_other": {
+                "TP": 24938,
+                "FN": 37965,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.3964516795701318,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5677986361721747
+              },
+              "v8_direct": {
+                "TP": 25646,
+                "FN": 37257,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.40770710458960624,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.579249906831246
+              },
+              "v9_three_path_episodes": {
+                "TP": 25440,
+                "FN": 37463,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.4044322210387422,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.5759369729350373
+              }
+            },
+            "2020-01-10": {
+              "v8_scan": {
+                "TP": 0,
+                "FN": 73840,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0,
+                "fpr": null,
+                "precision": null,
+                "f1": null
+              },
+              "v8_credential": {
+                "TP": 138,
+                "FN": 73702,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0018689057421451788,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.0037308388980507715
+              },
+              "v8_other": {
+                "TP": 662,
+                "FN": 73178,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.008965330444203683,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.017771334997718182
+              },
+              "v8_direct": {
+                "TP": 662,
+                "FN": 73178,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.008965330444203683,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.017771334997718182
+              },
+              "v9_three_path_episodes": {
+                "TP": 142,
+                "FN": 73698,
+                "FP": 0,
+                "TN": 0,
+                "recall": 0.0019230769230769232,
+                "fpr": null,
+                "precision": 1.0,
+                "f1": 0.0038387715930902114
+              }
+            }
+          },
+          "audit": {
+            "chronological_bins": 23,
+            "input_events": 136743,
+            "guarded_long_memory_events": 25614,
+            "v7_exact_peer_history_peak": 73026,
+            "v9_alerts_suppressed_post_episode": 736,
+            "v8_episodes_extra_alerts_before_guard": 10
+          },
+          "v9_guard_three_paths": {
+            "tcp_S0_destination_diversity_300s": 2,
+            "tcp_S0_events_per_source_1s": 8,
+            "tcp_S0_repeats_to_same_destination_port_300s": 5,
+            "non_S0_traffic": "no suppression",
+            "position": "after original V8 direct+episode inference, not before",
+            "target_labels_used_by_inference": false
+          },
+          "qualification": "Retrospective ToN-IoT/CTU development; not blind final validation.",
+          "counts_by_converted_state": {
+            "-": 73031,
+            "SF": 36772,
+            "S0": 26246,
+            "S1": 487,
+            "REJ": 207
+          },
+          "conversion_mode": "syn_no_ack"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "dataset": "IoT-23v2/CTU-IoT-Malware-Capture-34-1 (Mirai)",
+  "evaluation_role": "Within-family held-out IoT-23 capture, not independent cross-network validation",
+  "conventional_baseline": "Frozen stateless IoT-23-only LightGBM (Hakai and Muhstik)",
+  "baseline_model_sha256": "4e0d2366688e2c0b24dd7f47351fc062a5adfaacaa0479b33d2f9a457ee38d4b",
+  "mirai_original_input_sha256": "7d1d052835439d77dae246b588d7628813bbdef21fdf3b323f4b3eb2c61ef146",
+  "source_only_calibration": "max(0.5, per-capture benign 95th percentile score); predict score > threshold",
+  "threshold": 0.5,
+  "no_target_training_or_threshold_tuning": true,
+  "population": {
+    "rows": 23145,
+    "malicious": 21222,
+    "benign": 1923,
+    "unknown": 0,
+    "mirai_v9_counts_matched": true
+  },
+  "baseline": {
+    "TP": 6956,
+    "FN": 14266,
+    "FP": 111,
+    "TN": 1812,
+    "recall": 0.3277730656865517,
+    "fpr": 0.057722308892355696,
+    "precision": 0.9842931937172775,
+    "f1": 0.4917812577326876
+  },
+  "v9": {
+    "TP": 20819,
+    "FN": 403,
+    "FP": 65,
+    "TN": 1858,
+    "recall": 0.9810102723588728,
+    "fpr": 0.03380135205408216,
+    "precision": 0.9968875694311434,
+    "f1": 0.988885194509096
+  },
+  "comparison": {
+    "delta_recall_pp": 65.32372066723211,
+    "delta_fpr_pp": -2.3920956838273533,
+    "delta_balanced_accuracy_pp": 33.85790817552973,
+    "baseline_balanced_accuracy": 0.6350253783970979,
+    "v9_balanced_accuracy": 0.9736044601523953,
+    "additional_tp": 13863,
+    "additional_fp": -46
+  },
+  "by_protocol": {
+    "tcp": {
+      "TP": 6956,
+      "FN": 14264,
+      "FP": 111,
+      "TN": 0,
+      "recall": 0.32780395852968897,
+      "fpr": 1.0,
+      "precision": 0.9842931937172775,
+      "f1": 0.4918160285643582
+    },
+    "udp": {
+      "TP": 0,
+      "FN": 2,
+      "FP": 0,
+      "TN": 1812,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": null,
+      "f1": null
+    }
+  },
+  "by_attack_family": {
+    "C&C": {
+      "TP": 6702,
+      "FN": 4,
+      "recall": 0.9994035192365046
+    },
+    "DDoS": {
+      "TP": 133,
+      "FN": 14261,
+      "recall": 0.009239961094900653
+    },
+    "PartOfAHorizontalPortScan": {
+      "TP": 121,
+      "FN": 1,
+      "recall": 0.9918032786885246
+    }
+  },
+  "by_day": {
+    "2018-12-21": {
+      "TP": 3540,
+      "FN": 0,
+      "FP": 66,
+      "TN": 1086,
+      "recall": 1.0,
+      "fpr": 0.057291666666666664,
+      "precision": 0.9816971713810316,
+      "f1": 0.9907640638119227
+    },
+    "2018-12-22": {
+      "TP": 3416,
+      "FN": 14266,
+      "FP": 45,
+      "TN": 726,
+      "recall": 0.19319081551860648,
+      "fpr": 0.058365758754863814,
+      "precision": 0.986997977463161,
+      "f1": 0.32313295180437973
+    }
+  },
+  "limitations": [
+    "V9 uses two source domains and causal behavioral context versus one-domain stateless baseline; not an architecture-only ablation.",
+    "Mirai was an unseen capture in IoT-23 source collection, not an independent research family.",
+    "Selection of captures and outcome framing were exploratory; all negative tests should be reported."
+  ]
+}

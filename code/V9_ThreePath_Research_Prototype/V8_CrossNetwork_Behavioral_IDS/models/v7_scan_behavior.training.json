@@ -1,0 +1,44 @@
+{
+  "model_sha256": "3c97ab6c156dfebc70ddc819194bd8ba1cc2b53dc292349b00a393884d07f97a",
+  "threshold": 0.9858348153305511,
+  "train_n": 104312,
+  "source_calibration": {
+    "IoT23": {
+      "benign_calibration_rows": 1376,
+      "eligible_benign_rows": 742,
+      "q995_score": 0.003098215780853022
+    },
+    "CICIDS2017": {
+      "benign_calibration_rows": 37290,
+      "eligible_benign_rows": 625,
+      "q995_score": 0.9858348153305511
+    }
+  },
+  "source_diagnostics": {
+    "IoT23/muhstik": {
+      "rows": 2081,
+      "scan_count": 0,
+      "source_scan_recall": null,
+      "source_benign_fpr": 0.0
+    },
+    "IoT23/hakai": {
+      "rows": 31221,
+      "scan_count": 29457,
+      "source_scan_recall": 0.9219200869063381,
+      "source_benign_fpr": 0.0
+    },
+    "CICIDS2017": {
+      "rows": 205695,
+      "scan_count": 0,
+      "source_scan_recall": null,
+      "source_benign_fpr": 5.918064398404095e-05
+    }
+  },
+  "known_limits": [
+    "IoT horizontal scan positive class only; no source labels for other scan types.",
+    "CIC minute-based labels have documented matching limitations.",
+    "External CTU, UWF and IoT-SFC were previously inspected; not untouched validation.",
+    "No raw IP or destination port enters the model, but protocol/behavior may still vary by network.",
+    "Source FPR calibration does not guarantee target-network FPR."
+  ]
+}

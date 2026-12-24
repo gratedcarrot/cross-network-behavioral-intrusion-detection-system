@@ -1,0 +1,64 @@
+{
+  "model_sha256": "6cc39a6488473a804bcd51a4bc46401e95b29e18cccdc5a22ee5d6cfc77f022c",
+  "source_v4_sha256": "37dfc6dedeb60ef7ef95ee2c07067970872937d11c95ec981882b743920a6551",
+  "masked_reconstruction_rows": 50000,
+  "denoising_iterations": 35,
+  "denoising_training_loss": 0.02519856658909056,
+  "source_train_examples": 168408,
+  "source_calibration_examples": 71380,
+  "source_diag_examples": 238997,
+  "source_diagnostics": {
+    "IoT23": {
+      "sample_count": 33302,
+      "malicious_count": 32273,
+      "source_classifier": {
+        "TP": 29548,
+        "FN": 2725,
+        "FP": 3,
+        "TN": 1026,
+        "recall": 0.9155640938245593,
+        "fpr": 0.0029154518950437317
+      },
+      "source_encoder_plus_classifier": {
+        "TP": 30690,
+        "FN": 1583,
+        "FP": 5,
+        "TN": 1024,
+        "recall": 0.9509497102841384,
+        "fpr": 0.004859086491739553
+      }
+    },
+    "CICIDS2017": {
+      "sample_count": 205695,
+      "malicious_count": 2926,
+      "source_classifier": {
+        "TP": 2891,
+        "FN": 35,
+        "FP": 487,
+        "TN": 202282,
+        "recall": 0.9880382775119617,
+        "fpr": 0.002401747801685662
+      },
+      "source_encoder_plus_classifier": {
+        "TP": 2891,
+        "FN": 35,
+        "FP": 702,
+        "TN": 202067,
+        "recall": 0.9880382775119617,
+        "fpr": 0.0034620676730663957
+      }
+    }
+  },
+  "source_input_sha256": {
+    "iot_muhstik": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+    "iot_hakai": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a",
+    "cic_sensors": "cf41f21d4cc8ef599c29e42a8319be935dadbba1205b761dc00335424166ec44",
+    "cic_labels": "414f59848ae08b635caae8d57547c46c91c4941d83c882ce468fe3f398d7af1c"
+  },
+  "scientific_limits": [
+    "CIC labels matched retrospectively using same 5-tuple/minute methodology as prior work.",
+    "Validation-domain labels are NOT used in source training or online adaptation.",
+    "Both source domains have been inspected in earlier phases; source diagnostic is not blind.",
+    "These source results do not establish transfer."
+  ]
+}

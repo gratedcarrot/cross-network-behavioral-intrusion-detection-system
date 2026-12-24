@@ -1,0 +1,495 @@
+{
+  "research_status": "exploratory retrospective development; ToN-IoT and CTU previously inspected; NOT blind",
+  "candidate": "V9 three-path S0 causal behavioral evidence guard",
+  "base_model_version": "8.0.0-multiscale-episodes",
+  "base_sha256": "735cf3406bcdff1b74d1d34eb441d4807801ceaf74dc4f8937b07e883bb3a675",
+  "training_sources": [
+    "IoT-23 Hakai/Muhstik",
+    "CIC-IDS2017 Tuesday"
+  ],
+  "target_rule_design_informed_by_prior_target_labels": true,
+  "target_labels_used_during_inference": false,
+  "model_weights_unchanged": true,
+  "three_paths": {
+    "horizontal": "TCP S0 history >=2 distinct destination hosts in 300s",
+    "rapid": "TCP S0 >=8 events/same source over previous/current 1s",
+    "repeat": "TCP S0 >=5 attempts to same dest IP and dest port over previous/current 300s"
+  },
+  "scoring": "V8 frozen episode alert AND (state!=TCP S0 OR any three paths)",
+  "toniot_zenodo": {
+    "rows": 2000000,
+    "benign": 238681,
+    "malicious": 1761319,
+    "v8": {
+      "TP": 1730475,
+      "FN": 30844,
+      "FP": 22808,
+      "TN": 215873,
+      "recall": 0.9824881239571026,
+      "fpr": 0.09555850696117411,
+      "precision": 0.9869912615362152,
+      "f1": 0.9847345446226913
+    },
+    "v9": {
+      "TP": 1730469,
+      "FN": 30850,
+      "FP": 768,
+      "TN": 237913,
+      "recall": 0.9824847174191614,
+      "fpr": 0.0032176838541819416,
+      "precision": 0.9995563865605922,
+      "f1": 0.990947031343234
+    },
+    "removed_false_alarms": 22040,
+    "additional_missed_attacks": 6,
+    "by_processed_file": {
+      "scan": {
+        "V8": {
+          "TP": 785562,
+          "FN": 5759,
+          "FP": 380,
+          "TN": 208299,
+          "recall": 0.9927222960088258,
+          "fpr": 0.0018209786322533651,
+          "precision": 0.9995165037623641,
+          "f1": 0.9961078146130353
+        },
+        "V9": {
+          "TP": 785558,
+          "FN": 5763,
+          "FP": 311,
+          "TN": 208368,
+          "recall": 0.9927172411701446,
+          "fpr": 0.001490327249028412,
+          "precision": 0.999604259743036,
+          "f1": 0.9961488470000444
+        }
+      },
+      "dos": {
+        "V8": {
+          "TP": 944913,
+          "FN": 25085,
+          "FP": 22428,
+          "TN": 7574,
+          "recall": 0.9741391219363339,
+          "fpr": 0.7475501633224452,
+          "precision": 0.9768147943693072,
+          "f1": 0.9754751233521857
+        },
+        "V9": {
+          "TP": 944911,
+          "FN": 25087,
+          "FP": 457,
+          "TN": 29545,
+          "recall": 0.9741370600764125,
+          "fpr": 0.015232317845476968,
+          "precision": 0.9995165903648103,
+          "f1": 0.9866636454860325
+        }
+      }
+    },
+    "by_day": {
+      "2019-04-02": {
+        "v8": {
+          "TP": 0,
+          "FN": 0,
+          "FP": 221,
+          "TN": 43156,
+          "recall": null,
+          "fpr": 0.005094865942780736,
+          "precision": 0.0,
+          "f1": null
+        },
+        "v9": {
+          "TP": 0,
+          "FN": 0,
+          "FP": 171,
+          "TN": 43206,
+          "recall": null,
+          "fpr": 0.003942181340341655,
+          "precision": 0.0,
+          "f1": null
+        }
+      },
+      "2019-04-03": {
+        "v8": {
+          "TP": 0,
+          "FN": 0,
+          "FP": 89,
+          "TN": 121856,
+          "recall": null,
+          "fpr": 0.0007298372216983066,
+          "precision": 0.0,
+          "f1": null
+        },
+        "v9": {
+          "TP": 0,
+          "FN": 0,
+          "FP": 79,
+          "TN": 121866,
+          "recall": null,
+          "fpr": 0.0006478330394850138,
+          "precision": 0.0,
+          "f1": null
+        }
+      },
+      "2019-04-04": {
+        "v8": {
+          "TP": 0,
+          "FN": 0,
+          "FP": 20,
+          "TN": 35556,
+          "recall": null,
+          "fpr": 0.0005621767483696875,
+          "precision": 0.0,
+          "f1": null
+        },
+        "v9": {
+          "TP": 0,
+          "FN": 0,
+          "FP": 18,
+          "TN": 35558,
+          "recall": null,
+          "fpr": 0.0005059590735327187,
+          "precision": 0.0,
+          "f1": null
+        }
+      },
+      "2019-04-23": {
+        "v8": {
+          "TP": 785562,
+          "FN": 5759,
+          "FP": 50,
+          "TN": 7731,
+          "recall": 0.9927222960088258,
+          "fpr": 0.006425909266161162,
+          "precision": 0.9999363553509875,
+          "f1": 0.9963162670830022
+        },
+        "v9": {
+          "TP": 785558,
+          "FN": 5763,
+          "FP": 43,
+          "TN": 7738,
+          "recall": 0.9927172411701446,
+          "fpr": 0.0055262819688985994,
+          "precision": 0.9999452648354572,
+          "f1": 0.9963181438270251
+        }
+      },
+      "2019-04-24": {
+        "v8": {
+          "TP": 602914,
+          "FN": 16216,
+          "FP": 14390,
+          "TN": 4162,
+          "recall": 0.9738084085733206,
+          "fpr": 0.775657611039241,
+          "precision": 0.976688957142672,
+          "f1": 0.9752465558210143
+        },
+        "v9": {
+          "TP": 602912,
+          "FN": 16218,
+          "FP": 369,
+          "TN": 18183,
+          "recall": 0.9738051782339735,
+          "fpr": 0.019890038809831825,
+          "precision": 0.9993883447348748,
+          "f1": 0.9864309139888303
+        }
+      },
+      "2019-04-25": {
+        "v8": {
+          "TP": 341999,
+          "FN": 8869,
+          "FP": 8038,
+          "TN": 3412,
+          "recall": 0.9747226877344186,
+          "fpr": 0.7020087336244542,
+          "precision": 0.9770367132617409,
+          "f1": 0.9758783287321392
+        },
+        "v9": {
+          "TP": 341999,
+          "FN": 8869,
+          "FP": 88,
+          "TN": 11362,
+          "recall": 0.9747226877344186,
+          "fpr": 0.0076855895196506555,
+          "precision": 0.9997427554978704,
+          "f1": 0.9870741967371619
+        }
+      }
+    },
+    "by_protocol": {
+      "tcp": {
+        "v8": {
+          "TP": 1730475,
+          "FN": 718,
+          "FP": 22808,
+          "TN": 117421,
+          "recall": 0.9995852571030498,
+          "fpr": 0.1626482396651192,
+          "precision": 0.9869912615362152,
+          "f1": 0.9932483392050914
+        },
+        "v9": {
+          "TP": 1730469,
+          "FN": 724,
+          "FP": 768,
+          "TN": 139461,
+          "recall": 0.9995817912849694,
+          "fpr": 0.005476755877885459,
+          "precision": 0.9995563865605922,
+          "f1": 0.9995690887613612
+        }
+      },
+      "udp": {
+        "v8": {
+          "TP": 0,
+          "FN": 29206,
+          "FP": 0,
+          "TN": 91485,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "precision": null,
+          "f1": 0.0
+        },
+        "v9": {
+          "TP": 0,
+          "FN": 29206,
+          "FP": 0,
+          "TN": 91485,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "precision": null,
+          "f1": 0.0
+        }
+      },
+      "icmp": {
+        "v8": {
+          "TP": 0,
+          "FN": 920,
+          "FP": 0,
+          "TN": 6967,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "precision": null,
+          "f1": 0.0
+        },
+        "v9": {
+          "TP": 0,
+          "FN": 920,
+          "FP": 0,
+          "TN": 6967,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "precision": null,
+          "f1": 0.0
+        }
+      }
+    }
+  },
+  "ctu_idseval6": {
+    "v8": {
+      "TP": 164140,
+      "FN": 10657,
+      "FP": 630,
+      "TN": 78112,
+      "recall": 0.939032134418783,
+      "fpr": 0.008000812780980925,
+      "precision": 0.9961764884384293,
+      "f1": 0.966760609835467
+    },
+    "v9": {
+      "TP": 164094,
+      "FN": 10703,
+      "FP": 620,
+      "TN": 78122,
+      "recall": 0.9387689720075287,
+      "fpr": 0.007873815752711387,
+      "precision": 0.9962358998020812,
+      "f1": 0.9666490923710865
+    },
+    "by_capture": [
+      {
+        "name": "ctu-idseval-6-benign-user-traffic-1",
+        "v8": {
+          "TP": 0,
+          "FN": 0,
+          "FP": 630,
+          "TN": 2597,
+          "recall": null,
+          "fpr": 0.19522776572668113,
+          "precision": 0.0,
+          "f1": null
+        },
+        "v9": {
+          "TP": 0,
+          "FN": 0,
+          "FP": 620,
+          "TN": 2607,
+          "recall": null,
+          "fpr": 0.1921289123024481,
+          "precision": 0.0,
+          "f1": null
+        }
+      },
+      {
+        "name": "ctu-idseval-6-malicious-malware-1",
+        "v8": {
+          "TP": 7327,
+          "FN": 7468,
+          "FP": 0,
+          "TN": 74942,
+          "recall": 0.49523487664751603,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "f1": 0.6624175029382515
+        },
+        "v9": {
+          "TP": 7321,
+          "FN": 7474,
+          "FP": 0,
+          "TN": 74942,
+          "recall": 0.4948293342345387,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "f1": 0.6620546210888044
+        }
+      },
+      {
+        "name": "ctu-idseval-6-malicious-malware-2",
+        "v8": {
+          "TP": 23475,
+          "FN": 3174,
+          "FP": 0,
+          "TN": 573,
+          "recall": 0.8808960936620511,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "f1": 0.9366770409384726
+        },
+        "v9": {
+          "TP": 23471,
+          "FN": 3178,
+          "FP": 0,
+          "TN": 573,
+          "recall": 0.8807459942211715,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "f1": 0.9365921787709497
+        }
+      },
+      {
+        "name": "ctu-idseval-6-malicious-portscan-1",
+        "v8": {
+          "TP": 1996,
+          "FN": 5,
+          "FP": 0,
+          "TN": 0,
+          "recall": 0.9975012493753124,
+          "fpr": null,
+          "precision": 1.0,
+          "f1": 0.9987490617963473
+        },
+        "v9": {
+          "TP": 1984,
+          "FN": 17,
+          "FP": 0,
+          "TN": 0,
+          "recall": 0.991504247876062,
+          "fpr": null,
+          "precision": 1.0,
+          "f1": 0.9957340025094104
+        }
+      },
+      {
+        "name": "ctu-idseval-6-malicious-portscan-2",
+        "v8": {
+          "TP": 197,
+          "FN": 5,
+          "FP": 0,
+          "TN": 0,
+          "recall": 0.9752475247524752,
+          "fpr": null,
+          "precision": 1.0,
+          "f1": 0.9874686716791979
+        },
+        "v9": {
+          "TP": 185,
+          "FN": 17,
+          "FP": 0,
+          "TN": 0,
+          "recall": 0.9158415841584159,
+          "fpr": null,
+          "precision": 1.0,
+          "f1": 0.9560723514211887
+        }
+      },
+      {
+        "name": "ctu-idseval-6-malicious-portscan-3",
+        "v8": {
+          "TP": 131145,
+          "FN": 5,
+          "FP": 0,
+          "TN": 0,
+          "recall": 0.9999618757148303,
+          "fpr": null,
+          "precision": 1.0,
+          "f1": 0.9999809374940429
+        },
+        "v9": {
+          "TP": 131133,
+          "FN": 17,
+          "FP": 0,
+          "TN": 0,
+          "recall": 0.9998703774304232,
+          "fpr": null,
+          "precision": 1.0,
+          "f1": 0.9999351845144367
+        }
+      }
+    ],
+    "ctu_benign_capture_still_high_fpr": true
+  },
+  "failed_ablations": {
+    "S0_all_disabled": {
+      "ToN_IoT": {
+        "TP": 1134457,
+        "FN": 626862,
+        "FP": 629,
+        "TN": 238052,
+        "recall": 0.6440951355205956,
+        "fpr": 0.002635316594115158,
+        "precision": 0.9994458569659039,
+        "f1": 0.7833552282916236
+      }
+    },
+    "S0_only_multi_destination": {
+      "CTU_IDSEVAL6": {
+        "TP": 23675,
+        "FN": 151122,
+        "FP": 611,
+        "TN": 78131,
+        "recall": 0.13544282796615503,
+        "fpr": 0.007759518427268802,
+        "precision": 0.9748414724532652,
+        "f1": 0.2378404986864775
+      }
+    }
+  },
+  "known_limitations": [
+    "Two target datasets were repeatedly examined while developing verifier; results exploratory not independent external validation.",
+    "The ToN-IoT 2-million-record processed subset contains scanning and DoS only; nine-family Kaggle subset evaluated for V8, not yet V9.",
+    "Zenodo benign and malicious behavior strongly separated by source hosts, dates and connection states; causal host-aggregated rules may exploit this setting.",
+    "CTU-IDSEVAL6 high aggregate recall dominated by single-destination fast port scans; malware families not uniformly detected.",
+    "CTU-IDSEVAL6 benign-only capture FPR remains >19%; pooled FPR hides it.",
+    "No new UDP or ICMP positive alerts relative to frozen V8; all ToN-IoT UDP/ICMP attacks still missed.",
+    "Slow vertical scans and slow isolated malware connections may still be suppressed; C2 attribution not demonstrated.",
+    "Full V9 outcomes on CTU-SME-11, IoT-SFC, UWF and a new blind benchmark remain unmeasured.",
+    "Values are per-connection, highly correlated within attack bursts; do not interpret as independent samples or generalize without attack-session metrics.",
+    "No verified real-time latency: some Zeek features only finalized at connection end."
+  ]
+}

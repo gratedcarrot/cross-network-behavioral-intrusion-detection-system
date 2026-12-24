@@ -1,0 +1,127 @@
+{
+  "model": "v8_multiscale_specialists.joblib",
+  "sha256": "735cf3406bcdff1b74d1d34eb441d4807801ceaf74dc4f8937b07e883bb3a675",
+  "source_rows": 489854,
+  "source_label_counts": {
+    "scan": 145597,
+    "credential": 5594,
+    "other": 14192
+  },
+  "models": {
+    "scan": {
+      "training_rows": 82681,
+      "training_attack_rows": 60000,
+      "threshold": 0.5,
+      "calibration": {
+        "CICIDS2017": {
+          "n": 12039,
+          "q99": 0.0015210263203699846
+        },
+        "IoT23": {
+          "n": 742,
+          "q99": 0.0013461772018251742
+        }
+      },
+      "source_holdout": {
+        "rows": 101813,
+        "positives": 29457,
+        "recall": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "credential": {
+      "training_rows": 24561,
+      "training_attack_rows": 1880,
+      "threshold": 0.5,
+      "calibration": {
+        "CICIDS2017": {
+          "n": 12039,
+          "q99": 0.006155898083122693
+        },
+        "IoT23": {
+          "n": 742,
+          "q99": 0.002544167538671706
+        }
+      },
+      "source_holdout": {
+        "rows": 75282,
+        "positives": 2926,
+        "recall": 0.9986329460013671,
+        "fpr": 0.0002073083089170214
+      }
+    },
+    "other": {
+      "training_rows": 72770,
+      "training_attack_rows": 8458,
+      "threshold": 0.5,
+      "calibration": {
+        "CICIDS2017": {
+          "n": 37290,
+          "q99": 0.002080043496809789
+        },
+        "IoT23": {
+          "n": 1376,
+          "q99": 0.006488529917945046
+        }
+      },
+      "source_holdout": {
+        "rows": 206614,
+        "positives": 2816,
+        "recall": 0.9975142045454546,
+        "fpr": 0.0002011795994072562
+      }
+    }
+  },
+  "feature_names": [
+    "bh_is_tcp",
+    "bh_is_udp",
+    "bh_is_s0",
+    "bh_is_rej",
+    "bh_is_sf",
+    "bh_ln_events_300",
+    "bh_ln_failed_300",
+    "bh_failure_fraction_300",
+    "bh_ln_distinct_dst_300",
+    "bh_ln_distinct_ports_300",
+    "bh_ln_distinct_dest_port_300",
+    "bh_destination_diversity_300",
+    "bh_port_diversity_300",
+    "bh_pair_diversity_300",
+    "bh_current_failed",
+    "em_src_rate_short",
+    "em_src_rate_long",
+    "em_src_burst_ratio",
+    "em_src_fail_short",
+    "em_src_fail_long",
+    "em_src_fail_shift",
+    "em_role_rate_short",
+    "em_role_rate_long",
+    "em_role_burst_ratio",
+    "em_role_auth",
+    "em_role_web",
+    "em_role_dns",
+    "em_role_iot",
+    "em_local_adaptation_protected",
+    "flow_log_duration",
+    "flow_log_orig_pkts",
+    "flow_log_resp_pkts",
+    "flow_log_orig_bytes",
+    "flow_log_resp_bytes",
+    "flow_log_ip_bytes",
+    "flow_response_fraction",
+    "flow_packet_asymmetry"
+  ],
+  "data_provenance": {
+    "iot_hakai": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+    "iot_muhstik": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a",
+    "cic_sensors": "cf41f21d4cc8ef599c29e42a8319be935dadbba1205b761dc00335424166ec44",
+    "cic_labels": "414f59848ae08b635caae8d57547c46c91c4941d83c882ce468fe3f398d7af1c"
+  },
+  "caveats": [
+    "CIC minute-level label matching is retrospective.",
+    "Horizontal port scans are a restricted scanning training class.",
+    "Source test shares capture lineage with training for IoT-23.",
+    "Model is NOT trained on UWF, CTU or IoT-SFC.",
+    "No guarantee of benign target-network FPR."
+  ]
+}

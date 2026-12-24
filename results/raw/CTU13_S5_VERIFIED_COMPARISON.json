@@ -1,0 +1,156 @@
+{
+  "dataset": "CTU-13 Scenario 5 (CTU-Malware-Capture-Botnet-46)",
+  "scope": "retrospective independent capture; 148385 Zeek connections; only confirmed benign/malicious included in denominators",
+  "input_sha256": "fdd6f91d5b9837dc935f60f4a0d605b2a778acb06f4dc82a9a1181fc277ff298",
+  "frozen_model_sha256": {
+    "baseline": "4e0d2366688e2c0b24dd7f47351fc062a5adfaacaa0479b33d2f9a457ee38d4b",
+    "v9": "735cf3406bcdff1b74d1d34eb441d4807801ceaf74dc4f8937b07e883bb3a675"
+  },
+  "record_counts": {
+    "rows": 148385,
+    "malicious": 882,
+    "benign": 4667,
+    "unknown_excluded_from_scoring": 142836
+  },
+  "overall": {
+    "baseline_iot23_only": {
+      "TP": 550,
+      "FN": 332,
+      "FP": 1564,
+      "TN": 3103,
+      "recall": 0.6235827664399093,
+      "fpr": 0.33511892007713734,
+      "balanced_accuracy": 0.6442319231813859,
+      "precision": 0.26017029328287605
+    },
+    "hybrid_v9": {
+      "TP": 1,
+      "FN": 881,
+      "FP": 1,
+      "TN": 4666,
+      "recall": 0.0011337868480725624,
+      "fpr": 0.00021427040925648167,
+      "balanced_accuracy": 0.500459758219408,
+      "precision": 0.5
+    }
+  },
+  "differences_v9_minus_baseline_percentage_points": {
+    "recall": -62.244897959183675,
+    "fpr": -33.49046496678809,
+    "balanced_accuracy": -14.377216496197786
+  },
+  "by_protocol": {
+    "tcp": {
+      "baseline_iot23_only": {
+        "TP": 550,
+        "FN": 299,
+        "FP": 1564,
+        "TN": 130,
+        "recall": 0.6478209658421673,
+        "fpr": 0.9232585596221959,
+        "balanced_accuracy": 0.36228120310998574,
+        "precision": 0.26017029328287605
+      },
+      "hybrid_v9": {
+        "TP": 1,
+        "FN": 848,
+        "FP": 1,
+        "TN": 1693,
+        "recall": 0.001177856301531213,
+        "fpr": 0.0005903187721369539,
+        "balanced_accuracy": 0.5002937687646971,
+        "precision": 0.5
+      }
+    },
+    "udp": {
+      "baseline_iot23_only": {
+        "TP": 0,
+        "FN": 33,
+        "FP": 0,
+        "TN": 2973,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5,
+        "precision": null
+      },
+      "hybrid_v9": {
+        "TP": 0,
+        "FN": 33,
+        "FP": 0,
+        "TN": 2973,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "balanced_accuracy": 0.5,
+        "precision": null
+      }
+    }
+  },
+  "attack_subgroups_based_on_explicit_encryption_tags": {
+    "baseline": {
+      "explicit_encryption_tag": {
+        "TP": 77,
+        "FN": 2,
+        "FP": 0,
+        "TN": 0,
+        "recall": 0.9746835443037974,
+        "fpr": null,
+        "balanced_accuracy": null,
+        "precision": 1.0,
+        "positive_prediction_rate": 0.9746835443037974
+      },
+      "no_explicit_encryption_tag": {
+        "TP": 473,
+        "FN": 330,
+        "FP": 0,
+        "TN": 0,
+        "recall": 0.589041095890411,
+        "fpr": null,
+        "balanced_accuracy": null,
+        "precision": 1.0,
+        "positive_prediction_rate": 0.589041095890411
+      }
+    },
+    "sample_counts": {
+      "explicit_tag": 79,
+      "no_explicit_tag": 803
+    },
+    "hybrid_v9_tp": {
+      "explicit_tag": 0,
+      "no_explicit_tag": 1
+    },
+    "interpretation": "Label-tag-based grouping only, not a controlled encryption experiment."
+  },
+  "v9_stage_diagnostics": {
+    "v8_direct": {
+      "TP": 1,
+      "FN": 881,
+      "FP": 1,
+      "TN": 4666,
+      "recall": 0.0011337868480725624,
+      "fpr": 0.00021427040925648167,
+      "balanced_accuracy": 0.500459758219408,
+      "precision": 0.5
+    },
+    "v9_final": {
+      "TP": 1,
+      "FN": 881,
+      "FP": 1,
+      "TN": 4666,
+      "recall": 0.0011337868480725624,
+      "fpr": 0.00021427040925648167,
+      "balanced_accuracy": 0.500459758219408,
+      "precision": 0.5
+    },
+    "episode_extra_alerts_before_guard_all_records": 574,
+    "post_episode_alerts_suppressed_all_records": 618
+  },
+  "quality_warnings": [
+    "The V9 JSON dataset field names CTU-GPC from the reused scorer; its input_file, input SHA256 and 2011 timestamps match the CTU-13 prepared file.",
+    "142836 Background/unmatched records excluded from confusion matrix, though V9 processed them as history.",
+    "Only 882 confirmed labeled malicious flows; one botnet scenario is not broad validation.",
+    "The V9 detector misses 881/882 malicious flows, so low FPR alone does not establish useful detection.",
+    "Single capture; true positives do not imply full botnet campaign coverage.",
+    "Model stage aggregate confusion matrices are the same; per-flow predictions may differ.",
+    "Explicit encryption labels do not prove non-labeled traffic is plaintext."
+  ]
+}

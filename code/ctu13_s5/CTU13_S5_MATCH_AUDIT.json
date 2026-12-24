@@ -1,0 +1,57 @@
+{
+  "dataset": "CTU-13 Scenario 5 / CTU-Malware-Capture-Botnet-46",
+  "source": {
+    "zeek": "/mnt/data/CTU13_S5_conn.log",
+    "zeek_sha256": "467c6cb3f1c5099e5ed944daef709be5d59cf4724ad7986a96b40e00c695487d",
+    "binetflow": "/mnt/data/CTU13_S5_binetflow",
+    "binetflow_sha256": "ef5c9ed6895d4ca5aec723449dae30054ccd1f6b091713a52ffcb681ff78a02c"
+  },
+  "time_alignment": "Zeek ts Unix UTC; binetflow StartTime Europe/Prague (2011 August UTC+02:00), exact six-component key",
+  "matching_policy": "exact source and destination IP and port, protocol, timestamp to microsecond; no approximate joins",
+  "output": {
+    "labeled_zeek": "/mnt/data/ctu13_s5_kit/CTU13_S5_conn.log.labeled",
+    "sha256": "fdd6f91d5b9837dc935f60f4a0d605b2a778acb06f4dc82a9a1181fc277ff298"
+  },
+  "original_zeek_rows": 148385,
+  "original_binetflow_rows": 129832,
+  "unique_matching_binetflow_keys": 124616,
+  "match_fraction_binetflow": 0.9598250046213568,
+  "class_counts_zeek": {
+    "Malicious": 882,
+    "Benign": 4667,
+    "Unknown": 142836
+  },
+  "matched_by_protocol": {
+    "icmp": {
+      "Unknown": 1959
+    },
+    "tcp": {
+      "Unknown": 33185,
+      "Benign": 1694,
+      "Malicious": 849
+    },
+    "udp": {
+      "Unknown": 107692,
+      "Benign": 2973,
+      "Malicious": 33
+    }
+  },
+  "all_binetflow_classes": {
+    "Unknown": 124252,
+    "Benign": 4679,
+    "Malicious": 901
+  },
+  "unmatched_binetflow_classes": {
+    "Unknown": 5185,
+    "Malicious": 19,
+    "Benign": 12
+  },
+  "unmatched_zeek_records": 23769,
+  "cautions": [
+    "Background is not a verified negative class; background and unmatched records excluded from metrics.",
+    "The dataset includes some SSL/custom-encryption-labeled botnet flows and is not purely plaintext.",
+    "Unmatched labeled flows cannot be scored; exact-match subset may not represent the complete attack population.",
+    "Unknown rows are retained in detector input as contextual evidence without scored labels.",
+    "Source data and label files have different flows and formats."
+  ]
+}

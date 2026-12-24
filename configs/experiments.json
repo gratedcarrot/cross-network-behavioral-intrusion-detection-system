@@ -1,0 +1,1241 @@
+{
+  "schema_version": 1,
+  "fixed_paths": {
+    "V9_ROOT": "code/V9_ThreePath_Research_Prototype",
+    "A_DIR": "code/iot23_baseline",
+    "A_CODE": "code/iot23_baseline/iot23_single_source_baseline.py",
+    "A_MODEL": "code/iot23_baseline/iot23_only_lightgbm.joblib",
+    "D_MODEL": "code/V9_ThreePath_Research_Prototype/V8_CrossNetwork_Behavioral_IDS/models/v8_multiscale_specialists.joblib",
+    "B_DIR": "code/pooled_stateless",
+    "C_DIR": "code/iot_only_hybrid",
+    "B_CTU_DIR": "code/ctu_sme11_pooled",
+    "FINAL_FOUR_DIR": "code/final_four",
+    "TQH_DIR": "code/tqh_c2",
+    "TQH_GUARD_SCRIPT": "code/tqh_c2/tqh_c2_guard_only_ablation.py",
+    "CTU13_DIR": "code/ctu13_s5",
+    "REFERENCE_PARENT": "code",
+    "IOT_SFC_PREP_DIR": "code/iot_sfc_preparation",
+    "CTU_SME_A_DIR": "code/ctu_sme11_baseline",
+    "ARCHIVED_V9_IOT_SFC_RESULTS": "results/raw/V9_IOT_SFC_RESULTS.json",
+    "NATIVE_BASELINE_ADAPTER": "scripts/score_native_iot_baseline.py"
+  },
+  "default_paths": {
+    "B_MODEL": "models/external/iot23_cic2017_stateless_lightgbm.joblib",
+    "C_MODEL": "models/external/iot23_only_hybrid.joblib",
+    "HAKAI": "data/raw/iot23/2018-07-31-15-15-09-192.168.100.113-zeek-conn-log.labeled",
+    "MUHSTIK": "data/raw/iot23/2018-05-19-20-57-19-192.168.2.5-zeek-conn-log.labeled",
+    "CIC_SENSORS": "data/raw/cic-ids2017/Tuesday-WorkingHours_SENSOR_LOGS.zip",
+    "CIC_LABELS_B": "data/raw/cic-ids2017/pooled-source/GeneratedLabelledFlows.zip",
+    "CIC_LABELS_D": "data/raw/cic-ids2017/original-hybrid/GeneratedLabelledFlows.zip",
+    "IOT_SFC_ZIP": "data/raw/iot-sfc/iot_dataset_complete.zip",
+    "IOT_SFC_RAW_PREP": "generated/prepared/iot-sfc/original",
+    "IOT_SFC_UID_AUDIT": "generated/prepared/iot-sfc/IoT_SFC_UID_AUDIT.json",
+    "IOT_SFC_PREPARED": "generated/prepared/iot-sfc/deduplicated",
+    "CTU_SME_TAR": "data/raw/ctu-sme11/CTU-SME-11_Experiment-VM-Microsoft-Windows7AD-1_v1.0.0.tar.bz2",
+    "CTU_SME_ZIP": "generated/prepared/ctu-sme11/ctu-sme11.zip",
+    "CTU_SME_ARCHIVE": "generated/prepared/ctu-sme11/ctu-sme11.zip",
+    "CTU_ID_ZIP": "data/raw/ctu-idseval6/zeek.zip",
+    "TON_ZIP": "data/raw/ton-iot/Ton_Iot.zip",
+    "MIRAI34_LOG": "data/raw/iot23/CTU-IoT-Malware-Capture-34-1/conn.log.labeled",
+    "HIDEANDSEEK_LOG": "data/raw/iot23/CTU-IoT-Malware-Capture-1-1/conn.log.labeled",
+    "TQH_LABELS_V110_ZIP": "data/raw/tqh-c2/TQH-C2_labels_v110.zip",
+    "TQH_LABELS_D_ZIP": "data/raw/tqh-c2/TQH-C2_labels_D.zip",
+    "TQH_PREPARED": "generated/prepared/tqh-c2",
+    "TQH_A_RESULT_DIR": "generated/runs/tqh_A",
+    "TQH_D_RESULT_DIR": "generated/runs/tqh_D",
+    "TQH_PREGUARD_DIR": "generated/runs/tqh_preguard",
+    "CTU13_ZEEK_CONN_LOG": "data/raw/ctu13-s5/CTU13_S5_conn.log",
+    "CTU13_BINETFLOW": "data/raw/ctu13-s5/CTU13_S5_binetflow",
+    "CTU13_LABELED_LOG": "generated/prepared/ctu13-s5/conn.log.labeled",
+    "CTU13_MATCH_AUDIT": "generated/prepared/ctu13-s5/CTU13_S5_MATCH_AUDIT.json",
+    "CTU13_A_JSON": "generated/runs/ctu13_A/results.json",
+    "CTU13_D_JSON": "generated/runs/ctu13_D/results.json",
+    "INSDN_ZIP": "data/raw/insdn/InSDN_dataset.zip",
+    "A_REFIT_OUTPUT": "generated/refits/A/iot23_only_lightgbm.joblib",
+    "B_REFIT_OUTPUT": "generated/refits/B/iot23_cic2017_stateless_lightgbm.joblib",
+    "C_REFIT_OUTPUT": "generated/refits/C/iot23_only_hybrid.joblib",
+    "D_REFIT_OUTPUT": "generated/refits/D/v8_multiscale_specialists.joblib"
+  },
+  "frozen_models": {
+    "A": {
+      "path_key": "A_MODEL",
+      "sha256": "4e0d2366688e2c0b24dd7f47351fc062a5adfaacaa0479b33d2f9a457ee38d4b",
+      "bundled": true
+    },
+    "B": {
+      "path_key": "B_MODEL",
+      "sha256": "a7711528f1921623f71a7f525b93ac46d204493fb3861ad22980f5542bf43681",
+      "bundled": false
+    },
+    "C": {
+      "path_key": "C_MODEL",
+      "sha256": "c0e2276a213a72099b36f8baf682ccb6869758d68a15aa74a61fc87237a3c3a2",
+      "bundled": false
+    },
+    "D": {
+      "path_key": "D_MODEL",
+      "sha256": "735cf3406bcdff1b74d1d34eb441d4807801ceaf74dc4f8937b07e883bb3a675",
+      "bundled": true
+    }
+  },
+  "input_sha256": {
+    "A_CODE": "e466ea6c7302324102db7e121e45f4b0eebd2256e320156a1c505b7b761f241a",
+    "HAKAI": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a",
+    "MUHSTIK": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+    "CIC_SENSORS": "cf41f21d4cc8ef599c29e42a8319be935dadbba1205b761dc00335424166ec44",
+    "CIC_LABELS_B": "7bdbef286f8893f31c6db12105fa097fa5c2dcc6733179037a08129d150ea27a",
+    "CIC_LABELS_D": "414f59848ae08b635caae8d57547c46c91c4941d83c882ce468fe3f398d7af1c",
+    "MIRAI34_LOG": "7d1d052835439d77dae246b588d7628813bbdef21fdf3b323f4b3eb2c61ef146",
+    "HIDEANDSEEK_LOG": "803577ecc31cd67293feffa04cd0f4e26866f5fd1ed4b79eba48229b22ed9546"
+  },
+  "steps": {
+    "train_A": {
+      "argv": [
+        "python",
+        "{A_CODE}",
+        "train",
+        "--hakai",
+        "{HAKAI}",
+        "--muhstik",
+        "{MUHSTIK}",
+        "--output",
+        "{A_REFIT_OUTPUT}"
+      ],
+      "phase": "train",
+      "description": "Refit configuration A from source data; produces a new artifact, separate from the frozen models.",
+      "input_paths": {
+        "HAKAI": "file",
+        "MUHSTIK": "file"
+      },
+      "models": [],
+      "hash_inputs": [
+        "HAKAI",
+        "MUHSTIK",
+        "A_CODE"
+      ],
+      "outputs": {
+        "A_REFIT_OUTPUT": "file"
+      },
+      "custom_output_key": null,
+      "refit": true
+    },
+    "train_B": {
+      "argv": [
+        "python",
+        "{B_DIR}/train_iot_cic.py",
+        "--hakai",
+        "{HAKAI}",
+        "--muhstik",
+        "{MUHSTIK}",
+        "--cic-sensors",
+        "{CIC_SENSORS}",
+        "--cic-labels",
+        "{CIC_LABELS_B}",
+        "--baseline-model",
+        "{A_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--output",
+        "{B_REFIT_OUTPUT}"
+      ],
+      "phase": "train",
+      "description": "Refit configuration B from source data; produces a new artifact, separate from the frozen models.",
+      "input_paths": {
+        "HAKAI": "file",
+        "MUHSTIK": "file",
+        "CIC_SENSORS": "file",
+        "CIC_LABELS_B": "file"
+      },
+      "models": [
+        "A"
+      ],
+      "hash_inputs": [
+        "HAKAI",
+        "MUHSTIK",
+        "CIC_SENSORS",
+        "CIC_LABELS_B",
+        "A_CODE"
+      ],
+      "outputs": {
+        "B_REFIT_OUTPUT": "file"
+      },
+      "custom_output_key": null,
+      "refit": true
+    },
+    "train_C": {
+      "argv": [
+        "python",
+        "{C_DIR}/train_iot_only_hybrid.py",
+        "--hakai",
+        "{HAKAI}",
+        "--muhstik",
+        "{MUHSTIK}",
+        "--original",
+        "{V9_ROOT}",
+        "--output",
+        "{C_REFIT_OUTPUT}"
+      ],
+      "phase": "train",
+      "description": "Refit configuration C from source data; produces a new artifact, separate from the frozen models.",
+      "input_paths": {
+        "HAKAI": "file",
+        "MUHSTIK": "file"
+      },
+      "models": [
+        "D"
+      ],
+      "hash_inputs": [
+        "HAKAI",
+        "MUHSTIK"
+      ],
+      "outputs": {
+        "C_REFIT_OUTPUT": "file"
+      },
+      "custom_output_key": null,
+      "refit": true
+    },
+    "train_D_legacy_source_order": {
+      "argv": [
+        "python",
+        "{V9_ROOT}/V8_CrossNetwork_Behavioral_IDS/core/train_v8_sources.py",
+        "--iot-hakai",
+        "{MUHSTIK}",
+        "--iot-muhstik",
+        "{HAKAI}",
+        "--cic-sensors",
+        "{CIC_SENSORS}",
+        "--cic-labels",
+        "{CIC_LABELS_D}",
+        "--output",
+        "{D_REFIT_OUTPUT}"
+      ],
+      "phase": "train",
+      "description": "Refit configuration D from source data; produces a new artifact, separate from the frozen models.",
+      "input_paths": {
+        "HAKAI": "file",
+        "MUHSTIK": "file",
+        "CIC_SENSORS": "file",
+        "CIC_LABELS_D": "file"
+      },
+      "models": [],
+      "hash_inputs": [
+        "HAKAI",
+        "MUHSTIK",
+        "CIC_SENSORS",
+        "CIC_LABELS_D"
+      ],
+      "outputs": {
+        "D_REFIT_OUTPUT": "file"
+      },
+      "custom_output_key": null,
+      "refit": true,
+      "notes": [
+        "Legacy CLI argument slots are intentionally reversed: --iot-hakai receives the Muhstik file and --iot-muhstik receives Hakai, reproducing the archived source-order convention.",
+        "The original D CIC label archive differs in checksum from B; the two path keys must not be collapsed silently."
+      ]
+    },
+    "score_A_iot_sfc": {
+      "argv": [
+        "python",
+        "{A_DIR}/run_iot_sfc_baseline.py",
+        "--input-dir",
+        "{IOT_SFC_PREPARED}",
+        "--model",
+        "{A_MODEL}",
+        "--reference-v9",
+        "{ARCHIVED_V9_IOT_SFC_RESULTS}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen A on the deduplicated IoT-SFC population.",
+      "input_paths": {
+        "IOT_SFC_PREPARED": "directory",
+        "ARCHIVED_V9_IOT_SFC_RESULTS": "file"
+      },
+      "models": [
+        "A"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "prepare_iot_sfc_raw",
+        "audit_iot_sfc_uid",
+        "deduplicate_iot_sfc"
+      ]
+    },
+    "score_A_ctu_idseval6": {
+      "argv": [
+        "python",
+        "{A_CODE}",
+        "score",
+        "--mode",
+        "ctu-idseval6",
+        "--archive",
+        "{CTU_ID_ZIP}",
+        "--model",
+        "{A_MODEL}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "score A ctu idseval6",
+      "input_paths": {
+        "CTU_ID_ZIP": "file"
+      },
+      "models": [
+        "A"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "notes": [
+        "This route is executable, but an archived A result was not available for this case. A new run is not an already reported paper result."
+      ]
+    },
+    "score_A_ton": {
+      "argv": [
+        "python",
+        "{A_CODE}",
+        "score",
+        "--mode",
+        "ton-zenodo",
+        "--archive",
+        "{TON_ZIP}",
+        "--model",
+        "{A_MODEL}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "score A ton",
+      "input_paths": {
+        "TON_ZIP": "file"
+      },
+      "models": [
+        "A"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "notes": [
+        "This route is executable, but an archived A result was not available for this case. A new run is not an already reported paper result."
+      ]
+    },
+    "score_B_iot_sfc": {
+      "argv": [
+        "python",
+        "{B_DIR}/score_iot_sfc.py",
+        "--prepared-dir",
+        "{IOT_SFC_PREPARED}",
+        "--model",
+        "{B_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen B on the deduplicated IoT-SFC population.",
+      "input_paths": {
+        "IOT_SFC_PREPARED": "directory"
+      },
+      "models": [
+        "B"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "prepare_iot_sfc_raw",
+        "audit_iot_sfc_uid",
+        "deduplicate_iot_sfc"
+      ]
+    },
+    "score_B_ctu_sme11": {
+      "argv": [
+        "python",
+        "{B_CTU_DIR}/score_ctu_sme11.py",
+        "--input",
+        "{CTU_SME_ARCHIVE}",
+        "--model",
+        "{B_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen B on CTU-SME-11 Windows7AD-1.",
+      "input_paths": {
+        "CTU_SME_ARCHIVE": "file"
+      },
+      "models": [
+        "B"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "prepare_ctu_sme11"
+      ]
+    },
+    "score_C_iot_sfc": {
+      "argv": [
+        "python",
+        "{C_DIR}/score_iot_only_hybrid.py",
+        "--original",
+        "{V9_ROOT}",
+        "--model",
+        "{C_MODEL}",
+        "--mode",
+        "iot-sfc",
+        "--input",
+        "{IOT_SFC_PREPARED}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen C on the deduplicated IoT-SFC population.",
+      "input_paths": {
+        "IOT_SFC_PREPARED": "directory"
+      },
+      "models": [
+        "C"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "prepare_iot_sfc_raw",
+        "audit_iot_sfc_uid",
+        "deduplicate_iot_sfc"
+      ]
+    },
+    "score_C_ctu_sme11": {
+      "argv": [
+        "python",
+        "{C_DIR}/score_iot_only_hybrid.py",
+        "--original",
+        "{V9_ROOT}",
+        "--model",
+        "{C_MODEL}",
+        "--mode",
+        "ctu",
+        "--input",
+        "{CTU_SME_ZIP}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen C on CTU-SME-11 Windows7AD-1.",
+      "input_paths": {
+        "CTU_SME_ZIP": "file"
+      },
+      "models": [
+        "C"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "prepare_ctu_sme11"
+      ]
+    },
+    "score_D_iot_sfc": {
+      "argv": [
+        "python",
+        "{V9_ROOT}/scripts/run_v9_original_benchmarks.py",
+        "--mode",
+        "iot-sfc",
+        "--input",
+        "{IOT_SFC_PREPARED}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen D on the deduplicated IoT-SFC population.",
+      "input_paths": {
+        "IOT_SFC_PREPARED": "directory"
+      },
+      "models": [
+        "D"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "prepare_iot_sfc_raw",
+        "audit_iot_sfc_uid",
+        "deduplicate_iot_sfc"
+      ]
+    },
+    "score_D_ctu_sme11": {
+      "argv": [
+        "python",
+        "{V9_ROOT}/scripts/run_v9_original_benchmarks.py",
+        "--mode",
+        "ctu",
+        "--input",
+        "{CTU_SME_ZIP}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen D on CTU-SME-11 Windows7AD-1.",
+      "input_paths": {
+        "CTU_SME_ZIP": "file"
+      },
+      "models": [
+        "D"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "prepare_ctu_sme11"
+      ]
+    },
+    "score_D_ctu_idseval6": {
+      "argv": [
+        "python",
+        "{V9_ROOT}/scripts/run_ctu_idseval6_v9.py",
+        "--zeek",
+        "{CTU_ID_ZIP}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "score D ctu idseval6",
+      "input_paths": {
+        "CTU_ID_ZIP": "file"
+      },
+      "models": [
+        "D"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON"
+    },
+    "score_D_ton": {
+      "argv": [
+        "python",
+        "{V9_ROOT}/scripts/run_zenodo_v9.py",
+        "--archive",
+        "{TON_ZIP}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "score D ton",
+      "input_paths": {
+        "TON_ZIP": "file"
+      },
+      "models": [
+        "D"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON"
+    },
+    "score_BCD_ctu_idseval6": {
+      "argv": [
+        "python",
+        "{FINAL_FOUR_DIR}/eval_remaining.py",
+        "--dataset",
+        "ctu-idseval6",
+        "--input",
+        "{CTU_ID_ZIP}",
+        "--iot-model",
+        "{C_MODEL}",
+        "--dual-model",
+        "{D_MODEL}",
+        "--stateless-model",
+        "{B_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--original",
+        "{V9_ROOT}",
+        "--iot-head-module",
+        "{C_DIR}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Frozen B/C/D joint replay on ctu-idseval6.",
+      "input_paths": {
+        "CTU_ID_ZIP": "file"
+      },
+      "models": [
+        "B",
+        "C",
+        "D"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON"
+    },
+    "score_BCD_ton_iot": {
+      "argv": [
+        "python",
+        "{FINAL_FOUR_DIR}/eval_remaining.py",
+        "--dataset",
+        "ton-iot",
+        "--input",
+        "{TON_ZIP}",
+        "--iot-model",
+        "{C_MODEL}",
+        "--dual-model",
+        "{D_MODEL}",
+        "--stateless-model",
+        "{B_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--original",
+        "{V9_ROOT}",
+        "--iot-head-module",
+        "{C_DIR}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Frozen B/C/D joint replay on ton-iot.",
+      "input_paths": {
+        "TON_ZIP": "file"
+      },
+      "models": [
+        "B",
+        "C",
+        "D"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON"
+    },
+    "score_BCD_mirai34": {
+      "argv": [
+        "python",
+        "{FINAL_FOUR_DIR}/eval_remaining.py",
+        "--dataset",
+        "mirai34",
+        "--input",
+        "{MIRAI34_LOG}",
+        "--iot-model",
+        "{C_MODEL}",
+        "--dual-model",
+        "{D_MODEL}",
+        "--stateless-model",
+        "{B_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--original",
+        "{V9_ROOT}",
+        "--iot-head-module",
+        "{C_DIR}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Frozen B/C/D joint replay on mirai34.",
+      "input_paths": {
+        "MIRAI34_LOG": "file"
+      },
+      "models": [
+        "B",
+        "C",
+        "D"
+      ],
+      "hash_inputs": [
+        "A_CODE",
+        "MIRAI34_LOG"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON"
+    },
+    "score_BCD_hideandseek": {
+      "argv": [
+        "python",
+        "{FINAL_FOUR_DIR}/eval_remaining.py",
+        "--dataset",
+        "hideandseek",
+        "--input",
+        "{HIDEANDSEEK_LOG}",
+        "--iot-model",
+        "{C_MODEL}",
+        "--dual-model",
+        "{D_MODEL}",
+        "--stateless-model",
+        "{B_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--original",
+        "{V9_ROOT}",
+        "--iot-head-module",
+        "{C_DIR}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Frozen B/C/D joint replay on hideandseek.",
+      "input_paths": {
+        "HIDEANDSEEK_LOG": "file"
+      },
+      "models": [
+        "B",
+        "C",
+        "D"
+      ],
+      "hash_inputs": [
+        "A_CODE",
+        "HIDEANDSEEK_LOG"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON"
+    },
+    "prepare_ctu_sme11": {
+      "argv": [
+        "python",
+        "{C_DIR}/prepare_ctu_sme11_zip.py",
+        "--input",
+        "{CTU_SME_TAR}",
+        "--output",
+        "{CTU_SME_ZIP}"
+      ],
+      "phase": "prepare",
+      "description": "Repackage seven CTU-SME-11 native Zeek logs losslessly from TAR to ZIP.",
+      "input_paths": {
+        "CTU_SME_TAR": "file"
+      },
+      "models": [],
+      "hash_inputs": [],
+      "outputs": {
+        "CTU_SME_ZIP": "file"
+      },
+      "custom_output_key": null,
+      "notes": [
+        "The converter also writes CTU_SME11_ZIP_CONVERSION_AUDIT.json beside the ZIP. The synthetic --smoke-test option is deliberately not exposed."
+      ]
+    },
+    "prepare_tqh": {
+      "argv": [
+        "python",
+        "{TQH_DIR}/prepare_tqh_c2.py",
+        "--abc",
+        "{TQH_LABELS_V110_ZIP}",
+        "--d",
+        "{TQH_LABELS_D_ZIP}",
+        "--out",
+        "{TQH_PREPARED}"
+      ],
+      "phase": "prepare",
+      "description": "Prepare the 48 labeled TQH-C2 evaluation cells.",
+      "input_paths": {
+        "TQH_LABELS_V110_ZIP": "file",
+        "TQH_LABELS_D_ZIP": "file"
+      },
+      "models": [],
+      "hash_inputs": [],
+      "outputs": {
+        "TQH_PREPARED": "directory"
+      },
+      "custom_output_key": null
+    },
+    "score_tqh_A": {
+      "argv": [
+        "python",
+        "{TQH_DIR}/score_tqh_baseline.py",
+        "--data",
+        "{TQH_PREPARED}",
+        "--model",
+        "{A_MODEL}",
+        "--baseline-code",
+        "{A_DIR}",
+        "--out",
+        "{TQH_A_RESULT_DIR}"
+      ],
+      "phase": "score",
+      "description": "Score frozen A on all prepared TQH-C2 cells.",
+      "input_paths": {
+        "TQH_PREPARED": "directory"
+      },
+      "models": [
+        "A"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "TQH_A_RESULT_DIR": "directory"
+      },
+      "custom_output_key": null,
+      "depends_on": [
+        "prepare_tqh"
+      ]
+    },
+    "score_tqh_D": {
+      "argv": [
+        "bash",
+        "{TQH_DIR}/run_tqh_v9_48.sh",
+        "{TQH_PREPARED}",
+        "{V9_ROOT}/scripts/run_ctu_gpc_v9.py",
+        "{TQH_D_RESULT_DIR}"
+      ],
+      "phase": "score",
+      "description": "Score frozen D on all 48 prepared TQH-C2 cells.",
+      "input_paths": {
+        "TQH_PREPARED": "directory"
+      },
+      "models": [
+        "D"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "TQH_D_RESULT_DIR": "directory"
+      },
+      "custom_output_key": null,
+      "depends_on": [
+        "prepare_tqh"
+      ],
+      "notes": [
+        "The historical GPC-named evaluator retains its original dataset string. The input-cell paths and comparison output establish the TQH-C2 context."
+      ]
+    },
+    "compare_tqh": {
+      "argv": [
+        "python",
+        "{TQH_DIR}/compare_tqh_c2.py",
+        "--baseline",
+        "{TQH_A_RESULT_DIR}/TQHC2_BASELINE_RESULTS.json",
+        "--v9-results",
+        "{TQH_D_RESULT_DIR}",
+        "--out",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "compare",
+      "description": "Compare newly generated TQH-C2 A and D outputs.",
+      "input_paths": {
+        "TQH_A_RESULT_DIR": "directory",
+        "TQH_D_RESULT_DIR": "directory"
+      },
+      "models": [],
+      "hash_inputs": [],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "score_tqh_A",
+        "score_tqh_D"
+      ]
+    },
+    "ablate_tqh_guard": {
+      "argv": [
+        "python",
+        "{TQH_GUARD_SCRIPT}",
+        "--root",
+        "{V9_ROOT}",
+        "--prepared",
+        "{TQH_PREPARED}",
+        "--v9-results",
+        "{TQH_D_RESULT_DIR}",
+        "--out-dir",
+        "{TQH_PREGUARD_DIR}",
+        "--report",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "ablate",
+      "description": "Replay TQH-C2 with the documented in-memory guard suppression bypass.",
+      "input_paths": {
+        "TQH_PREPARED": "directory",
+        "TQH_D_RESULT_DIR": "directory"
+      },
+      "models": [
+        "D"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "TQH_PREGUARD_DIR": "directory",
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": null,
+      "depends_on": [
+        "score_tqh_D"
+      ]
+    },
+    "prepare_ctu13": {
+      "argv": [
+        "python",
+        "{CTU13_DIR}/prepare_ctu13_s5.py",
+        "--zeek",
+        "{CTU13_ZEEK_CONN_LOG}",
+        "--binetflow",
+        "{CTU13_BINETFLOW}",
+        "--output",
+        "{CTU13_LABELED_LOG}",
+        "--audit",
+        "{CTU13_MATCH_AUDIT}"
+      ],
+      "phase": "prepare",
+      "description": "Align CTU-13 S5 native Zeek flows with binetflow labels and write a match audit.",
+      "input_paths": {
+        "CTU13_ZEEK_CONN_LOG": "file",
+        "CTU13_BINETFLOW": "file"
+      },
+      "models": [],
+      "hash_inputs": [],
+      "outputs": {
+        "CTU13_LABELED_LOG": "file",
+        "CTU13_MATCH_AUDIT": "file"
+      },
+      "custom_output_key": null
+    },
+    "score_ctu13_A": {
+      "argv": [
+        "python",
+        "{CTU13_DIR}/score_baseline.py",
+        "--input",
+        "{CTU13_LABELED_LOG}",
+        "--model",
+        "{A_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--audit",
+        "{CTU13_MATCH_AUDIT}",
+        "--out",
+        "{CTU13_A_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen A on aligned CTU-13 S5.",
+      "input_paths": {
+        "CTU13_LABELED_LOG": "file",
+        "CTU13_MATCH_AUDIT": "file"
+      },
+      "models": [
+        "A"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "CTU13_A_JSON": "file"
+      },
+      "custom_output_key": "CTU13_A_JSON",
+      "depends_on": [
+        "prepare_ctu13"
+      ]
+    },
+    "score_ctu13_D": {
+      "argv": [
+        "python",
+        "{V9_ROOT}/scripts/run_ctu_gpc_v9.py",
+        "--input",
+        "{CTU13_LABELED_LOG}",
+        "--output",
+        "{CTU13_D_JSON}",
+        "--tmp-dir",
+        "{TMP_DIR}",
+        "--read-batch-size",
+        "5000",
+        "--score-batch-size",
+        "2000"
+      ],
+      "phase": "score",
+      "description": "Score frozen D on aligned CTU-13 S5.",
+      "input_paths": {
+        "CTU13_LABELED_LOG": "file",
+        "CTU13_MATCH_AUDIT": "file"
+      },
+      "models": [
+        "D"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "CTU13_D_JSON": "file",
+        "TMP_DIR": "directory"
+      },
+      "custom_output_key": "CTU13_D_JSON",
+      "depends_on": [
+        "prepare_ctu13"
+      ],
+      "notes": [
+        "The recovered GPC-named evaluator retains its archival dataset string; the aligned input and match audit identify CTU-13 S5."
+      ]
+    },
+    "compare_ctu13": {
+      "argv": [
+        "python",
+        "{CTU13_DIR}/compare_ctu13.py",
+        "--audit",
+        "{CTU13_MATCH_AUDIT}",
+        "--baseline",
+        "{CTU13_A_JSON}",
+        "--v9",
+        "{CTU13_D_JSON}",
+        "--out",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "compare",
+      "description": "Compare newly generated CTU-13 S5 A and D outputs.",
+      "input_paths": {
+        "CTU13_MATCH_AUDIT": "file",
+        "CTU13_A_JSON": "file",
+        "CTU13_D_JSON": "file"
+      },
+      "models": [],
+      "hash_inputs": [],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "score_ctu13_A",
+        "score_ctu13_D"
+      ]
+    },
+    "score_insdn": {
+      "argv": [
+        "python",
+        "{REFERENCE_PARENT}/evaluate_insdn_frozen_v9_proxy.py",
+        "--input",
+        "{INSDN_ZIP}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Evaluate both prespecified frozen-D InSDN proxy mappings.",
+      "input_paths": {
+        "INSDN_ZIP": "file"
+      },
+      "models": [
+        "D"
+      ],
+      "hash_inputs": [],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "notes": [
+        "This is an exporter-proxy stress test, not native-Zeek validation. Both mappings are written in one JSON."
+      ]
+    },
+    "prepare_iot_sfc_raw": {
+      "argv": [
+        "python",
+        "{IOT_SFC_PREP_DIR}/iot_sfc_v3_stream.py",
+        "prepare",
+        "--zip",
+        "{IOT_SFC_ZIP}",
+        "--work",
+        "{IOT_SFC_RAW_PREP}"
+      ],
+      "phase": "prepare",
+      "description": "Prepare original IoT-SFC archive into time partitions.",
+      "input_paths": {
+        "IOT_SFC_ZIP": "file"
+      },
+      "models": [],
+      "hash_inputs": [],
+      "outputs": {
+        "IOT_SFC_RAW_PREP": "directory"
+      },
+      "custom_output_key": null
+    },
+    "audit_iot_sfc_uid": {
+      "argv": [
+        "python",
+        "{IOT_SFC_PREP_DIR}/IoT_SFC_UID_Integrity_Audit.py",
+        "--work",
+        "{IOT_SFC_RAW_PREP}",
+        "--output",
+        "{IOT_SFC_UID_AUDIT}"
+      ],
+      "phase": "prepare",
+      "description": "Audit IoT-SFC prepared UIDs before deduplication.",
+      "input_paths": {
+        "IOT_SFC_RAW_PREP": "directory"
+      },
+      "models": [],
+      "hash_inputs": [],
+      "outputs": {
+        "IOT_SFC_UID_AUDIT": "file"
+      },
+      "custom_output_key": "IOT_SFC_UID_AUDIT",
+      "depends_on": [
+        "prepare_iot_sfc_raw"
+      ]
+    },
+    "deduplicate_iot_sfc": {
+      "argv": [
+        "python",
+        "{IOT_SFC_PREP_DIR}/IoT_SFC_V3_Deduplicate_Prepared.py",
+        "--work",
+        "{IOT_SFC_RAW_PREP}",
+        "--audit",
+        "{IOT_SFC_UID_AUDIT}",
+        "--out",
+        "{IOT_SFC_PREPARED}"
+      ],
+      "phase": "prepare",
+      "description": "Create the audited, deduplicated IoT-SFC population.",
+      "input_paths": {
+        "IOT_SFC_RAW_PREP": "directory",
+        "IOT_SFC_UID_AUDIT": "file"
+      },
+      "models": [],
+      "hash_inputs": [],
+      "outputs": {
+        "IOT_SFC_PREPARED": "directory"
+      },
+      "custom_output_key": null,
+      "depends_on": [
+        "prepare_iot_sfc_raw",
+        "audit_iot_sfc_uid"
+      ]
+    },
+    "score_A_ctu_sme11": {
+      "argv": [
+        "python",
+        "{CTU_SME_A_DIR}/run_ctu_sme11_baseline.py",
+        "--archive",
+        "{CTU_SME_ZIP}",
+        "--model",
+        "{A_MODEL}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen A on CTU-SME-11 Windows7AD-1.",
+      "input_paths": {
+        "CTU_SME_ZIP": "file"
+      },
+      "models": [
+        "A"
+      ],
+      "hash_inputs": [
+        "A_CODE"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "depends_on": [
+        "prepare_ctu_sme11"
+      ]
+    },
+    "score_A_mirai34": {
+      "argv": [
+        "python",
+        "{NATIVE_BASELINE_ADAPTER}",
+        "--case",
+        "mirai34",
+        "--input",
+        "{MIRAI34_LOG}",
+        "--model",
+        "{A_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen A on mirai34 using the reconstructed native-IoT adapter.",
+      "input_paths": {
+        "MIRAI34_LOG": "file"
+      },
+      "models": [
+        "A"
+      ],
+      "hash_inputs": [
+        "A_CODE",
+        "MIRAI34_LOG"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "notes": [
+        "This adapter was reconstructed for the repository; it is not a recovered historical runner. It checks the exact input, feature module, frozen model, population and archived confusion matrix."
+      ]
+    },
+    "score_A_hideandseek": {
+      "argv": [
+        "python",
+        "{NATIVE_BASELINE_ADAPTER}",
+        "--case",
+        "hideandseek",
+        "--input",
+        "{HIDEANDSEEK_LOG}",
+        "--model",
+        "{A_MODEL}",
+        "--baseline-code",
+        "{A_CODE}",
+        "--output",
+        "{OUTPUT_JSON}"
+      ],
+      "phase": "score",
+      "description": "Score frozen A on hideandseek using the reconstructed native-IoT adapter.",
+      "input_paths": {
+        "HIDEANDSEEK_LOG": "file"
+      },
+      "models": [
+        "A"
+      ],
+      "hash_inputs": [
+        "A_CODE",
+        "HIDEANDSEEK_LOG"
+      ],
+      "outputs": {
+        "OUTPUT_JSON": "file"
+      },
+      "custom_output_key": "OUTPUT_JSON",
+      "notes": [
+        "This adapter was reconstructed for the repository; it is not a recovered historical runner. It checks the exact input, feature module, frozen model, population and archived confusion matrix."
+      ]
+    }
+  }
+}

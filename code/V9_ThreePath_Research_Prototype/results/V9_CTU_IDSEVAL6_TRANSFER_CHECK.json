@@ -1,0 +1,547 @@
+{
+  "dataset": "CTU-IDSEVAL-6",
+  "status": "retrospective external-dataset sanity check; previously inspected",
+  "reference_model_sha256": "735cf3406bcdff1b74d1d34eb441d4807801ceaf74dc4f8937b07e883bb3a675",
+  "guard": "S0 TCP alert requires >=2 S0 destination hosts /300s OR >=8 S0 events /1s OR >=5 failed S0 to same peer and port /300s",
+  "V8_original": {
+    "TP": 164140,
+    "FN": 10657,
+    "FP": 630,
+    "TN": 78112,
+    "recall": 0.939032134418783,
+    "fpr": 0.008000812780980925,
+    "precision": 0.9961764884384293,
+    "f1": 0.966760609835467
+  },
+  "V9_new_guard": {
+    "TP": 164094,
+    "FN": 10703,
+    "FP": 620,
+    "TN": 78122,
+    "recall": 0.9387689720075287,
+    "fpr": 0.007873815752711387,
+    "precision": 0.9962358998020812,
+    "f1": 0.9666490923710865
+  },
+  "captures": [
+    {
+      "name": "ctu-idseval-6-benign-user-traffic-1",
+      "rows": 35064,
+      "old": {
+        "TP": 0,
+        "FN": 0,
+        "FP": 630,
+        "TN": 2597,
+        "recall": null,
+        "fpr": 0.19522776572668113,
+        "precision": 0.0,
+        "f1": null
+      },
+      "v9": {
+        "TP": 0,
+        "FN": 0,
+        "FP": 620,
+        "TN": 2607,
+        "recall": null,
+        "fpr": 0.1921289123024481,
+        "precision": 0.0,
+        "f1": null
+      },
+      "by_family": {}
+    },
+    {
+      "name": "ctu-idseval-6-malicious-malware-1",
+      "rows": 90060,
+      "old": {
+        "TP": 7327,
+        "FN": 7468,
+        "FP": 0,
+        "TN": 74942,
+        "recall": 0.49523487664751603,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.6624175029382515
+      },
+      "v9": {
+        "TP": 7321,
+        "FN": 7474,
+        "FP": 0,
+        "TN": 74942,
+        "recall": 0.4948293342345387,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.6620546210888044
+      },
+      "by_family": {
+        "(empty)": {
+          "v8_scan": {
+            "TP": 101,
+            "FN": 14694,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.006826630618452179,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.013560687432867884
+          },
+          "v8_credential": {
+            "TP": 7157,
+            "FN": 7638,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.4837445082798243,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.6520590379008747
+          },
+          "v8_other": {
+            "TP": 7277,
+            "FN": 7518,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.4918553565393714,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.6593874592243566
+          },
+          "v8_direct": {
+            "TP": 7278,
+            "FN": 7517,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.4919229469415343,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.6594481946269198
+          },
+          "v8_episodes": {
+            "TP": 7321,
+            "FN": 7474,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.4948293342345387,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.6620546210888044
+          }
+        }
+      }
+    },
+    {
+      "name": "ctu-idseval-6-malicious-malware-2",
+      "rows": 28225,
+      "old": {
+        "TP": 23475,
+        "FN": 3174,
+        "FP": 0,
+        "TN": 573,
+        "recall": 0.8808960936620511,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.9366770409384726
+      },
+      "v9": {
+        "TP": 23471,
+        "FN": 3178,
+        "FP": 0,
+        "TN": 573,
+        "recall": 0.8807459942211715,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.9365921787709497
+      },
+      "by_family": {
+        "(empty)": {
+          "v8_scan": {
+            "TP": 11834,
+            "FN": 6489,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.6458549364187087,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.7848260768644096
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 18323,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 12275,
+            "FN": 6048,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.6699230475358838,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.8023400222236746
+          },
+          "v8_direct": {
+            "TP": 12275,
+            "FN": 6048,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.6699230475358838,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.8023400222236746
+          },
+          "v8_episodes": {
+            "TP": 16997,
+            "FN": 1326,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.927631938001419,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9624575311438278
+          }
+        },
+        "CC": {
+          "v8_scan": {
+            "TP": 4515,
+            "FN": 3805,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.5426682692307693,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.7035449941566031
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 8320,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 4515,
+            "FN": 3805,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.5426682692307693,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.7035449941566031
+          },
+          "v8_direct": {
+            "TP": 4515,
+            "FN": 3805,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.5426682692307693,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.7035449941566031
+          },
+          "v8_episodes": {
+            "TP": 6468,
+            "FN": 1852,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.7774038461538462,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.8747633216121179
+          }
+        },
+        "DNS": {
+          "v8_scan": {
+            "TP": 6,
+            "FN": 0,
+            "FP": 0,
+            "TN": 0,
+            "recall": 1.0,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 1.0
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 6,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 6,
+            "FN": 0,
+            "FP": 0,
+            "TN": 0,
+            "recall": 1.0,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 1.0
+          },
+          "v8_direct": {
+            "TP": 6,
+            "FN": 0,
+            "FP": 0,
+            "TN": 0,
+            "recall": 1.0,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 1.0
+          },
+          "v8_episodes": {
+            "TP": 6,
+            "FN": 0,
+            "FP": 0,
+            "TN": 0,
+            "recall": 1.0,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "ctu-idseval-6-malicious-portscan-1",
+      "rows": 2001,
+      "old": {
+        "TP": 1996,
+        "FN": 5,
+        "FP": 0,
+        "TN": 0,
+        "recall": 0.9975012493753124,
+        "fpr": null,
+        "precision": 1.0,
+        "f1": 0.9987490617963473
+      },
+      "v9": {
+        "TP": 1984,
+        "FN": 17,
+        "FP": 0,
+        "TN": 0,
+        "recall": 0.991504247876062,
+        "fpr": null,
+        "precision": 1.0,
+        "f1": 0.9957340025094104
+      },
+      "by_family": {
+        "From_Malware": {
+          "v8_scan": {
+            "TP": 1989,
+            "FN": 12,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9940029985007496,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9969924812030074
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 2001,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 1993,
+            "FN": 8,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9960019990004998,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9979969954932398
+          },
+          "v8_direct": {
+            "TP": 1993,
+            "FN": 8,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9960019990004998,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9979969954932398
+          },
+          "v8_episodes": {
+            "TP": 1984,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.991504247876062,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9957340025094104
+          }
+        }
+      }
+    },
+    {
+      "name": "ctu-idseval-6-malicious-portscan-2",
+      "rows": 202,
+      "old": {
+        "TP": 197,
+        "FN": 5,
+        "FP": 0,
+        "TN": 0,
+        "recall": 0.9752475247524752,
+        "fpr": null,
+        "precision": 1.0,
+        "f1": 0.9874686716791979
+      },
+      "v9": {
+        "TP": 185,
+        "FN": 17,
+        "FP": 0,
+        "TN": 0,
+        "recall": 0.9158415841584159,
+        "fpr": null,
+        "precision": 1.0,
+        "f1": 0.9560723514211887
+      },
+      "by_family": {
+        "From_Malware": {
+          "v8_scan": {
+            "TP": 193,
+            "FN": 9,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9554455445544554,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9772151898734177
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 202,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 196,
+            "FN": 6,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9702970297029703,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9849246231155778
+          },
+          "v8_direct": {
+            "TP": 196,
+            "FN": 6,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9702970297029703,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9849246231155778
+          },
+          "v8_episodes": {
+            "TP": 185,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9158415841584159,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9560723514211887
+          }
+        }
+      }
+    },
+    {
+      "name": "ctu-idseval-6-malicious-portscan-3",
+      "rows": 131150,
+      "old": {
+        "TP": 131145,
+        "FN": 5,
+        "FP": 0,
+        "TN": 0,
+        "recall": 0.9999618757148303,
+        "fpr": null,
+        "precision": 1.0,
+        "f1": 0.9999809374940429
+      },
+      "v9": {
+        "TP": 131133,
+        "FN": 17,
+        "FP": 0,
+        "TN": 0,
+        "recall": 0.9998703774304232,
+        "fpr": null,
+        "precision": 1.0,
+        "f1": 0.9999351845144367
+      },
+      "by_family": {
+        "From_Malware": {
+          "v8_scan": {
+            "TP": 131059,
+            "FN": 91,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9993061380099123,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9996529486020694
+          },
+          "v8_credential": {
+            "TP": 0,
+            "FN": 131150,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.0,
+            "fpr": null,
+            "precision": null,
+            "f1": null
+          },
+          "v8_other": {
+            "TP": 131063,
+            "FN": 87,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.999336637438048,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9996682086700506
+          },
+          "v8_direct": {
+            "TP": 131063,
+            "FN": 87,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.999336637438048,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9996682086700506
+          },
+          "v8_episodes": {
+            "TP": 131133,
+            "FN": 17,
+            "FP": 0,
+            "TN": 0,
+            "recall": 0.9998703774304232,
+            "fpr": null,
+            "precision": 1.0,
+            "f1": 0.9999351845144367
+          }
+        }
+      }
+    }
+  ]
+}

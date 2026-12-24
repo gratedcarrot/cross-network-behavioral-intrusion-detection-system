@@ -1,0 +1,1548 @@
+{
+  "schema_version": 1,
+  "metric_units": "fractions; pp columns are percentage-point changes",
+  "models": {
+    "A": "IoT-23-only stateless LightGBM",
+    "B": "IoT-23+CIC-IDS2017 stateless LightGBM",
+    "C": "IoT-23-only Hybrid (credential head inactive)",
+    "D": "Original dual-source Hybrid V9"
+  },
+  "rows": [
+    {
+      "case": "iot-sfc",
+      "model": "A",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/IoT23_BASELINE_IOT_SFC_RESULTS.json",
+      "json_pointer": "/overall"
+    },
+    {
+      "case": "iot-sfc",
+      "model": "B",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/IOT_CIC_IOT_SFC_RESULTS.json",
+      "json_pointer": "/overall"
+    },
+    {
+      "case": "iot-sfc",
+      "model": "C",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json",
+      "json_pointer": "/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "iot-sfc",
+      "model": "D",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/V9_IOT_SFC_RESULTS.json",
+      "json_pointer": "/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "A",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/IoT23_BASELINE_CTU_SME11_RESULTS.json",
+      "json_pointer": "/overall"
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "B",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/IOT_CIC_CTU_SME11_RESULTS.json",
+      "json_pointer": "/overall"
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "C",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/IOT_ONLY_HYBRID_CTU_SME11_RESULTS.json",
+      "json_pointer": "/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "D",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/V9_CTU_SME11_RESULTS.json",
+      "json_pointer": "/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "B",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+      "json_pointer": "/models/combined_source_stateless_lightgbm"
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "C",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+      "json_pointer": "/models/iot_only_hybrid"
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "D",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+      "json_pointer": "/models/original_dual_source_hybrid"
+    },
+    {
+      "case": "ton-iot",
+      "model": "B",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/REMAINING_TON_IOT.json",
+      "json_pointer": "/models/combined_source_stateless_lightgbm"
+    },
+    {
+      "case": "ton-iot",
+      "model": "C",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/REMAINING_TON_IOT.json",
+      "json_pointer": "/models/iot_only_hybrid"
+    },
+    {
+      "case": "ton-iot",
+      "model": "D",
+      "configuration": "native_zeek",
+      "role": "main_external",
+      "source_file": "results/raw/REMAINING_TON_IOT.json",
+      "json_pointer": "/models/original_dual_source_hybrid"
+    },
+    {
+      "case": "mirai34",
+      "model": "A",
+      "configuration": "native_zeek",
+      "role": "main_within_dataset_holdout",
+      "source_file": "results/raw/IOT23_ONLY_VS_V9_MIRAI34_COMPARISON.json",
+      "json_pointer": "/baseline"
+    },
+    {
+      "case": "mirai34",
+      "model": "B",
+      "configuration": "native_zeek",
+      "role": "main_within_dataset_holdout",
+      "source_file": "results/raw/REMAINING_FOUR_SUMMARY.json",
+      "json_pointer": "/cases/mirai34/models/combined_source_stateless_lightgbm"
+    },
+    {
+      "case": "mirai34",
+      "model": "C",
+      "configuration": "native_zeek",
+      "role": "main_within_dataset_holdout",
+      "source_file": "results/raw/REMAINING_FOUR_SUMMARY.json",
+      "json_pointer": "/cases/mirai34/models/iot_only_hybrid"
+    },
+    {
+      "case": "mirai34",
+      "model": "D",
+      "configuration": "native_zeek",
+      "role": "main_within_dataset_holdout",
+      "source_file": "results/raw/V9_MIRAI34_RESULTS.json",
+      "json_pointer": "/result/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "hideandseek",
+      "model": "A",
+      "configuration": "native_zeek",
+      "role": "main_within_dataset_holdout",
+      "source_file": "results/raw/IOT23_ONLY_VS_V9_HIDE_AND_SEEK_COMPARISON.json",
+      "json_pointer": "/baseline_metrics"
+    },
+    {
+      "case": "hideandseek",
+      "model": "B",
+      "configuration": "native_zeek",
+      "role": "main_within_dataset_holdout",
+      "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+      "json_pointer": "/models/combined_source_stateless_lightgbm"
+    },
+    {
+      "case": "hideandseek",
+      "model": "C",
+      "configuration": "native_zeek",
+      "role": "main_within_dataset_holdout",
+      "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+      "json_pointer": "/models/iot_only_hybrid"
+    },
+    {
+      "case": "hideandseek",
+      "model": "D",
+      "configuration": "native_zeek",
+      "role": "main_within_dataset_holdout",
+      "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+      "json_pointer": "/models/original_dual_source_hybrid"
+    },
+    {
+      "case": "tqh-c2",
+      "model": "A",
+      "configuration": "native_zeek",
+      "role": "stress_behavioral_coverage",
+      "source_file": "results/raw/TQHC2_V9_VS_BASELINE.json",
+      "json_pointer": "/overall/baseline"
+    },
+    {
+      "case": "tqh-c2",
+      "model": "D",
+      "configuration": "native_zeek",
+      "role": "stress_behavioral_coverage",
+      "source_file": "results/raw/TQHC2_V9_VS_BASELINE.json",
+      "json_pointer": "/overall/v9"
+    },
+    {
+      "case": "ctu13-s5",
+      "model": "A",
+      "configuration": "native_zeek",
+      "role": "ancillary_negative_transfer",
+      "source_file": "results/raw/CTU13_S5_VERIFIED_COMPARISON.json",
+      "json_pointer": "/overall/baseline_iot23_only"
+    },
+    {
+      "case": "ctu13-s5",
+      "model": "D",
+      "configuration": "native_zeek",
+      "role": "ancillary_negative_transfer",
+      "source_file": "results/raw/CTU13_S5_VERIFIED_COMPARISON.json",
+      "json_pointer": "/overall/hybrid_v9"
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "configuration": "reverse_packets",
+      "role": "stress_exporter_proxy",
+      "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+      "json_pointer": "/results/reverse_packets/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "configuration": "syn_no_ack",
+      "role": "stress_exporter_proxy",
+      "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+      "json_pointer": "/results/syn_no_ack/methods/v9_three_path_episodes"
+    }
+  ],
+  "protocols": [
+    {
+      "case": "iot-sfc",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/IoT23_BASELINE_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/icmp"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/IoT23_BASELINE_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/tcp"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/IoT23_BASELINE_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/udp"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "unknown_transport",
+      "components": [
+        {
+          "source_file": "results/raw/IoT23_BASELINE_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/unknown_transport"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_CIC_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/icmp"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_CIC_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/tcp"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_CIC_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/udp"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "unknown_transport",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_CIC_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/unknown_transport"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "unknown_transport",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/unknown_transport/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/V9_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/V9_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/V9_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "iot-sfc",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "unknown_transport",
+      "components": [
+        {
+          "source_file": "results/raw/V9_IOT_SFC_RESULTS.json",
+          "json_pointer": "/by_protocol/unknown_transport/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/IoT23_BASELINE_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/icmp"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/IoT23_BASELINE_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/tcp"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/IoT23_BASELINE_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/udp"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_CIC_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/icmp"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_CIC_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/tcp"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_CIC_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/udp"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_ONLY_HYBRID_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_ONLY_HYBRID_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT_ONLY_HYBRID_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/V9_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/V9_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/V9_CTU_SME11_RESULTS.json",
+          "json_pointer": "/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-benign-user-traffic-1/combined_lightgbm/by_protocol/icmp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-1/combined_lightgbm/by_protocol/icmp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-2/combined_lightgbm/by_protocol/icmp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-1/combined_lightgbm/by_protocol/icmp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-2/combined_lightgbm/by_protocol/icmp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-3/combined_lightgbm/by_protocol/icmp"
+        }
+      ]
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-benign-user-traffic-1/combined_lightgbm/by_protocol/tcp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-1/combined_lightgbm/by_protocol/tcp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-2/combined_lightgbm/by_protocol/tcp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-1/combined_lightgbm/by_protocol/tcp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-2/combined_lightgbm/by_protocol/tcp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-3/combined_lightgbm/by_protocol/tcp"
+        }
+      ]
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-benign-user-traffic-1/combined_lightgbm/by_protocol/udp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-1/combined_lightgbm/by_protocol/udp"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-2/combined_lightgbm/by_protocol/udp"
+        }
+      ]
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-benign-user-traffic-1/iot_only/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-1/iot_only/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-2/iot_only/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-1/iot_only/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-2/iot_only/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-3/iot_only/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-benign-user-traffic-1/iot_only/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-1/iot_only/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-2/iot_only/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-1/iot_only/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-2/iot_only/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-3/iot_only/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-benign-user-traffic-1/iot_only/by_protocol/udp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-1/iot_only/by_protocol/udp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-2/iot_only/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-benign-user-traffic-1/dual_source/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-1/dual_source/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-2/dual_source/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-1/dual_source/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-2/dual_source/by_protocol/icmp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-3/dual_source/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-benign-user-traffic-1/dual_source/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-1/dual_source/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-2/dual_source/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-1/dual_source/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-2/dual_source/by_protocol/tcp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-portscan-3/dual_source/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu-idseval6",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-benign-user-traffic-1/dual_source/by_protocol/udp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-1/dual_source/by_protocol/udp/v9_three_path_episodes"
+        },
+        {
+          "source_file": "results/raw/REMAINING_CTU_IDSEVAL6.json",
+          "json_pointer": "/by_capture/ctu-idseval-6-malicious-malware-2/dual_source/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ton-iot",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_TON_IOT.json",
+          "json_pointer": "/by_capture/ton-iot/combined_lightgbm/by_protocol/icmp"
+        }
+      ]
+    },
+    {
+      "case": "ton-iot",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_TON_IOT.json",
+          "json_pointer": "/by_capture/ton-iot/combined_lightgbm/by_protocol/tcp"
+        }
+      ]
+    },
+    {
+      "case": "ton-iot",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_TON_IOT.json",
+          "json_pointer": "/by_capture/ton-iot/combined_lightgbm/by_protocol/udp"
+        }
+      ]
+    },
+    {
+      "case": "ton-iot",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_TON_IOT.json",
+          "json_pointer": "/by_capture/ton-iot/iot_only/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ton-iot",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_TON_IOT.json",
+          "json_pointer": "/by_capture/ton-iot/iot_only/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ton-iot",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_TON_IOT.json",
+          "json_pointer": "/by_capture/ton-iot/iot_only/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ton-iot",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_TON_IOT.json",
+          "json_pointer": "/by_capture/ton-iot/dual_source/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ton-iot",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_TON_IOT.json",
+          "json_pointer": "/by_capture/ton-iot/dual_source/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ton-iot",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_TON_IOT.json",
+          "json_pointer": "/by_capture/ton-iot/dual_source/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "mirai34",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT23_ONLY_VS_V9_MIRAI34_COMPARISON.json",
+          "json_pointer": "/by_protocol/tcp"
+        }
+      ]
+    },
+    {
+      "case": "mirai34",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT23_ONLY_VS_V9_MIRAI34_COMPARISON.json",
+          "json_pointer": "/by_protocol/udp"
+        }
+      ]
+    },
+    {
+      "case": "mirai34",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/V9_MIRAI34_RESULTS.json",
+          "json_pointer": "/result/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "mirai34",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/V9_MIRAI34_RESULTS.json",
+          "json_pointer": "/result/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT23_ONLY_VS_V9_HIDE_AND_SEEK_COMPARISON.json",
+          "json_pointer": "/baseline_by_protocol/icmp"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT23_ONLY_VS_V9_HIDE_AND_SEEK_COMPARISON.json",
+          "json_pointer": "/baseline_by_protocol/tcp"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/IOT23_ONLY_VS_V9_HIDE_AND_SEEK_COMPARISON.json",
+          "json_pointer": "/baseline_by_protocol/udp"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+          "json_pointer": "/by_capture/hideandseek/combined_lightgbm/by_protocol/icmp"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+          "json_pointer": "/by_capture/hideandseek/combined_lightgbm/by_protocol/tcp"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "B",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+          "json_pointer": "/by_capture/hideandseek/combined_lightgbm/by_protocol/udp"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+          "json_pointer": "/by_capture/hideandseek/iot_only/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+          "json_pointer": "/by_capture/hideandseek/iot_only/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "C",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+          "json_pointer": "/by_capture/hideandseek/iot_only/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "icmp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+          "json_pointer": "/by_capture/hideandseek/dual_source/by_protocol/icmp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+          "json_pointer": "/by_capture/hideandseek/dual_source/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "hideandseek",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/REMAINING_HIDEANDSEEK.json",
+          "json_pointer": "/by_capture/hideandseek/dual_source/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "ctu13-s5",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/CTU13_S5_VERIFIED_COMPARISON.json",
+          "json_pointer": "/by_protocol/tcp/baseline_iot23_only"
+        }
+      ]
+    },
+    {
+      "case": "ctu13-s5",
+      "model": "A",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/CTU13_S5_VERIFIED_COMPARISON.json",
+          "json_pointer": "/by_protocol/udp/baseline_iot23_only"
+        }
+      ]
+    },
+    {
+      "case": "ctu13-s5",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/CTU13_S5_VERIFIED_COMPARISON.json",
+          "json_pointer": "/by_protocol/tcp/hybrid_v9"
+        }
+      ]
+    },
+    {
+      "case": "ctu13-s5",
+      "model": "D",
+      "configuration": "native_zeek",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/CTU13_S5_VERIFIED_COMPARISON.json",
+          "json_pointer": "/by_protocol/udp/hybrid_v9"
+        }
+      ]
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "configuration": "reverse_packets",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+          "json_pointer": "/results/reverse_packets/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "configuration": "reverse_packets",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+          "json_pointer": "/results/reverse_packets/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "configuration": "reverse_packets",
+      "protocol": "unknown",
+      "components": [
+        {
+          "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+          "json_pointer": "/results/reverse_packets/by_protocol/unknown/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "configuration": "syn_no_ack",
+      "protocol": "tcp",
+      "components": [
+        {
+          "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+          "json_pointer": "/results/syn_no_ack/by_protocol/tcp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "configuration": "syn_no_ack",
+      "protocol": "udp",
+      "components": [
+        {
+          "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+          "json_pointer": "/results/syn_no_ack/by_protocol/udp/v9_three_path_episodes"
+        }
+      ]
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "configuration": "syn_no_ack",
+      "protocol": "unknown",
+      "components": [
+        {
+          "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+          "json_pointer": "/results/syn_no_ack/by_protocol/unknown/v9_three_path_episodes"
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "case": "iot-sfc",
+      "model": "C",
+      "stage": "direct_specialist_union",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json",
+      "json_pointer": "/methods/v8_direct"
+    },
+    {
+      "case": "iot-sfc",
+      "model": "C",
+      "stage": "final_episodes_and_guard",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json",
+      "json_pointer": "/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "iot-sfc",
+      "model": "D",
+      "stage": "direct_specialist_union",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/V9_IOT_SFC_RESULTS.json",
+      "json_pointer": "/methods/v8_direct"
+    },
+    {
+      "case": "iot-sfc",
+      "model": "D",
+      "stage": "final_episodes_and_guard",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/V9_IOT_SFC_RESULTS.json",
+      "json_pointer": "/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "C",
+      "stage": "direct_specialist_union",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/IOT_ONLY_HYBRID_CTU_SME11_RESULTS.json",
+      "json_pointer": "/methods/v8_direct"
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "C",
+      "stage": "final_episodes_and_guard",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/IOT_ONLY_HYBRID_CTU_SME11_RESULTS.json",
+      "json_pointer": "/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "D",
+      "stage": "direct_specialist_union",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/V9_CTU_SME11_RESULTS.json",
+      "json_pointer": "/methods/v8_direct"
+    },
+    {
+      "case": "ctu-sme11",
+      "model": "D",
+      "stage": "final_episodes_and_guard",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/V9_CTU_SME11_RESULTS.json",
+      "json_pointer": "/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "stage": "direct_specialist_union",
+      "configuration": "reverse_packets",
+      "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+      "json_pointer": "/results/reverse_packets/methods/v8_direct"
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "stage": "final_episodes_and_guard",
+      "configuration": "reverse_packets",
+      "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+      "json_pointer": "/results/reverse_packets/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "stage": "direct_specialist_union",
+      "configuration": "syn_no_ack",
+      "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+      "json_pointer": "/results/syn_no_ack/methods/v8_direct"
+    },
+    {
+      "case": "insdn",
+      "model": "D",
+      "stage": "final_episodes_and_guard",
+      "configuration": "syn_no_ack",
+      "source_file": "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json",
+      "json_pointer": "/results/syn_no_ack/methods/v9_three_path_episodes"
+    },
+    {
+      "case": "ton-iot-development",
+      "model": "D",
+      "stage": "episodes_pre_guard",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/V9_TONIOT_DEVELOPMENT_RESULTS.json",
+      "json_pointer": "/toniot_zenodo/v8"
+    },
+    {
+      "case": "ton-iot-development",
+      "model": "D",
+      "stage": "final_episodes_and_guard",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/V9_TONIOT_DEVELOPMENT_RESULTS.json",
+      "json_pointer": "/toniot_zenodo/v9"
+    },
+    {
+      "case": "tqh-c2",
+      "model": "D",
+      "stage": "episodes_pre_guard",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/TQHC2_V8_EPISODES_VS_V9_GUARD.json",
+      "json_pointer": "/overall/v8_episodes_pre_guard"
+    },
+    {
+      "case": "tqh-c2",
+      "model": "D",
+      "stage": "final_episodes_and_guard",
+      "configuration": "native_zeek",
+      "source_file": "results/raw/TQHC2_V8_EPISODES_VS_V9_GUARD.json",
+      "json_pointer": "/overall/v9_episodes_post_guard"
+    }
+  ],
+  "populations": {
+    "iot-sfc": {
+      "malicious": 5829876,
+      "benign": 5717789,
+      "unknown": 0,
+      "role": "main_external"
+    },
+    "ctu-sme11": {
+      "malicious": 2038,
+      "benign": 173108,
+      "unknown": 9394,
+      "role": "main_external"
+    },
+    "ctu-idseval6": {
+      "malicious": 174797,
+      "benign": 78742,
+      "unknown": 33163,
+      "role": "main_external"
+    },
+    "ton-iot": {
+      "malicious": 1761319,
+      "benign": 238681,
+      "unknown": 0,
+      "role": "main_external"
+    },
+    "mirai34": {
+      "malicious": 21222,
+      "benign": 1923,
+      "unknown": 0,
+      "role": "main_within_dataset_holdout"
+    },
+    "hideandseek": {
+      "malicious": 539473,
+      "benign": 469275,
+      "unknown": 0,
+      "role": "main_within_dataset_holdout"
+    },
+    "tqh-c2": {
+      "malicious": 28010,
+      "benign": 124755,
+      "unknown": null,
+      "role": "stress_behavioral_coverage"
+    },
+    "ctu13-s5": {
+      "malicious": 882,
+      "benign": 4667,
+      "unknown": 142836,
+      "role": "ancillary_negative_transfer"
+    },
+    "insdn": {
+      "malicious": 275465,
+      "benign": 68424,
+      "unknown": 0,
+      "role": "stress_exporter_proxy"
+    }
+  },
+  "files": {
+    "results/raw/IoT23_BASELINE_IOT_SFC_RESULTS.json": {
+      "sha256": "28862d090fe0e0bda22823f861119e87a76a70fe49c4096e80c8034046b75585",
+      "bytes": 59180,
+      "archive_name": "IoT23_BASELINE_IOT_SFC_RESULTS.json"
+    },
+    "results/raw/IOT_CIC_IOT_SFC_RESULTS.json": {
+      "sha256": "ce73036b7cacfae5cab4a6f633113274f49935ab5409492ee6f9b324a53640c9",
+      "bytes": 10063,
+      "archive_name": "IOT_CIC_IOT_SFC_RESULTS.json"
+    },
+    "results/raw/IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json": {
+      "sha256": "cf887680b7cf738a349cc97aa8bc60cc291a38806ca4f0da376e285d87374686",
+      "bytes": 44389,
+      "archive_name": "IOT_ONLY_HYBRID_IOT_SFC_RESULTS.json"
+    },
+    "results/raw/V9_IOT_SFC_RESULTS.json": {
+      "sha256": "b7a2fe6277483f5967793dddd908d419980fa22d91118246b11ed5165c08f204",
+      "bytes": 38542,
+      "archive_name": "V9_IOT_SFC_RESULTS.json"
+    },
+    "results/raw/IoT23_BASELINE_CTU_SME11_RESULTS.json": {
+      "sha256": "b75e55d2648d8e39ddfc3920b1729a621509a8ccbd99b1cb1165e066f7d779a3",
+      "bytes": 8771,
+      "archive_name": "IoT23_BASELINE_CTU_SME11_RESULTS.json"
+    },
+    "results/raw/IOT_CIC_CTU_SME11_RESULTS.json": {
+      "sha256": "2c5aea89b2ea260c2b18839774cfb7abed869efed2feaa9d51e85cfc730fb85a",
+      "bytes": 6949,
+      "archive_name": "IOT_CIC_CTU_SME11_RESULTS.json"
+    },
+    "results/raw/IOT_ONLY_HYBRID_CTU_SME11_RESULTS.json": {
+      "sha256": "b2f322c228a62d246cf44ea24d55d6b84cf0ff17ba986b0024169cd97bbce6a7",
+      "bytes": 21859,
+      "archive_name": "IOT_ONLY_HYBRID_CTU_SME11_RESULTS.json"
+    },
+    "results/raw/V9_CTU_SME11_RESULTS.json": {
+      "sha256": "b2cce6f48d7b4333a501322fad64f5c981908133aa30c3b1d32e0a913a0ea410",
+      "bytes": 17602,
+      "archive_name": "V9_CTU_SME11_RESULTS.json"
+    },
+    "results/raw/REMAINING_CTU_IDSEVAL6.json": {
+      "sha256": "dd297476f862a5710e9db516b8896f06f1dca7c79bc521b41db4692411ad6c46",
+      "bytes": 140222,
+      "archive_name": "REMAINING_CTU_IDSEVAL6.json"
+    },
+    "results/raw/REMAINING_TON_IOT.json": {
+      "sha256": "1df81df14e3d6eaefb25daa16779bd53a99e6f297eb86180fd19cf59620eaac4",
+      "bytes": 41765,
+      "archive_name": "REMAINING_TON_IOT.json"
+    },
+    "results/raw/IOT23_ONLY_VS_V9_MIRAI34_COMPARISON.json": {
+      "sha256": "2a3693a2e91ae50b229f136d3f90aa92edd1ff9d64fe51d939a5342932305a85",
+      "bytes": 3075,
+      "archive_name": "IOT23_ONLY_VS_V9_MIRAI34_COMPARISON.json"
+    },
+    "results/raw/REMAINING_FOUR_SUMMARY.json": {
+      "sha256": "06c2eb2b0d2cb3f312ab7919155e13d55e88dfe2c25e8ad2b662671eaf3f7325",
+      "bytes": 6456,
+      "archive_name": "REMAINING_FOUR_SUMMARY.json"
+    },
+    "results/raw/V9_MIRAI34_RESULTS.json": {
+      "sha256": "e69a08d53f605e03b533a940daa248d2a9022ce6b5295192ee76c77f06d9b7dc",
+      "bytes": 14185,
+      "archive_name": "V9_MIRAI34_RESULTS.json"
+    },
+    "results/raw/IOT23_ONLY_VS_V9_HIDE_AND_SEEK_COMPARISON.json": {
+      "sha256": "cce52b5401535317c1d340f314f26db8468835dd2e85d51514d9947025655e0a",
+      "bytes": 4395,
+      "archive_name": "IOT23_ONLY_VS_V9_HIDE_AND_SEEK_COMPARISON.json"
+    },
+    "results/raw/REMAINING_HIDEANDSEEK.json": {
+      "sha256": "51bc6f4adce6c4c0bcf4db5850bf269c366d7c60d9e78173273d284077939408",
+      "bytes": 42208,
+      "archive_name": "REMAINING_HIDEANDSEEK.json"
+    },
+    "results/raw/TQHC2_V9_VS_BASELINE.json": {
+      "sha256": "c44d7b711bb728e2079abd4a6f4ef6a527411fbc98ffeb326342933fc2fb0cca",
+      "bytes": 38098,
+      "archive_name": "TQHC2_V9_VS_BASELINE.json"
+    },
+    "results/raw/CTU13_S5_VERIFIED_COMPARISON.json": {
+      "sha256": "232ce621c9f5d755469f46f8ec4a8cbf7bf1ccd48dc2a0d1e7f4d035df6c5bce",
+      "bytes": 4614,
+      "archive_name": "CTU13_S5_VERIFIED_COMPARISON.json"
+    },
+    "results/raw/INSDN_FROZEN_V9_PROXY_RESULTS.json": {
+      "sha256": "6a4f8d17b322a587b48229fac1ec978db314c8e023035ffa58e19863a720ba3f",
+      "bytes": 143666,
+      "archive_name": "INSDN_FROZEN_V9_PROXY_RESULTS.json"
+    },
+    "results/raw/V9_TONIOT_DEVELOPMENT_RESULTS.json": {
+      "sha256": "a3e4138b48a5ae2a4b99544da7330717c6270eb68fb0c43ce4868566cdced944",
+      "bytes": 13018,
+      "archive_name": "V9_TONIOT_DEVELOPMENT_RESULTS.json"
+    },
+    "results/raw/TQHC2_V8_EPISODES_VS_V9_GUARD.json": {
+      "sha256": "6934f3cf8ef7a698d08d58fa56d3b17f32d7e39821ba4d2f79cdbac8cb01eea6",
+      "bytes": 33127,
+      "archive_name": "TQHC2_V8_EPISODES_VS_V9_GUARD.json"
+    },
+    "results/raw/IOT_CIC_TRAINING_AUDIT.json": {
+      "sha256": "9565bae84ff30b03f645e4870f12a6021302b888713408c2ef0ff88d17599ccc",
+      "bytes": 6689,
+      "archive_name": "IOT_CIC_TRAINING_AUDIT.json"
+    },
+    "results/raw/IOT_ONLY_HYBRID_TRAINING_AUDIT.json": {
+      "sha256": "3990a0b16146ff137cd07155392d85370bed13a97269c99ef180df369705e5df",
+      "bytes": 4198,
+      "archive_name": "IOT_ONLY_HYBRID_TRAINING_AUDIT.json"
+    }
+  },
+  "missing_results": [
+    "Original IoT-only stateless A results not found for CTU-IDSEVAL6 or ToN-IoT. Do not substitute pooled B or infer A values.",
+    "Detailed B/C Mirai per-protocol results absent; their aggregate CMs are present in REMAINING_FOUR_SUMMARY.json."
+  ]
+}
